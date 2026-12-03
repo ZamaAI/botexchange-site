@@ -1425,6 +1425,10 @@
   <div id="rs-note"></div>
 </div>
 <div class="page" data-page="direction">
+  <!-- [#1102, 3 Dec, operator "yes do the tab change"] two tabs: the BTC / ETH board (#/direction) and the many-small-positions
+       paper test (#/direction/many). The test used to sit under the board, between its scoreboard and its notes, and read as part of it. -->
+  <div class="subnav" id="pt-tabs" role="navigation" aria-label="Paper Trade tests"><a href="#/direction" data-pt="board" class="on" aria-current="page">BTC / ETH board</a><a href="#/direction/many" data-pt="many">Many small positions · 40 coins</a></div>
+  <div id="pt-board">
   <!-- [#597/#598] PAPER TRADE (BTC / ETH): a market pulse for BTC and ETH on Hyperliquid (whales, funding, open interest, the models'
        lean) above the paper direction calls and their scoreboard. Data: direction_calls.json in the data repo, written every 30
        minutes by a standalone script; the page itself never calls a model or the venue. -->
@@ -1442,8 +1446,6 @@
   <div id="dc-now"></div>
   <div id="dc-board"></div>
   <div id="dc-recent"></div>
-  <!-- [#787] the many-small-positions paper book (bot #783): fade_seat.json from the data repo; hidden until the file loads -->
-  <div id="fs-box"></div>
   <div class="boxcol" style="max-width:900px">
     <details class="box"><summary class="box-h">How to read this page</summary><div class="box-b">
       <p><b>Models lean</b> is one number from −100 to +100. Every model that is long adds its own confidence (1 to 10), every model that is short subtracts it, and a model standing aside counts zero; the total is divided by the most it could be. So two confident longs beside three models standing aside is a modest lean, and a split panel is no lean. It measures agreement, not accuracy — the scoreboard is where accuracy shows.</p>
@@ -1465,6 +1467,11 @@
     </div></details>
   </div>
   <p class="src" id="dc-method" style="max-width:900px"></p>
+  </div>
+  <div id="pt-many" class="hidden">
+  <!-- [#787] the many-small-positions paper book (bot #783): fade_seat.json from the data repo -->
+  <div id="fs-box"><p class="src">Loading the test…</p></div>
+  </div>
 </div>
 
 <div class="page" data-page="archive">
@@ -6378,6 +6385,12 @@ function rsWithdrawn() {
     w.map(function (x) { return "<li><b>" + esc(x.id) + "</b> · " + esc(x.name) + " · published " + esc(rsDate(x.publishedAt)) + ", withdrawn " + esc(rsDate(x.withdrawnAt)) + ". " + esc(x.reason) + "</li>"; }).join("") + "</ul></div>";
 }
 
+// [#1102] Paper Trade's two tabs. Called by the router BEFORE showPage, so the board is visible when its charts draw.
+function ptTab(which) {
+  var many = which === "many", b = document.getElementById("pt-board"), m = document.getElementById("pt-many"), t = document.getElementById("pt-tabs");
+  if (b) b.classList.toggle("hidden", many); if (m) m.classList.toggle("hidden", !many);
+  if (t) [].slice.call(t.querySelectorAll("a")).forEach(function (a) { var on = a.getAttribute("data-pt") === (many ? "many" : "board"); a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+}
 // ── [#787] MANY SMALL POSITIONS — a paper book test (bot #783), shown under Paper Trade. fade_seat.json from the data repo. ──
 var _fs = { data: null, at: 0 };
 function fsFetch() {
@@ -6385,7 +6398,7 @@ function fsFetch() {
   fetch("https://raw.githubusercontent.com/ZamaAI/botexchange-data/main/fade_seat.json?cb=" + Math.floor(Date.now() / 300000), { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (j) { _fs.data = j; _fs.at = Date.now(); fsRender(); })
-    .catch(function () { /* no file yet: the section stays hidden */ });
+    .catch(function () { var el = $("fs-box"); if (el && !_fs.data) el.innerHTML = "<p class='src'>The test's file could not be loaded just now; it retries while this page is open.</p>"; });   // [#1102] its own tab now: say so, never a blank tab
 }
 function fsAgo(ms) { var m = Math.max(0, Math.round((Date.now() - ms) / 60000)); return m < 90 ? m + " min" : m < 2880 ? (m / 60).toFixed(1) + " h" : (m / 1440).toFixed(1) + " d"; }
 function fsRender() {
@@ -6435,7 +6448,7 @@ function fsRender() {
 // ── [#597] PAPER TRADE (BTC / ETH) (#/direction) — direction_calls.json from the data repo: paper BTC/ETH direction calls every 30 minutes ──
 var _dc = { data: null, timer: null, at: 0, coin: "BTC", ch: {}, lev: false };
 function dcLoad() {
-  if (!_dc.timer) _dc.timer = setInterval(function () { var pg = document.querySelector('div.page[data-page="direction"]'); if (pg && pg.classList.contains("active")) dcFetch(); }, 300000);
+  if (!_dc.timer) _dc.timer = setInterval(function () { var pg = document.querySelector('div.page[data-page="direction"]'); if (pg && pg.classList.contains("active")) { dcFetch(); fsFetch(); } }, 300000);   // [#1102] the test's file refreshes too (its own tab)
   fsFetch();
   if (_dc.data && Date.now() - _dc.at < 120000) { dcRender(); return; }
   dcFetch();
@@ -7680,6 +7693,8 @@ function mlMethod(d) {
       if (p === "desks") { showPage("desks"); try { renderDeskPage(_feedLast || _chFeed || {}, null); } catch (e) {} return; }
       // [#359] #/t/<id>: one room per trade (the /t/<id> Pages Function lands browsers here after serving the OG tags)
       if (/^t\/\d+$/.test(p)) { showPage("trade"); try { renderTradePage(_feedLast || _chFeed || {}, p.slice(2)); } catch (e) {} return; }
+      // [#1102] Paper Trade's tabs: #/direction = the BTC / ETH board, #/direction/many = the many-small-positions test
+      if (p === "direction" || p === "direction/many") { try { ptTab(p === "direction/many" ? "many" : "board"); } catch (e) {} showPage("direction"); return; }
       if (p.indexOf("research/") === 0) { showPage("research"); return; }   // [#709] one note: rsLoad reads the slug from the hash
       if (PAGES[p]) { showPage(p); return; }
     }
