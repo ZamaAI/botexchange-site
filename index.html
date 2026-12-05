@@ -526,6 +526,19 @@
   .lev-m i { width: 4px; height: 8px; background: var(--line); border-radius: 1px; }
   .lev-m i.fz { background: #3d6fc0; } .lev-m i.co { background: #c79a3a; } .lev-m i.ht { background: #c0673a; } .lev-m i.nm { background: var(--ink3); }
   .lev-after { border: 1px solid var(--line); border-left: 3px solid var(--ink); padding: 6px 12px; margin: 0 0 12px; max-width: 900px; font-size: 13px; }
+  .lev-card { border-left-color: var(--ink); }
+  .lev-big { font-size: 16px; }
+  .lev-parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 4px 18px; max-width: 900px; margin: 0 0 12px; }
+  .lev-part { display: flex; align-items: center; gap: 8px; font-size: 12.8px; }
+  .lev-pl { width: 96px; color: var(--ink2); }
+  .lev-pb { position: relative; width: 70px; height: 6px; background: var(--line); border-radius: 3px; flex: none; }
+  .lev-pb i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--ink3); }
+  .lev-pb b { position: absolute; left: 50%; top: -2px; width: 1px; height: 10px; background: var(--ink2); opacity: .5; }
+  .lev-ah { font-weight: 700; font-size: 13.5px; } .lev-ah .vol-chip { margin-left: 8px; }
+  .lev-lv { font: 600 11.5px var(--sans); } .lev-lv.high { color: #9a3f14; } .lev-lv.low { color: #1f4f9c; } .lev-lv.normal { color: var(--ink3); }
+  .lev-rec { display: flex; flex-wrap: wrap; gap: 6px 26px; align-items: baseline; max-width: 900px; margin: 0 0 10px; padding: 8px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .lev-rec > div { display: flex; align-items: baseline; gap: 8px; } .lev-rn { font: 700 20px var(--mono); }
+  .lev-rx { flex-basis: 100%; }
   .lev-after ul { list-style: none; margin: 4px 0; padding: 0; } .lev-after li { margin: 1px 0; } .lev-after li.ok { color: var(--ink); } .lev-after li.no { color: var(--ink3); }
   .vol-more { font: 600 11.5px var(--mono); padding: 3px 11px; border: 1px solid var(--line); background: #fff; cursor: pointer; color: var(--ink2); border-radius: 2px; margin: -8px 0 12px; }
   .fng-bar { position: relative; height: 8px; border-radius: 4px; margin: 12px 2px 24px; background: linear-gradient(90deg,#c5524a,#c58b4a,#a3a35c,#6aa46a,#3a9152); }
@@ -1197,6 +1210,7 @@
     <div class="hw w4" id="hw-flows"><h3>Institutional flows</h3><div id="hw-flows-body"><span class="src">ETF flow data loads with the feed.</span></div></div>
 
   </div>
+  <div id="lev-panel" class="hidden"></div>
   <div id="bxr-home" style="margin:0 0 26px"></div>
   <hr class="rule">
   <div class="kicker">The data the agents trade on</div>
@@ -1209,7 +1223,6 @@
   <div class="mini-grid" id="desk"></div>
   <div id="oi-panel" class="hidden" style="margin-top:16px"></div>
   <div id="vol-panel" class="hidden" style="margin-top:16px"></div>
-  <div id="lev-panel" class="hidden" style="margin-top:16px"></div>
 
   <div class="kicker" id="whales">Smart money</div>
   <h2 class="sec">Following the whales</h2>
@@ -2775,6 +2788,7 @@ function renderVolPanel(d) {
 // [#1111] LEVERAGE — how crowded leverage is (1–10) on the market (BTC + ETH) and five majors, the 72 hours after a
 // flush, and the meter's own record against the base rate. From the bot's own hourly logger (Coinalyze, every exchange it
 // covers). Context only: no desk reads it. leverage absent (older feed) → hidden; null → a quiet "unavailable" line.
+// Sits directly above the BotExchange Risk Index card and is styled as its pair.
 var LEV_STALE_MIN = 150;
 function levWord(s) { return s == null ? "—" : s >= 9 ? "very crowded" : s >= 7 ? "crowded" : s >= 4 ? "normal" : "light"; }
 function levCls(s) { return s == null ? "nm" : s >= 9 ? "ht" : s >= 7 ? "co" : s >= 4 ? "nm" : "fz"; }
@@ -2783,63 +2797,89 @@ function levMeter(s) {
   for (var i = 1; i <= 10; i++) h += "<i class='" + (s != null && i <= s ? levCls(s) : "") + "'></i>";
   return h + "</span>";
 }
-function levPct(p) { return p == null || !isFinite(p) ? "<span class='src'>—</span>" : "<span class='num'>" + Math.round(p) + "</span>"; }
+// a 30-day percentile in words: 80+ high, 20- low, else normal
+function levLvl(p) { if (p == null || !isFinite(p)) return null; p = Math.round(p); return p >= 80 ? "high" : p <= 20 ? "low" : "normal"; }   // on the shown (rounded) number, so "80" never reads "normal"
 function levHour(hk) { // 'YYYY-MM-DDTHH' → '4 Dec 22:00 UTC'
   var t = new Date(String(hk) + ":00:00Z"); if (isNaN(t)) return esc(hk);
   return t.getUTCDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][t.getUTCMonth()] + " " + ("0" + t.getUTCHours()).slice(-2) + ":00 UTC";
 }
 function levSpark(arr) {
   var a = (arr || []).filter(function (x) { return x != null && isFinite(x); }); if (a.length < 12) return "";
-  var w = 168, h = 22, n = arr.length, bw = w / n, s = "";
+  var w = 168, h = 26, n = arr.length, bw = w / n, s = "";
   arr.forEach(function (v, i) { if (v == null || !isFinite(v)) return; var bh = Math.max(1, v / 10 * h); s += "<rect x='" + (i * bw).toFixed(2) + "' y='" + (h - bh).toFixed(2) + "' width='" + Math.max(0.6, bw - 0.2).toFixed(2) + "' height='" + bh.toFixed(2) + "' class='" + levCls(v) + "'/>"; });
   return "<svg class='lev-spark' viewBox='0 0 " + w + " " + h + "' preserveAspectRatio='none' role='img' aria-label='Market crowding, hourly, last 7 days'><line x1='0' x2='" + w + "' y1='" + (h - 0.8 * h).toFixed(1) + "' y2='" + (h - 0.8 * h).toFixed(1) + "' class='lev-8'/>" + s + "</svg>";
+}
+// the market's funding sign from the BTC and ETH rows (the market block carries only percentiles)
+function levFundSide(v) {
+  var f = (v.coins || []).filter(function (c) { return (c.asset === "BTC" || c.asset === "ETH") && c.fundingPct != null && isFinite(c.fundingPct); });
+  if (f.length < 2) return null;
+  var m = (f[0].fundingPct + f[1].fundingPct) / 2;
+  return m < 0 ? "shorts are paying longs" : m > 0 ? "longs are paying shorts" : null;
+}
+// one plain sentence on what is driving the reading
+function levSentence(m, fundSide) {
+  var parts = [], o = levLvl(m.oiPct), f = levLvl(m.fundPct), l = levLvl(m.lsPct);
+  if (o === "high") parts.push("open interest near a 30-day high"); else if (o === "low") parts.push("open interest near a 30-day low");
+  if (f === "high") parts.push("funding unusually high"); else if (f === "low") parts.push("funding unusually low");
+  if (fundSide) parts.push(fundSide);
+  if (l === "high") parts.push("more accounts long than usual"); else if (l === "low") parts.push("more accounts short than usual");
+  return parts.length ? parts.join(", ") : "nothing far from its usual range";
+}
+function levPart(label, p, note) {
+  var w = p == null || !isFinite(p) ? 0 : Math.max(2, Math.min(100, p)), lv = levLvl(p);
+  return "<div class='lev-part'><span class='lev-pl'>" + esc(label) + "</span><span class='lev-pb' aria-hidden='true'><i style='width:" + w + "%'></i><b></b></span>" +
+    "<span class='lev-pv'>" + (lv ? esc(lv) : "—") + (p != null && isFinite(p) ? " <span class='src'>(" + Math.round(p) + ")</span>" : "") + (note ? " <span class='src'>" + esc(note) + "</span>" : "") + "</span></div>";
 }
 function renderLevPanel(d) {
   var el = $("lev-panel"); if (!el) return;
   if (!d || !("leverage" in d)) { el.classList.add("hidden"); el.innerHTML = ""; return; }
-  var v = d.leverage, h = "<div class='kicker'>Leverage</div>";
-  if (!v || !v.market) { el.innerHTML = h + "<div class='src' style='margin:4px 0 24px'>Leverage data unavailable right now.</div>"; el.classList.remove("hidden"); return; }
+  var v = d.leverage;
+  if (!v || !v.market) { el.innerHTML = "<div class='bxr-card lev-card'><div class='kicker' style='margin:0 0 6px'>Leverage meter</div><div class='src' style='margin:0 0 12px'>Leverage data unavailable right now.</div></div>"; el.classList.remove("hidden"); return; }
   var t = new Date(v.asOf), clientAge = isNaN(t) ? null : (Date.now() - t.getTime()) / 6e4 - 60;
   var age = Math.max(isFinite(v.ageMin) ? v.ageMin : -1, clientAge == null ? -1 : clientAge);
-  h += "<div class='src' style='margin:2px 0 6px'>Updated for the hour to " + (isNaN(t) ? "—" : ("0" + ((t.getUTCHours() + 1) % 24)).slice(-2) + ":00") + " UTC · perpetual futures, every major exchange combined (Coinalyze) · compared with each coin&rsquo;s own last 30 days</div>";
+  var m = v.market, fs = levFundSide(v);
+  var h = "<div class='bxr-card lev-card'><div class='kicker' style='margin:0 0 10px'>Leverage meter</div>";
   if (age > LEV_STALE_MIN) h += "<div class='vol-stale'>These readings are " + (age >= 120 ? Math.round(age / 60) + "h" : Math.round(age) + " min") + " old — the leverage logger has not updated since. Treat them as out of date.</div>";
-  var m = v.market;
   h += "<div class='lev-head'><span class='lev-score " + levCls(m.score) + "'>" + (m.score == null ? "—" : m.score) + "<small>/10</small></span>" +
-    "<span class='lev-hl'><b>Market leverage: " + esc(levWord(m.score)) + "</b>" + (m.side ? " · " + esc(m.side) : "") +
-    "<br><span class='src'>BTC + ETH · open interest higher than " + (m.oiPct == null ? "—" : Math.round(m.oiPct)) + "% of the last 30 days · funding at the " + (m.fundPct == null ? "—" : Math.round(m.fundPct)) + "th percentile · long accounts at the " + (m.lsPct == null ? "—" : Math.round(m.lsPct)) + "th</span></span>" +
-    "<span class='lev-sp'>" + levSpark(v.spark) + "<span class='src'>last 7 days, hourly · line at 8</span></span></div>";
+    "<span class='lev-hl'><b class='lev-big'>Leverage is " + esc(levWord(m.score)) + "</b>" + (m.side && m.side !== "mixed" ? " <span class='vol-chip " + levCls(m.score) + "'>" + esc(m.side.toUpperCase()) + "</span>" : "") +
+    "<br>" + esc(levSentence(m, fs).replace(/^./, function (c) { return c.toUpperCase(); })) + ".</span>" +
+    "<span class='lev-sp'>" + levSpark(v.spark) + "<span class='src'>Last 7 days · dashed line = 8</span></span></div>";
+  h += "<div class='lev-parts'>" + levPart("Open interest", m.oiPct) + levPart("Funding", m.fundPct) + levPart("Long accounts", m.lsPct) + "</div>";
   var a = v.after;
   if (a) {
-    var tick = function (okk, yes, no) { return "<li class='" + (okk ? "ok" : "no") + "'>" + (okk ? "&#10003; " : "&middot; ") + esc(okk ? yes : no) + "</li>"; };
-    var vt = { UNWINDING: "Still unwinding", REBUILDING: "Rebuilding — leverage is back", RESET: "Reset", SETTLING: "Settling" }[a.verdict] || a.verdict;
-    h += "<div class='lev-after'><div><span class='vol-chip ex'>FLUSH</span><b>" + esc(a.side) + "</b> (" + esc((a.coins || []).join(" + ")) + ") at " + levHour(a.flushHour) + " · " + a.hoursSince + " h ago · <b>" + esc(vt) + "</b></div><ul>" +
+    var tick = function (okk, yes, no) { return "<li class='" + (okk ? "ok" : "no") + "'>" + (okk ? "&#10003; " : "&#9675; ") + esc(okk ? yes : no) + "</li>"; };
+    var vt = { UNWINDING: ["Still unwinding", "ht"], REBUILDING: ["Rebuilding", "co"], RESET: ["Reset", "fz"], SETTLING: ["Settling", "nm"] }[a.verdict] || [a.verdict, "nm"];
+    h += "<div class='lev-after'><div class='lev-ah'>After the flush <span class='vol-chip " + vt[1] + "'>" + esc(vt[0].toUpperCase()) + "</span></div>" +
+      "<div class='src' style='margin:2px 0 4px'>" + esc(a.side.replace(/^./, function (c) { return c.toUpperCase(); })) + " on " + esc((a.coins || []).join(" + ")) + " at " + levHour(a.flushHour) + " — " + a.hoursSince + " hours ago, watched for 72.</div><ul>" +
       tick(a.liqFaded, "Liquidations have faded", "Liquidations still running high") +
-      tick(a.cleared, "Leverage cleared (open interest " + a.oiVsBeforePct + "% vs before)", (a.rebuilding ? "Open interest back above where it was" : "Open interest " + a.oiVsBeforePct + "% vs before — not cleared yet")) +
-      tick(a.fundingNeutral, "Funding back to normal", "Funding still away from normal") + "</ul>" +
-      "<div class='src'>Read for 72 hours after a flush. Reset = leverage cleared and funding normal; Rebuilding = traders have levered straight back up.</div></div>";
+      tick(a.cleared, "Leverage cleared — open interest " + a.oiVsBeforePct + "% vs before", a.rebuilding ? "Leverage is back — open interest above where it was" : "Leverage not cleared yet — open interest " + a.oiVsBeforePct + "% vs before (needs −5%)") +
+      tick(a.fundingNeutral, "Funding back to normal", "Funding still away from normal") + "</ul></div>";
   } else if (v.lastFlush) {
-    h += "<div class='src' style='margin:2px 0 8px'>Last flush: " + esc(v.lastFlush.side) + " (" + esc((v.lastFlush.coins || []).join(" + ")) + ") at " + levHour(v.lastFlush.hour) + ".</div>";
+    h += "<div class='src' style='margin:0 0 10px'>Last flush: " + esc(v.lastFlush.side) + " on " + esc((v.lastFlush.coins || []).join(" + ")) + " at " + levHour(v.lastFlush.hour) + ".</div>";
   }
+  var cell = function (p) { var lv = levLvl(p); return "<td class='rt'>" + (lv ? "<span class='lev-lv " + lv + "'>" + lv + "</span> <span class='num src'>" + Math.round(p) + "</span>" : "<span class='src'>—</span>") + "</td>"; };
   var rows = (v.coins || []).map(function (c) {
     var ch = c.oiChg24hPct;
-    return "<tr><td><b>" + esc(c.asset) + "</b></td><td class='rt'>" + levMeter(c.score) + "<span class='num'>" + (c.score == null ? "—" : c.score) + "</span><span class='vol-chip " + levCls(c.score) + "'>" + esc(levWord(c.score).toUpperCase()) + "</span></td>" +
-      "<td>" + (c.side ? esc(c.side) : "<span class='src'>—</span>") + "</td>" +
-      "<td class='rt'>" + levPct(c.oiPct) + "</td><td class='rt'>" + levPct(c.fundPct) + "</td><td class='rt'>" + levPct(c.lsPct) + "</td>" +
+    return "<tr><td><b>" + esc(c.asset) + "</b></td><td>" + levMeter(c.score) + "<span class='num'>" + (c.score == null ? "—" : c.score) + "</span> <span class='src'>" + esc(levWord(c.score)) + "</span></td>" +
+      "<td>" + (c.side && c.side !== "mixed" ? esc(c.side) : "<span class='src'>mixed</span>") + "</td>" + cell(c.oiPct) + cell(c.fundPct) + cell(c.lsPct) +
       "<td class='rt'>" + (ch == null ? "<span class='src'>—</span>" : "<span class='num'>" + (ch > 0 ? "+" : "") + ch.toFixed(1) + "%</span>") + "</td></tr>";
   }).join("");
-  h += "<div class='lm-wrap'><table class='data vol-t' aria-label='Leverage crowding by coin'><tr><th>Coin</th><th class='rt'>Crowding</th><th>Side</th><th class='rt' title='Percentile of open interest (in coins) vs the last 30 days'>Open int. pct</th><th class='rt' title='Percentile of funding vs the last 30 days'>Funding pct</th><th class='rt' title='Percentile of the share of accounts that are long vs the last 30 days'>Long accts pct</th><th class='rt'>OI 24h</th></tr>" + rows + "</table></div>";
+  h += "<div class='lm-wrap' style='margin-bottom:8px'><table class='data vol-t' aria-label='Leverage crowding by coin'><tr><th>Coin</th><th>Crowding</th><th>Leaning</th><th class='rt'>Open interest</th><th class='rt'>Funding</th><th class='rt'>Long accounts</th><th class='rt'>OI 24h</th></tr>" + rows + "</table></div>";
+  h += "<div class='src' style='margin:0 0 10px'>Each coin against its own last 30 days: 50 is normal, 80+ high, 20 or below low. Open interest is counted in coins, so a price move alone does not show up.</div>";
   var r = v.record;
   if (r && r.baseHours) {
     var pct = r.episodes ? Math.round(r.followed / r.episodes * 100) : null;
-    h += "<div class='src' style='margin:-8px 0 8px;max-width:900px'><b>Its record so far</b> (since " + levHour(r.since).replace(/ \d\d:00 UTC$/, "") + "): the market reading reached 8 or more <b>" + r.episodes + "</b> times; a flush followed within 72 hours <b>" + r.followed + "</b> times" + (pct != null ? " (" + pct + "%)" : "") +
-      ". After any hour at all, a flush followed within 72 hours " + (r.baseRate == null ? "—" : r.baseRate + "%") + " of the time." + (r.followed < 10 ? " Too few flushes yet to say whether a high reading means more than that." : "") + "</div>";
+    h += "<div class='lev-rec'><div><span class='lev-rn'>" + (pct == null ? "—" : pct + "%") + "</span><span class='src'>of the " + r.episodes + " times it read 8+, a flush followed within 72 h (" + r.followed + ")</span></div>" +
+      "<div><span class='lev-rn'>" + (r.baseRate == null ? "—" : r.baseRate + "%") + "</span><span class='src'>after any hour at all — the base rate</span></div>" +
+      "<div class='src lev-rx'>Its record since " + levHour(r.since).replace(/ \d\d:00 UTC$/, "") + "." + (r.followed < 10 ? " Too few flushes yet to say a high reading means more than the base rate." : "") + "</div></div>";
   }
   if (v.stables) h += "<div class='src' style='margin:0 0 10px'>Stablecoin supply $" + v.stables.supplyB + "B · " + (v.stables.chg1dPct >= 0 ? "+" : "") + v.stables.chg1dPct + "% in a day · " + (v.stables.chg7dPct >= 0 ? "+" : "") + v.stables.chg7dPct + "% in a week (DefiLlama).</div>";
-  h += "<details class='box' style='max-width:900px'><summary class='box-h'>What this measures</summary><div class='box-b' style='font-size:12.8px;color:var(--ink2)'>" +
-    "<b>Crowding</b> compares each coin with its own last 30 days, hour by hour, on three things: how much open interest there is (counted in coins, so a price move alone does not show up), how far funding is from normal in either direction, and how lopsided the long/short split of accounts is. The three are averaged onto 1&ndash;10. <b>Side</b> says which way it leans when funding and accounts agree." +
-    "<br><br>A <b>flush</b> is an hour whose liquidations are in the top 1% of the last 30 days <i>and</i> after which open interest is at least 3% lower three hours later &mdash; leverage actually leaving, not just a big candle. For 72 hours after one, the panel shows whether liquidations have faded, whether leverage has cleared or come straight back, and whether funding is back to normal." +
-    "<br><br>This says how crowded positioning is <b>now</b>. It is not a forecast: our own test of similar positioning signals in October found no edge at predicting the next day, which is why the panel publishes its own record against the base rate instead of a probability. The broader <b>BotExchange Risk Index</b> on the home page combines leverage with volatility, liquidity, macro and breadth; this panel is the leverage part in detail, per coin and hourly." +
-    "<br><br>Computed hourly by our own logger. Context, not a trade signal &mdash; no desk reads it.</div></details>";
+  h += "<details style='margin:0 0 12px'><summary class='src' style='cursor:pointer'>How it works</summary><div style='font-size:12.8px;color:var(--ink2);margin-top:6px;max-width:860px'>" +
+    "<b>Crowding</b> averages three things, each against the coin&rsquo;s own last 30 days, hour by hour: how much open interest there is, how far funding is from normal in either direction, and how lopsided the long/short split of accounts is. <b>Leaning</b> is shown when funding and accounts point the same way. The market reading is BTC and ETH together." +
+    "<br><br>A <b>flush</b> is an hour whose liquidations are in the top 1% of the last 30 days <i>and</i> after which open interest is at least 3% lower three hours later &mdash; leverage actually leaving, not just a big candle. For 72 hours after one, the card shows whether liquidations have faded, whether leverage has cleared or come straight back, and whether funding is back to normal." +
+    "<br><br>It says how crowded positioning is <b>now</b>; it is not a forecast. Our own test of similar positioning signals in October found no edge at predicting the next day, so the card publishes its record against the base rate instead of a probability. The <b>Risk Index</b> below adds volatility, liquidity, macro and breadth to leverage." +
+    "<br><br>Perpetual futures on every major exchange combined (Coinalyze), computed hourly by our own logger. Context, not a trade signal &mdash; no desk reads it.</div></details>";
+  h += "<div class='src' style='margin:0 0 12px'>Updated for the hour to " + (isNaN(t) ? "—" : ("0" + ((t.getUTCHours() + 1) % 24)).slice(-2) + ":00") + " UTC.</div></div>";
   el.innerHTML = h; el.classList.remove("hidden");
 }
 // [#507] every transfer into or out of a seat this season, dated — the pre-registered promise ("dated in the record, never
