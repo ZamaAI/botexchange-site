@@ -2294,7 +2294,7 @@ function renderHeroCounts(d) {
   var W = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"], w = function (n) { return W[n] || String(n); };
   var cap = function (t) { return t.charAt(0).toUpperCase() + t.slice(1); };
   var team = humanOnCup(d);   // [S6] the human seat is the Human + AI team (one Coinbase account)
-  var cup = !!(d.coinbaseCup && d.coinbaseCup.equity != null) && !team;   // [#746] the AI + Human team (Coinbase cup) is counted wherever the roster is
+  var cup = !!(d.coinbaseCup && d.coinbaseCup.equity != null && d.coinbaseCup.live === true) && !team;   // [5 Dec 2026] + only while the cup is live   // [#746] the AI + Human team (Coinbase cup) is counted wherever the roster is
   $("hero-h").textContent = live + " AIs on real money. " + (paper ? paper + " on paper. " : "") + (team ? "1 human + AI team." : "1 human.") + (cup ? " 1 AI + human team." : "");
   $("hero-sub").textContent = cap(w(live)) + " AI desks trade real money from $500 each" + (paper ? ", " + w(paper) + " more trade" + (paper === 1 ? "s" : "") + " on paper under the same rules" : "") + (cup ? ", an AI + human team shares a real Coinbase account in the Champions Cup" : "") + (team ? ", the human trades one Coinbase account by hand (Beam's cup trades on it stopped on 26 Nov), ranked as one seat" : "") + ", and every position, stop and post-mortem goes public the moment it exists.";
   var bl = $("bots-lead"); if (bl) bl.innerHTML = "One human trader and " + w(live + paper + (cup ? 1 : 0)) + " AI models: " + w(live) + " trade real money from <b>$500</b> each" + (paper ? ", " + w(paper) + " trade" + (paper === 1 ? "s" : "") + " on paper under the same rules" : "") + (cup ? ", and Beam 1.0 trades beside the human on a shared Coinbase account (the AI + Human seat)" : "") + (team ? ", and Beam 1.0 traded beside the human on one Coinbase account (the Human + AI seat) until 26 Nov" : "") + ".";   // [15 Oct] was "Eight $500 accounts … Seven autonomous AI models"
@@ -2799,7 +2799,7 @@ var CUP_URL = "https://www.coinbase.com/trading-competition/0fba5b34-1297-4eb1-b
 function humanOnCup(d) { return ((d && d.standings) || []).some(function (a) { return a.key === "manual" && /coinbase/i.test(String(a.venue || "")); }); }
 function cupStdRow(d, n) {
   if (humanOnCup(d)) return "";   // [S6] the Human + AI row is this account
-  var c = d.coinbaseCup; if (!c || c.equity == null) return "";
+  var c = d.coinbaseCup; if (!c || c.equity == null || c.live !== true) return "";   // [5 Dec 2026] the cup ended 25 Nov: once the human seat leaves Coinbase, its $4 remnant is not a competitor
   var b = c.beam && !c.beam.error ? c.beam : null, dash = "<span class='src'>—</span>";
   var spend = b ? b.costUsd : null, net = c.adjPnl != null ? c.adjPnl - (spend || 0) : null;
   return "<tr class='std-cup'><td class='num' title='Plays the Coinbase Champions Cup (its own measure), listed with the live seats'>" + (n ? n : "<span class='src'>·</span>") + "</td>" +
@@ -6237,8 +6237,20 @@ function wrapWideTables(root) {
     .observe(pages, { childList: true, subtree: true });
 })();
 var _liveFeed = null;   // [15 Oct] the Model Lab answer card reads the live standings
+var ACTOR_MANUAL_S6 = null;   // [5 Dec 2026] the Season 6 Human + AI label, kept to restore if the feed says Coinbase again
+function humanSeatLabels(d) {
+  // The feed names the human seat's venue (bot lib/human_seat_764.js: Coinbase = "Human + AI", else Extended = "Manual").
+  // Season 6 hard-coded the Coinbase team; at Season 7 the seat is the human's own Extended account (ruling 2).
+  var row = ((d && d.standings) || []).filter(function (a) { return a.key === "manual"; })[0];
+  if (!ACTOR_MANUAL_S6) ACTOR_MANUAL_S6 = Object.assign({}, ACTORS.manual);
+  if (!row || /coinbase/i.test(String(row.venue || ""))) { ACTORS.manual = Object.assign({}, ACTOR_MANUAL_S6); return; }
+  ACTORS.manual = Object.assign({}, ACTOR_MANUAL_S6, { label: "Human", model: "The human", short: "Human",
+    style: "Discretionary — pure experience, no code gates",
+    blurb: "The human seat: the human's own " + esc(String(row.venue || "Extended")) + " account, traded by hand and ranked as one seat. No code gates, no model." });
+}
 function renderAll(d) {
   try { tidyFeedStrings(d, 0); } catch (e) {}
+  try { humanSeatLabels(d); } catch (e) {}
   try { registerClosedLines(d); } catch (e) {}   // [#1034] before any list resolves a trade's name
   _liveFeed = d; setTimeout(function () { try { mlAnswer(); } catch (e) {} }, 0);   // after renderAll has computed retNetPct on the same object
   // [#248 S3] Return = (account − the seat's ACTUAL season start) / that start — the basis the #460 headline already uses.
