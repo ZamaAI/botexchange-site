@@ -4054,7 +4054,7 @@ function renderRiskIndex(d) {
       var has = c.score !== null && c.score !== undefined;
       var ccls = has ? (Number(c.score) >= 60 ? "down" : Number(c.score) <= 30 ? "up" : "num") : "bxr-na";
       h += "<div class='bxr-item'><div class='bxr-top'>" +
-           "<span class='l'>" + esc(String(c.label || c.key || "")) + "</span>" +
+           "<span class='l'>" + esc(c.key === "leverage" ? "leverage change (24h)" : String(c.label || c.key || "")) + "</span>" +   // [#1111] it measures the 24h CHANGE in open interest; the Leverage meter above measures the LEVEL — said so they do not read as a contradiction
            "<span class='v " + ccls + "'>" + (has ? Math.round(Number(c.score)) : "&mdash;") + "</span></div>" +
            "<div class='bxr-d'>" + esc(String(c.detail || "")) + "</div></div>";
     });
