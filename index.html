@@ -1463,7 +1463,7 @@
     </div></details>
     <details class="box"><summary class="box-h">What is not counted</summary><div class="box-b">
       <p>Fees, funding, slippage and maintenance margin are <b>not</b> modelled. At high leverage they are large — a real venue would liquidate earlier and charge on the full leveraged size — so every leveraged figure here flatters the real thing. A held call is one position, however long it lasts. A model that fails to answer keeps its open call unchanged.</p>
-      <p>The record starts on 13 Oct 2026 and is too short to read for a long while: we will only say a model has direction skill if it beats the three yardsticks over at least 200 closed calls — and it only earns its cost if it beats the rulebook too. Machine-generated and published for the record — <b>not financial advice</b>.</p>
+      <p>The record starts on <span id="dc-since">13 Oct 2026</span> and is too short to read for a long while: we will only say a model has direction skill if it beats the three yardsticks over at least 200 closed calls — and it only earns its cost if it beats the rulebook too. Machine-generated and published for the record — <b>not financial advice</b>.</p>
     </div></details>
   </div>
   <p class="src" id="dc-method" style="max-width:900px"></p>
@@ -6586,8 +6586,8 @@ function dcReal(d) {
     (function () {
       var mB = S.marginBySeat || {}, dB = S.dailyStopBySeat || {}, mOf = function (b) { return Number(mB[b]) > 0 ? Number(mB[b]) : Number(S.margin); }, dOf = function (b) { return Number(dB[b]) > 0 ? Number(dB[b]) : S.dailyStop; };
       var own = many && bots.some(function (b) { return mOf(b) !== Number(S.margin) || (S.perSeatStop && dOf(b) !== S.dailyStop); });
-      if (!own) return " · $" + esc(Number(S.margin).toFixed(2)) + " × " + esc(S.leverage) + " per trade" + (many ? " each" : "") + (Number(S.margin) === 25 ? " since 2 Nov ($12.50 before)" : "") + " · " + (many && S.perSeatStop ? "each bot stops at −$" + esc(S.dailyStop) + " a day, both at −$" + esc(S.hardStop) + " in total" : "stops at −$" + esc(S.dailyStop) + " a day and −$" + esc(S.hardStop) + " in total");
-      return " · " + bots.map(function (b) { return esc(b) + " $" + esc(mOf(b).toFixed(2)) + " × " + esc(S.leverage) + " a trade" + (S.perSeatStop ? ", stops at −$" + esc(dOf(b)) + " a day" : ""); }).join(" · ") + " · both stop at −$" + esc(S.hardStop) + " in total";
+      if (!own) return " · $" + esc(Number(S.margin).toFixed(2)) + " × " + esc(S.leverage) + " per trade" + (many ? " each" : "") + (Number(S.margin) === 25 ? " since 2 Nov ($12.50 before)" : "") + " · " + (many && S.perSeatStop ? "each bot stops at −$" + esc(S.dailyStop) + " a day, both at −$" + esc(S.hardStop) + dcHardBasis(S) : "stops at −$" + esc(S.dailyStop) + " a day and −$" + esc(S.hardStop) + dcHardBasis(S));
+      return " · " + bots.map(function (b) { return esc(b) + " $" + esc(mOf(b).toFixed(2)) + " × " + esc(S.leverage) + " a trade" + (S.perSeatStop ? ", stops at −$" + esc(dOf(b)) + " a day" : ""); }).join(" · ") + " · both stop at −$" + esc(S.hardStop) + dcHardBasis(S);
     })() + ". A small test, not advice." + (small ? " Too few trades to judge yet." : "") + "</div>";
   h += "<div class='dc-rk'>" + kpi("Result", usd(L.total), dcCls(L.total)) + kpi("Today", usd(L.today), dcCls(L.today)) + kpi("Won / lost", L.wins + " / " + L.losses) + kpi("Average win", usd(L.avgWin), "up") + kpi("Average loss", usd(L.avgLoss), "down") +
     // [#308] was "Model said" — read as the AI model; it is OUR estimate from the venue's published payout formula (lib/papertrade.js simPaid)
@@ -6653,11 +6653,17 @@ function dcWeekly(d) {
   el.innerHTML = h + "</div>";
 }
 var dcFirstJoin = null;
+function dcHardBasis(S) {   // [#1108] the hard stop counts trades opened from PAPERTRADE_HARD_STOP_FROM (#1107) when the feed carries it
+  var t = S && S.hardStopFrom ? new Date(S.hardStopFrom) : null;
+  return t && !isNaN(t) ? " counted from " + t.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Africa/Johannesburg" }) : " in total";
+}
 function dcRender() {
   _dc.ch = {};   // [#308] reset FIRST: it ran after dcReal, so the real-money graph lost its hover readings on every render
   try { dcReal(_dc.data); } catch (e) { var re = $("dc-real"); if (re) re.innerHTML = ""; }
   try { dcWeekly(_dc.data); } catch (e) { var we = $("dc-weekly"); if (we) we.innerHTML = ""; }   // [#970]
   var d = _dc.data, nEl = $("dc-now"), bEl = $("dc-board"), rEl = $("dc-recent"), mEl = $("dc-method"); if (!d || !nEl || !bEl || !rEl) return;
+  var sEl = $("dc-since"), sT = d.since ? new Date(d.since) : null;   // [5 Dec 2026] the record's start from the feed, not a fixed date
+  if (sEl && sT && !isNaN(sT)) sEl.textContent = sT.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Africa/Johannesburg" });
   var jn = {}; d.board.forEach(function (x) { if (x.joined) jn[x.joined] = (jn[x.joined] || 0) + 1; });   /* [#738] the founding seats' date = the most common one; a later seat is flagged */
   dcFirstJoin = Object.keys(jn).sort(function (a, b) { return jn[b] - jn[a]; })[0] || null;
   var models = d.board.filter(function (x) { return !x.baseline && !x.panel && !x.retired; }), P =   // [15 Oct] a retired seat keeps its scoreboard row only
