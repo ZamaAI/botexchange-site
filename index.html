@@ -512,6 +512,21 @@
   .vol-m i.fz { background: #3d6fc0; } .vol-m i.co { background: #c79a3a; } .vol-m i.ht { background: #c0673a; }
   .vol-m b { position: absolute; left: 15%; top: -2px; width: 1px; height: 9px; background: var(--ink2); opacity: .5; }
   .vol-stale { background: #fdf3e0; border: 1px solid #ecd9ac; color: #6b4a08; font-size: 12px; padding: 4px 10px; margin: 6px 0 8px; max-width: 900px; }
+  .lev-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; max-width: 900px; margin: 4px 0 10px; }
+  .lev-score { font: 700 30px var(--mono); line-height: 1; padding: 6px 10px; border: 1px solid var(--line); border-radius: 3px; }
+  .lev-score small { font-size: 13px; font-weight: 600; color: var(--ink3); margin-left: 2px; }
+  .lev-score.ht { color: #9a3f14; background: #fbeee6; border-color: #efcfbd; } .lev-score.co { color: var(--watch); background: #fdf3e0; border-color: #ecd9ac; }
+  .lev-score.fz { color: #1f4f9c; background: #e9f0fb; border-color: #c7d8f2; }
+  .lev-hl { flex: 1 1 320px; font-size: 13.5px; }
+  .lev-sp { display: flex; flex-direction: column; gap: 2px; }
+  .lev-spark { width: 168px; height: 22px; display: block; }
+  .lev-spark rect { fill: var(--ink3); } .lev-spark rect.ht { fill: #c0673a; } .lev-spark rect.co { fill: #c79a3a; } .lev-spark rect.fz { fill: #3d6fc0; }
+  .lev-spark .lev-8 { stroke: var(--ink2); stroke-width: .5; stroke-dasharray: 2 2; opacity: .6; }
+  .lev-m { display: inline-flex; gap: 1px; vertical-align: middle; margin-right: 6px; }
+  .lev-m i { width: 4px; height: 8px; background: var(--line); border-radius: 1px; }
+  .lev-m i.fz { background: #3d6fc0; } .lev-m i.co { background: #c79a3a; } .lev-m i.ht { background: #c0673a; } .lev-m i.nm { background: var(--ink3); }
+  .lev-after { border: 1px solid var(--line); border-left: 3px solid var(--ink); padding: 6px 12px; margin: 0 0 12px; max-width: 900px; font-size: 13px; }
+  .lev-after ul { list-style: none; margin: 4px 0; padding: 0; } .lev-after li { margin: 1px 0; } .lev-after li.ok { color: var(--ink); } .lev-after li.no { color: var(--ink3); }
   .vol-more { font: 600 11.5px var(--mono); padding: 3px 11px; border: 1px solid var(--line); background: #fff; cursor: pointer; color: var(--ink2); border-radius: 2px; margin: -8px 0 12px; }
   .fng-bar { position: relative; height: 8px; border-radius: 4px; margin: 12px 2px 24px; background: linear-gradient(90deg,#c5524a,#c58b4a,#a3a35c,#6aa46a,#3a9152); }
   .fng-mark { position: absolute; top: -5px; width: 3px; height: 18px; background: var(--ink); }
@@ -1194,6 +1209,7 @@
   <div class="mini-grid" id="desk"></div>
   <div id="oi-panel" class="hidden" style="margin-top:16px"></div>
   <div id="vol-panel" class="hidden" style="margin-top:16px"></div>
+  <div id="lev-panel" class="hidden" style="margin-top:16px"></div>
 
   <div class="kicker" id="whales">Smart money</div>
   <h2 class="sec">Following the whales</h2>
@@ -2755,6 +2771,76 @@ function renderVolPanel(d) {
   el.innerHTML = h; el.classList.remove("hidden");
   var mb = $("vol-more");
   if (mb) mb.onclick = function () { _volAll = true; [].slice.call(el.querySelectorAll("tr.vol-x")).forEach(function (tr) { tr.classList.remove("hidden"); }); mb.remove(); };
+}
+// [#1111] LEVERAGE — how crowded leverage is (1–10) on the market (BTC + ETH) and five majors, the 72 hours after a
+// flush, and the meter's own record against the base rate. From the bot's own hourly logger (Coinalyze, every exchange it
+// covers). Context only: no desk reads it. leverage absent (older feed) → hidden; null → a quiet "unavailable" line.
+var LEV_STALE_MIN = 150;
+function levWord(s) { return s == null ? "—" : s >= 9 ? "very crowded" : s >= 7 ? "crowded" : s >= 4 ? "normal" : "light"; }
+function levCls(s) { return s == null ? "nm" : s >= 9 ? "ht" : s >= 7 ? "co" : s >= 4 ? "nm" : "fz"; }
+function levMeter(s) {
+  var h = "<span class='lev-m' aria-hidden='true'>";
+  for (var i = 1; i <= 10; i++) h += "<i class='" + (s != null && i <= s ? levCls(s) : "") + "'></i>";
+  return h + "</span>";
+}
+function levPct(p) { return p == null || !isFinite(p) ? "<span class='src'>—</span>" : "<span class='num'>" + Math.round(p) + "</span>"; }
+function levHour(hk) { // 'YYYY-MM-DDTHH' → '4 Dec 22:00 UTC'
+  var t = new Date(String(hk) + ":00:00Z"); if (isNaN(t)) return esc(hk);
+  return t.getUTCDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][t.getUTCMonth()] + " " + ("0" + t.getUTCHours()).slice(-2) + ":00 UTC";
+}
+function levSpark(arr) {
+  var a = (arr || []).filter(function (x) { return x != null && isFinite(x); }); if (a.length < 12) return "";
+  var w = 168, h = 22, n = arr.length, bw = w / n, s = "";
+  arr.forEach(function (v, i) { if (v == null || !isFinite(v)) return; var bh = Math.max(1, v / 10 * h); s += "<rect x='" + (i * bw).toFixed(2) + "' y='" + (h - bh).toFixed(2) + "' width='" + Math.max(0.6, bw - 0.2).toFixed(2) + "' height='" + bh.toFixed(2) + "' class='" + levCls(v) + "'/>"; });
+  return "<svg class='lev-spark' viewBox='0 0 " + w + " " + h + "' preserveAspectRatio='none' role='img' aria-label='Market crowding, hourly, last 7 days'><line x1='0' x2='" + w + "' y1='" + (h - 0.8 * h).toFixed(1) + "' y2='" + (h - 0.8 * h).toFixed(1) + "' class='lev-8'/>" + s + "</svg>";
+}
+function renderLevPanel(d) {
+  var el = $("lev-panel"); if (!el) return;
+  if (!d || !("leverage" in d)) { el.classList.add("hidden"); el.innerHTML = ""; return; }
+  var v = d.leverage, h = "<div class='kicker'>Leverage</div>";
+  if (!v || !v.market) { el.innerHTML = h + "<div class='src' style='margin:4px 0 24px'>Leverage data unavailable right now.</div>"; el.classList.remove("hidden"); return; }
+  var t = new Date(v.asOf), clientAge = isNaN(t) ? null : (Date.now() - t.getTime()) / 6e4 - 60;
+  var age = Math.max(isFinite(v.ageMin) ? v.ageMin : -1, clientAge == null ? -1 : clientAge);
+  h += "<div class='src' style='margin:2px 0 6px'>Updated for the hour to " + (isNaN(t) ? "—" : ("0" + ((t.getUTCHours() + 1) % 24)).slice(-2) + ":00") + " UTC · perpetual futures, every major exchange combined (Coinalyze) · compared with each coin&rsquo;s own last 30 days</div>";
+  if (age > LEV_STALE_MIN) h += "<div class='vol-stale'>These readings are " + (age >= 120 ? Math.round(age / 60) + "h" : Math.round(age) + " min") + " old — the leverage logger has not updated since. Treat them as out of date.</div>";
+  var m = v.market;
+  h += "<div class='lev-head'><span class='lev-score " + levCls(m.score) + "'>" + (m.score == null ? "—" : m.score) + "<small>/10</small></span>" +
+    "<span class='lev-hl'><b>Market leverage: " + esc(levWord(m.score)) + "</b>" + (m.side ? " · " + esc(m.side) : "") +
+    "<br><span class='src'>BTC + ETH · open interest higher than " + (m.oiPct == null ? "—" : Math.round(m.oiPct)) + "% of the last 30 days · funding at the " + (m.fundPct == null ? "—" : Math.round(m.fundPct)) + "th percentile · long accounts at the " + (m.lsPct == null ? "—" : Math.round(m.lsPct)) + "th</span></span>" +
+    "<span class='lev-sp'>" + levSpark(v.spark) + "<span class='src'>last 7 days, hourly · line at 8</span></span></div>";
+  var a = v.after;
+  if (a) {
+    var tick = function (okk, yes, no) { return "<li class='" + (okk ? "ok" : "no") + "'>" + (okk ? "&#10003; " : "&middot; ") + esc(okk ? yes : no) + "</li>"; };
+    var vt = { UNWINDING: "Still unwinding", REBUILDING: "Rebuilding — leverage is back", RESET: "Reset", SETTLING: "Settling" }[a.verdict] || a.verdict;
+    h += "<div class='lev-after'><div><span class='vol-chip ex'>FLUSH</span><b>" + esc(a.side) + "</b> (" + esc((a.coins || []).join(" + ")) + ") at " + levHour(a.flushHour) + " · " + a.hoursSince + " h ago · <b>" + esc(vt) + "</b></div><ul>" +
+      tick(a.liqFaded, "Liquidations have faded", "Liquidations still running high") +
+      tick(a.cleared, "Leverage cleared (open interest " + a.oiVsBeforePct + "% vs before)", (a.rebuilding ? "Open interest back above where it was" : "Open interest " + a.oiVsBeforePct + "% vs before — not cleared yet")) +
+      tick(a.fundingNeutral, "Funding back to normal", "Funding still away from normal") + "</ul>" +
+      "<div class='src'>Read for 72 hours after a flush. Reset = leverage cleared and funding normal; Rebuilding = traders have levered straight back up.</div></div>";
+  } else if (v.lastFlush) {
+    h += "<div class='src' style='margin:2px 0 8px'>Last flush: " + esc(v.lastFlush.side) + " (" + esc((v.lastFlush.coins || []).join(" + ")) + ") at " + levHour(v.lastFlush.hour) + ".</div>";
+  }
+  var rows = (v.coins || []).map(function (c) {
+    var ch = c.oiChg24hPct;
+    return "<tr><td><b>" + esc(c.asset) + "</b></td><td class='rt'>" + levMeter(c.score) + "<span class='num'>" + (c.score == null ? "—" : c.score) + "</span><span class='vol-chip " + levCls(c.score) + "'>" + esc(levWord(c.score).toUpperCase()) + "</span></td>" +
+      "<td>" + (c.side ? esc(c.side) : "<span class='src'>—</span>") + "</td>" +
+      "<td class='rt'>" + levPct(c.oiPct) + "</td><td class='rt'>" + levPct(c.fundPct) + "</td><td class='rt'>" + levPct(c.lsPct) + "</td>" +
+      "<td class='rt'>" + (ch == null ? "<span class='src'>—</span>" : "<span class='num'>" + (ch > 0 ? "+" : "") + ch.toFixed(1) + "%</span>") + "</td></tr>";
+  }).join("");
+  h += "<div class='lm-wrap'><table class='data vol-t' aria-label='Leverage crowding by coin'><tr><th>Coin</th><th class='rt'>Crowding</th><th>Side</th><th class='rt' title='Percentile of open interest (in coins) vs the last 30 days'>Open int. pct</th><th class='rt' title='Percentile of funding vs the last 30 days'>Funding pct</th><th class='rt' title='Percentile of the share of accounts that are long vs the last 30 days'>Long accts pct</th><th class='rt'>OI 24h</th></tr>" + rows + "</table></div>";
+  var r = v.record;
+  if (r && r.baseHours) {
+    var pct = r.episodes ? Math.round(r.followed / r.episodes * 100) : null;
+    h += "<div class='src' style='margin:-8px 0 8px;max-width:900px'><b>Its record so far</b> (since " + levHour(r.since).replace(/ \d\d:00 UTC$/, "") + "): the market reading reached 8 or more <b>" + r.episodes + "</b> times; a flush followed within 72 hours <b>" + r.followed + "</b> times" + (pct != null ? " (" + pct + "%)" : "") +
+      ". After any hour at all, a flush followed within 72 hours " + (r.baseRate == null ? "—" : r.baseRate + "%") + " of the time." + (r.followed < 10 ? " Too few flushes yet to say whether a high reading means more than that." : "") + "</div>";
+  }
+  if (v.stables) h += "<div class='src' style='margin:0 0 10px'>Stablecoin supply $" + v.stables.supplyB + "B · " + (v.stables.chg1dPct >= 0 ? "+" : "") + v.stables.chg1dPct + "% in a day · " + (v.stables.chg7dPct >= 0 ? "+" : "") + v.stables.chg7dPct + "% in a week (DefiLlama).</div>";
+  h += "<details class='box' style='max-width:900px'><summary class='box-h'>What this measures</summary><div class='box-b' style='font-size:12.8px;color:var(--ink2)'>" +
+    "<b>Crowding</b> compares each coin with its own last 30 days, hour by hour, on three things: how much open interest there is (counted in coins, so a price move alone does not show up), how far funding is from normal in either direction, and how lopsided the long/short split of accounts is. The three are averaged onto 1&ndash;10. <b>Side</b> says which way it leans when funding and accounts agree." +
+    "<br><br>A <b>flush</b> is an hour whose liquidations are in the top 1% of the last 30 days <i>and</i> after which open interest is at least 3% lower three hours later &mdash; leverage actually leaving, not just a big candle. For 72 hours after one, the panel shows whether liquidations have faded, whether leverage has cleared or come straight back, and whether funding is back to normal." +
+    "<br><br>This says how crowded positioning is <b>now</b>. It is not a forecast: our own test of similar positioning signals in October found no edge at predicting the next day, which is why the panel publishes its own record against the base rate instead of a probability. The broader <b>BotExchange Risk Index</b> on the home page combines leverage with volatility, liquidity, macro and breadth; this panel is the leverage part in detail, per coin and hourly." +
+    "<br><br>Computed hourly by our own logger. Context, not a trade signal &mdash; no desk reads it.</div></details>";
+  el.innerHTML = h; el.classList.remove("hidden");
 }
 // [#507] every transfer into or out of a seat this season, dated — the pre-registered promise ("dated in the record, never
 // counted as return"). Hidden when there are none. Amounts are the venue's own record; direction unknown is said so.
@@ -6283,7 +6369,7 @@ function renderAll(d) {
   _feedForReveal = d;
   renderStamps(d); renderStrip(d.market); renderHeadline(d); renderFleetPnl(d); renderSeasonHistory(d); try { renderRules(d); } catch (e) {} renderStandings(d); try { renderWeeks(d); } catch (e) {} renderReferee(d); try { renderCalls(d); } catch (e) {} try { renderHero(d); } catch (e) {} try { renderLabExtended(d); } catch (e) {}
   try { renderHook(d); } catch (e) {}
-  renderChart(d); renderPlayers(d); renderSeasonStats(d); renderLearned(d); renderFloor(d); renderRiskIndex(d); renderDesk(d); try { renderVolPanel(d); } catch (e) {}   /* [#516] */ try { if (_deskKey || location.hash === "#/desks" || location.hash.indexOf("#/desk/") === 0) renderDeskPage(d, _deskKey); } catch (e) {} try { if (location.hash.indexOf("#/t/") === 0) renderTradePage(d, location.hash.slice(4)); } catch (e) {} renderHLWhales(d); renderTopTraders(d); renderLighterWhales(d); renderCalendar(d); renderCalMonth(d); renderThisWeek(d); renderIntel(d); renderIntelRail(d);
+  renderChart(d); renderPlayers(d); renderSeasonStats(d); renderLearned(d); renderFloor(d); renderRiskIndex(d); renderDesk(d); try { renderVolPanel(d); } catch (e) {}   /* [#516] */ try { renderLevPanel(d); } catch (e) {}   /* [#1111] */ try { if (_deskKey || location.hash === "#/desks" || location.hash.indexOf("#/desk/") === 0) renderDeskPage(d, _deskKey); } catch (e) {} try { if (location.hash.indexOf("#/t/") === 0) renderTradePage(d, location.hash.slice(4)); } catch (e) {} renderHLWhales(d); renderTopTraders(d); renderLighterWhales(d); renderCalendar(d); renderCalMonth(d); renderThisWeek(d); renderIntel(d); renderIntelRail(d);
   // [#289] the risk-rules card reads the FEED's enforced limits — the static prose went
   // stale once already (fleet breaker 6->7 at #214, wrong on this page for a week).
   // Static text above stays as the no-JS/old-feed fallback.
