@@ -6795,6 +6795,21 @@ function dcWeekly(d) {
     var o = K.coins[c];
     return "<tr><td>" + esc(c) + "</td><td>" + dcDir(o.side) + "</td><td>$" + esc(ecPx(o.entry)) + "</td><td>$" + esc(ecPx(o.refClose)) + "</td><td class='" + dcCls(o.openPct) + "'>" + dcPct(o.openPct) + "</td><td>" + esc(dcT(o.decidedAt, true)) +
       "</td><td>" + (o.counted ? (o.changed ? "side changed" : "side kept") : "under way when the seat was listed — shown, not counted") + "</td></tr>"; }).join("") + "</table></div>";
+  // [#1124] the $500 paper account from the season start (feed: weekly.paper) — the rule played the way a real account would
+  // trade it: a kept side is held, a flip re-sizes, fees per fill. Real money is the operator's call on weekly.paper.decideOn.
+  var PA = K.paper;
+  if (PA && PA.stake > 0) {
+    var dOn = PA.decideOn ? new Date(PA.decideOn + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }) : null;
+    var pFrom = new Date(PA.from).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Africa/Johannesburg" });
+    var usd2 = function (v) { return v == null || !isFinite(v) ? "—" : "$" + Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    var sgnUsd = function (v) { return v == null || !isFinite(v) ? "—" : (v < 0 ? "−" : "+") + usd2(Math.abs(v)); };
+    h += "<div class='rs' style='margin-top:12px'><b>Paper account — " + usd2(PA.stake).replace(".00", "") + " from the Season " + SEASON + " start (" + esc(pFrom) + ").</b> " +
+      usd2(PA.perCoin).replace(".00", "") + " on each coin, on the rule's side; a side that holds is held, a change of side closes and re-opens with the whole amount, fees charged on every fill. On paper only" +
+      (dOn ? " — whether the rule trades real money is decided on <b>" + esc(dOn) + "</b>." : ".") + "</div>";
+    if (!PA.started) h += "<div class='rs' style='margin-top:6px'>It starts with the first decision of the season" + (K.nextDecisionAt ? ", <b>" + esc(dcT(K.nextDecisionAt)) + " SAST</b>" : "") + ".</div>";
+    else h += "<div class='dc-rk' style='margin-top:8px'>" + kpi("Paper account", usd2(PA.value)) + kpi("Since the start", sgnUsd(PA.pnl) + (PA.pct == null ? "" : " (" + dcPct(PA.pct) + ")"), dcCls(PA.pnl)) +
+      coins.map(function (c) { var o = (PA.coins || {})[c] || {}; return kpi(c + (o.side ? " · " + o.side.toLowerCase() : ""), usd2(o.value), dcCls(o.pnl)); }).join("") + "</div>";
+  }
   var rec = K.record || {}, n = K.both ? K.both.weeks : 0;
   if (n) {
     h += "<div class='dc-rk' style='margin-top:10px'>" + coins.map(function (c) { var r = rec[c] || {}; return kpi(c + " since listing", dcPct(r.totalPct), dcCls(r.totalPct)) + kpi(c + " weeks right", (r.right || 0) + " of " + (r.weeks || 0)); }).join("") + "</div>";
