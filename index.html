@@ -1889,7 +1889,7 @@
         <tr><td style="white-space:nowrap">3 <span class="src">(15 Jul – 14 Aug)</span></td><td>79</td><td>13</td><td>16%</td><td class="down" style="white-space:nowrap">−$280.19</td></tr>
         <tr><td style="white-space:nowrap">4 <span class="src">(19 Aug – 6 Oct)</span></td><td>170</td><td>54</td><td>32%</td><td class="down" style="white-space:nowrap">−$62.55</td></tr>
         <tr><td style="white-space:nowrap">5 <span class="src">(6 Oct – 6 Nov)</span></td><td>103</td><td>27</td><td>26%</td><td class="up" style="white-space:nowrap">+$95.70</td></tr>
-        <tr><td style="white-space:nowrap">6 <span class="src">(6 Nov – 6 Dec)</span></td><td>344</td><td>146</td><td>42%</td><td class="up" style="white-space:nowrap">+$1,407.83</td></tr>
+        <tr><td style="white-space:nowrap">6 <span class="src">(6 Nov – 6 Dec)</span> <a href="/seasons/season6.html" class="src">summary</a></td><td>344</td><td>146</td><td>42%</td><td class="up" style="white-space:nowrap">+$1,407.83</td></tr>
         <tr><td style="white-space:nowrap">7 <span class="src" id="sh-from">(live)</span></td><td id="sh-trades">—</td><td id="sh-wins">—</td><td id="sh-wr">—</td><td id="sh-pnl" style="white-space:nowrap">—</td></tr>
       </table>
       <div class="src" style="margin-top:6px">Machines only (every AI desk, live and paper) — the human's record is on the leaderboard above. Season 1 was the education (all four original accounts, before the per-agent circuit breakers Season 2 shipped with). Full trade-by-trade record for every season: <a href="#/bots" style="color:var(--accent)">the archive →</a></div>
@@ -4730,13 +4730,15 @@ var archExpanded = false, archActor = "all", archOutcome = "all", archSortKey = 
 // [7 Nov] earlier seasons: the live feed carries only the current season, so each closed season's archive is kept as a static
 // file exactly as that season's last feed published it (data/seasons/season<N>-archive.json, from botexchange-data history).
 // The switch re-renders this same table; a closed season stays on screen across the live feed's refreshes.
-var PAST_SEASONS = [5, 4], archSeason = null, _archPast = {};
+var PAST_SEASONS = [6, 5, 4], archSeason = null, _archPast = {};
+// [#1125] a closed season's one-page summary (bot scripts/season_summary_1125.js, built from the frozen final board), from Season 6 on
+var SEASON_SUMMARY = { 6: "/seasons/season6.html" };
 function archSeasonBar() {
   var el = $("arch-seasons"); if (!el) return;
   var cur = archSeason == null ? SEASON : archSeason;
   el.innerHTML = "<span class='src' style='margin-right:6px;align-self:center'>Season</span>" + [SEASON].concat(PAST_SEASONS).map(function (n) {
     return "<button data-season='" + n + "'" + (n === cur ? " class='on'" : "") + ">" + n + (n === SEASON ? " · live" : "") + "</button>";
-  }).join("");
+  }).join("") + (SEASON_SUMMARY[cur] ? "<a class='src' style='align-self:center;margin-left:8px' href='" + SEASON_SUMMARY[cur] + "'>Season " + cur + " summary →</a>" : "");
   Array.prototype.forEach.call(el.querySelectorAll("button"), function (b) {
     b.onclick = function () {
       var n = parseInt(b.getAttribute("data-season"), 10);
