@@ -1038,7 +1038,7 @@
   <a href="#/calendar" data-page="calendar">Calendar</a>
   <a href="#/bots" data-page="bots">The Bots</a>
   <a href="#/models" data-page="models">Model Lab</a>
-  <a href="#/calls" data-page="calls" title="Trading calls — the Extended brief (live, scored); Beam on Coinbase and Particle on OpenSea (both ended)">Calls</a>
+  <a href="#/calls" data-page="calls" title="Trading calls — the Extended brief (live, scored); the many-small-positions paper test; Beam on Coinbase and Particle on OpenSea (both ended)">Calls</a>
   <a href="#/direction" data-page="direction" title="Paper Trade — BTC / ETH direction calls">Paper Trade</a>
   <a href="#/research" data-page="research" title="Research reports — dated token and stock notes, scored in public">Research</a>
   <a href="#/archive" data-page="archive">Archive</a>
@@ -1454,9 +1454,8 @@
   <div id="rs-note"></div>
 </div>
 <div class="page" data-page="direction">
-  <!-- [#1102, 3 Dec, operator "yes do the tab change"] two tabs: the BTC / ETH board (#/direction) and the many-small-positions
-       paper test (#/direction/many). The test used to sit under the board, between its scoreboard and its notes, and read as part of it. -->
-  <div class="subnav" id="pt-tabs" role="navigation" aria-label="Paper Trade tests"><a href="#/direction" data-pt="board" class="on" aria-current="page">BTC / ETH board</a><a href="#/direction/many" data-pt="many">Many small positions · 40 coins</a></div>
+  <!-- [#1113, 6 Dec, operator: "paper trade is btc and eth and its a website I want people to go to directly"] this page is the
+       BTC / ETH board only. The many-small-positions paper test (a second tab here from 3 Dec, #1102) moved to Calls: #/calls/many. -->
   <div id="pt-board">
   <!-- [#597/#598] PAPER TRADE (BTC / ETH): a market pulse for BTC and ETH on Hyperliquid (whales, funding, open interest, the models'
        lean) above the paper direction calls and their scoreboard. Data: direction_calls.json in the data repo, written every 30
@@ -1497,10 +1496,7 @@
   </div>
   <p class="src" id="dc-method" style="max-width:900px"></p>
   </div>
-  <div id="pt-many" class="hidden">
-  <!-- [#787] the many-small-positions paper book (bot #783): fade_seat.json from the data repo -->
-  <div id="fs-box"><p class="src">Loading the test…</p></div>
-  </div>
+  <p class="src" style="max-width:900px;margin-top:18px">The 40-coin “many small positions” paper test moved from this page to <a href="#/calls/many">Calls</a> on 6 Dec 2026.</p>
 </div>
 
 <div class="page" data-page="archive">
@@ -1749,6 +1745,15 @@
   <!-- [#565] EXTENDED CALLS: the bot's twice-daily Extended brief in public. Data: feed.extendedCalls (built from the bot's own
        pick log; the page never triggers a model call). A rules-only screen and five models (#740: two guests from 4 Nov; #748 Seed 1.6 Flash) each make up to three calls on
        Extended's liquid perps; every call is checked 12 hours later against real 15-minute bars. Candidates, not advice. -->
+  <!-- [#1113, 6 Dec] two tabs: the Extended brief with the two ended lanes (#/calls) and the many-small-positions paper test
+       (#/calls/many), which moved here from Paper Trade — that page is the BTC / ETH board only. -->
+  <div class="subnav" id="cl-tabs" role="navigation" aria-label="Calls"><a href="#/calls" data-cl="main" class="on" aria-current="page">Extended brief and ended lanes</a><a href="#/calls/many" data-cl="many">Many small positions · 40 coins</a></div>
+  <div id="cl-many" class="hidden">
+  <!-- [#787] the many-small-positions paper book (bot #783): fade_seat.json from the data repo -->
+  <p class="src" style="max-width:900px">Moved here from the Paper Trade page on 6 Dec 2026. Nothing about the test changed: the same rules, the same record.</p>
+  <div id="fs-box"><p class="src">Loading the test…</p></div>
+  </div>
+  <div id="cl-main">
   <div class="kicker">Trading calls · Extended brief (live) · twice a day · every call scored at 12 h</div>
   <h2 class="sec" id="calls">A rulebook and five AI models call Extended perps. Every call is scored.</h2>
   <p class="sub" style="max-width:900px">Twice a day (06:12 and 18:12 SAST) a rules-only screen reads Extended's most liquid perps — crypto, plus commodities, indices, FX and stocks — and proposes up to three trades from price, range and funding alone. Five AI models (Gemini and DeepSeek since 8 Oct; Beam 1.0 and Mercury 3 from 4 Nov; Seed 1.6 Flash from 4 Nov evening, Seed 2.0 Mini since 11 Nov) then read the same markets <i>and the news</i>, and either take the screen's setups or make calls of their own, with their own stop and target. Twelve hours later each call is checked on real 15-minute bars: target first, stop first, or still open, after taker fees. Nothing is removed afterwards.</p>
@@ -1782,6 +1787,7 @@
   <div id="os-calls"><span class="src">The OpenSea lane loads with the feed.</span></div>
   <!-- [S6] operator 9 Nov: Beam's decision log moved to the bottom of the page -->
   <div id="cb-decisions" style="margin-top:34px"></div>
+  </div>
 </div>
 
 <div class="page" data-page="about">
@@ -6543,14 +6549,18 @@ function rsWithdrawn() {
     w.map(function (x) { return "<li><b>" + esc(x.id) + "</b> · " + esc(x.name) + " · published " + esc(rsDate(x.publishedAt)) + ", withdrawn " + esc(rsDate(x.withdrawnAt)) + ". " + esc(x.reason) + "</li>"; }).join("") + "</ul></div>";
 }
 
-// [#1102] Paper Trade's two tabs. Called by the router BEFORE showPage, so the board is visible when its charts draw.
-function ptTab(which) {
-  var many = which === "many", b = document.getElementById("pt-board"), m = document.getElementById("pt-many"), t = document.getElementById("pt-tabs");
+// [#1113] Calls' two tabs (Paper Trade's from 3 to 6 Dec, #1102). Called by the router BEFORE showPage.
+function clTab(which) {
+  var many = which === "many", b = document.getElementById("cl-main"), m = document.getElementById("cl-many"), t = document.getElementById("cl-tabs");
   if (b) b.classList.toggle("hidden", many); if (m) m.classList.toggle("hidden", !many);
-  if (t) [].slice.call(t.querySelectorAll("a")).forEach(function (a) { var on = a.getAttribute("data-pt") === (many ? "many" : "board"); a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  if (t) [].slice.call(t.querySelectorAll("a")).forEach(function (a) { var on = a.getAttribute("data-cl") === (many ? "many" : "main"); a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
 }
-// ── [#787] MANY SMALL POSITIONS — a paper book test (bot #783), shown under Paper Trade. fade_seat.json from the data repo. ──
-var _fs = { data: null, at: 0 };
+// ── [#787] MANY SMALL POSITIONS — a paper book test (bot #783), shown under Calls since 6 Dec (#1113; under Paper Trade before). fade_seat.json from the data repo. ──
+var _fs = { data: null, at: 0, timer: null };
+function fsLoad() {   // [#1113] loads when Calls opens, refreshes every 5 minutes while that page is open
+  if (!_fs.timer) _fs.timer = setInterval(function () { var pg = document.querySelector('div.page[data-page="calls"]'); if (pg && pg.classList.contains("active")) fsFetch(); }, 300000);
+  fsFetch();
+}
 function fsFetch() {
   if (_fs.data && Date.now() - _fs.at < 240000) { fsRender(); return; }
   fetch("https://raw.githubusercontent.com/ZamaAI/botexchange-data/main/fade_seat.json?cb=" + Math.floor(Date.now() / 300000), { cache: "no-store" })
@@ -6606,8 +6616,7 @@ function fsRender() {
 // ── [#597] PAPER TRADE (BTC / ETH) (#/direction) — direction_calls.json from the data repo: paper BTC/ETH direction calls every 30 minutes ──
 var _dc = { data: null, timer: null, at: 0, coin: "BTC", ch: {}, lev: false };
 function dcLoad() {
-  if (!_dc.timer) _dc.timer = setInterval(function () { var pg = document.querySelector('div.page[data-page="direction"]'); if (pg && pg.classList.contains("active")) { dcFetch(); fsFetch(); } }, 300000);   // [#1102] the test's file refreshes too (its own tab)
-  fsFetch();
+  if (!_dc.timer) _dc.timer = setInterval(function () { var pg = document.querySelector('div.page[data-page="direction"]'); if (pg && pg.classList.contains("active")) { dcFetch(); } }, 300000);
   if (_dc.data && Date.now() - _dc.at < 120000) { dcRender(); return; }
   dcFetch();
 }
@@ -6718,8 +6727,8 @@ function dcReal(d) {
     (function () {
       var mB = S.marginBySeat || {}, dB = S.dailyStopBySeat || {}, mOf = function (b) { return Number(mB[b]) > 0 ? Number(mB[b]) : Number(S.margin); }, dOf = function (b) { return Number(dB[b]) > 0 ? Number(dB[b]) : S.dailyStop; };
       var own = many && bots.some(function (b) { return mOf(b) !== Number(S.margin) || (S.perSeatStop && dOf(b) !== S.dailyStop); });
-      if (!own) return " · $" + esc(Number(S.margin).toFixed(2)) + " × " + esc(S.leverage) + " per trade" + (many ? " each" : "") + (Number(S.margin) === 25 ? " since 2 Nov ($12.50 before)" : "") + " · " + (many && S.perSeatStop ? "each bot stops at −$" + esc(S.dailyStop) + " a day, both at −$" + esc(S.hardStop) + dcHardBasis(S) : "stops at −$" + esc(S.dailyStop) + " a day and −$" + esc(S.hardStop) + dcHardBasis(S));
-      return " · " + bots.map(function (b) { return esc(b) + " $" + esc(mOf(b).toFixed(2)) + " × " + esc(S.leverage) + " a trade" + (S.perSeatStop ? ", stops at −$" + esc(dOf(b)) + " a day" : ""); }).join(" · ") + " · both stop at −$" + esc(S.hardStop) + dcHardBasis(S);
+      if (!own) return " · $" + esc(Number(S.margin).toFixed(2)) + " × " + esc(S.leverage) + " per trade" + (many ? " each" : "") + (Number(S.margin) === 25 ? " since 2 Nov ($12.50 before)" : "") + " · " + (many && S.perSeatStop ? "each bot stops at −$" + esc(S.dailyStop) + " a day, all together at −$" + esc(S.hardStop) + dcHardBasis(S) : "stops at −$" + esc(S.dailyStop) + " a day and −$" + esc(S.hardStop) + dcHardBasis(S));
+      return " · " + bots.map(function (b) { return esc(b) + " $" + esc(mOf(b).toFixed(2)) + " × " + esc(S.leverage) + " a trade" + (S.perSeatStop ? ", stops at −$" + esc(dOf(b)) + " a day" : ""); }).join(" · ") + " · all stop together at −$" + esc(S.hardStop) + dcHardBasis(S);
     })() + ". A small test, not advice." + (small ? " Too few trades to judge yet." : "") + "</div>";
   h += "<div class='dc-rk'>" + kpi("Result", usd(L.total), dcCls(L.total)) + kpi("Today", usd(L.today), dcCls(L.today)) + kpi("Won / lost", L.wins + " / " + L.losses) + kpi("Average win", usd(L.avgWin), "up") + kpi("Average loss", usd(L.avgLoss), "down") +
     // [#308] was "Model said" — read as the AI model; it is OUR estimate from the venue's published payout formula (lib/papertrade.js simPaid)
@@ -7839,6 +7848,7 @@ function mlMethod(d) {
     if (name === "charts") { try { (_chSeries.length ? chRefresh : renderTradeCharts)(null); chStartPoll(); } catch (e) {} }
     if (name === "models") { try { mlLoad(); } catch (e) {} }
     if (name === "direction") { try { dcLoad(); } catch (e) {} }
+    if (name === "calls") { try { fsLoad(); } catch (e) {} }   // [#1113] the many-small-positions test lives on Calls
     if (name === "research") { try { rsLoad(); } catch (e) {} }   // [#709] the list, or one note when the hash is #/research/<slug>   // [#597] the direction-calls file loads on arrival and every 5 minutes while open   // [#254c] the benchmark file loads on first visit
     if (anchorId) {
       var el = document.getElementById(anchorId);
@@ -7858,8 +7868,10 @@ function mlMethod(d) {
       if (p === "desks") { showPage("desks"); try { renderDeskPage(_feedLast || _chFeed || {}, null); } catch (e) {} return; }
       // [#359] #/t/<id>: one room per trade (the /t/<id> Pages Function lands browsers here after serving the OG tags)
       if (/^t\/\d+$/.test(p)) { showPage("trade"); try { renderTradePage(_feedLast || _chFeed || {}, p.slice(2)); } catch (e) {} return; }
-      // [#1102] Paper Trade's tabs: #/direction = the BTC / ETH board, #/direction/many = the many-small-positions test
-      if (p === "direction" || p === "direction/many") { try { ptTab(p === "direction/many" ? "many" : "board"); } catch (e) {} showPage("direction"); return; }
+      // [#1113] Calls' tabs: #/calls = the Extended brief and the ended lanes, #/calls/many = the many-small-positions test.
+      // #/direction/many (the test's address from 3 to 6 Dec, #1102) still lands on it; #/direction is the BTC / ETH board.
+      if (p === "direction/many") { location.replace("#/calls/many"); return; }
+      if (p === "calls" || p === "calls/many") { try { clTab(p === "calls/many" ? "many" : "main"); } catch (e) {} showPage("calls"); return; }
       if (p.indexOf("research/") === 0) { showPage("research"); return; }   // [#709] one note: rsLoad reads the slug from the hash
       if (PAGES[p]) { showPage(p); return; }
     }
