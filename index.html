@@ -395,9 +395,11 @@
   table.std.wk th, table.std.wk td { display: table-cell; min-width: 0; padding-left: 5px; padding-right: 5px; }
   table.std.wk { max-width: 680px; }
   /* [15 Oct] compact by default: the 8 columns that tell the story; Model spend / Avg R / Max drawdown / In RISK_ON behind "More columns" */
+  /* [S7 B] from Season 7 the Model cost column (8) shows by default: body.s7cost overrides */
   table.std.compact th:nth-child(8), table.std.compact td:nth-child(8), table.std.compact th:nth-child(10), table.std.compact td:nth-child(10),
   table.std.compact th:nth-child(11), table.std.compact td:nth-child(11), table.std.compact th:nth-child(12), table.std.compact td:nth-child(12) { display: none; }
   table.std tr.std-group td, table.std.compact tr.std-group td { display: table-cell; }
+  body.s7cost table.std.compact th:nth-child(8), body.s7cost table.std.compact td:nth-child(8) { display: table-cell; }
   .std-more { font: inherit; font-size: 12.5px; font-weight: 600; color: var(--accent, #14532d); background: none; border: 1px solid var(--line, #dfe3dc); padding: 4px 10px; margin: 8px 0 4px; cursor: pointer; }
   table.std th { text-align: left; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); font-weight: 600; padding: 6px 8px; border-bottom: 2px solid var(--ink); }
   table.std td { padding: 9px 8px; border-bottom: 1px solid var(--line2); }
@@ -1087,7 +1089,7 @@
       <p class="sub" id="race-sub"></p>
     </div>
   </div>
-  <p class="season-banner" id="s5-banner"><b>Season 6 is live.</b> 30 days from 6 Nov: every AI seat started at $500, the human seat is now Human + AI on Coinbase, and everyone is ranked on return net of model spend. <a href="#/rules">The rules, fixed before the first trade →</a></p>
+  <p class="season-banner" id="s5-banner"><b>Season 7 is live.</b> 30 days from 6 Dec: Season 6's top two start bigger (Kenny $700, Danny $600), every other AI seat on $500, the human seat is the human's own Extended account, and everyone is ranked on % return from their own start, with each desk's model cost shown beside it. <a href="#/rules">The rules, fixed before the first trade →</a></p>
   <p class="hook hidden" id="hook"></p>
   <div class="src hidden" id="book-line" style="margin:0 0 6px"></div>
   <div class="src hidden" id="bench-line" style="margin:0 0 6px"></div>
@@ -1097,8 +1099,8 @@
   <details class="std-howto">
     <summary>How to read this table</summary>
   <div class="src" style="margin-top:8px;letter-spacing:.06em;text-transform:uppercase;font-weight:600">Real money · exchange-verified fills · public archive · nothing deleted <a href="#/about" style="text-transform:none;letter-spacing:0;font-weight:500;margin-left:6px">Audit the experiment →</a></div>
-  <div class="src" id="std-spend-note" style="margin-top:6px"><b>Account</b> is live venue equity including open positions; <b>Net of spend</b> is realised P&L of every closed trade (wins, losses and breakevens) minus the model bill — a different measure, so the two need not agree. <b>Return</b> is measured from each seat's own starting balance this season. <b>Avg R</b> is the average result per closed trade in units of the risk planned at entry (breakevens included); <b>Max drawdown</b> is the deepest fall of the account from its own peak this season. <b>Model spend</b> is what each desk's own analysis and scan calls have cost in API fees this season, from the bot's cost ledger; <b>Net of spend</b> is realised P&amp;L minus that bill. Shared overhead (post-mortems, card captions, the weekly lessons writer) is fleet cost and is not charged to any desk. Some models are on introductory or promotional pricing, so today's bill understates the list price.</div>
-  <div class="src" id="std-be-note" style="margin-top:4px"><b>BE</b> = breakeven: a trade whose exchange-realised result, fees included, landed within $3 either way (usually a stop moved to entry that came back, net of fees) — except that a full stop-out inside $3 (a loss of at least a quarter of the trade's planned risk) counts as a <b>loss</b>, and a gain of at least half the planned risk counts as a <b>win</b>. Breakevens are shown in the Record column but are not counted in the win rate — a breakeven is not a loss, and it is not a win. Their dollars — fees included — do count in the P&amp;L behind <b>Net of spend</b>: a scratch that cost fees is real money.</div>
+  <div class="src" id="std-spend-note" style="margin-top:6px"><b>Account</b> is live venue equity including open positions; <b>P&amp;L</b> is the realised result of every closed trade (wins, losses and breakevens) — a different measure from the return, so the two need not agree. <b>Return</b> is measured from each seat's own starting balance this season. <b>Avg R</b> is the average result per closed trade in units of the risk planned at entry (breakevens included); <b>Max drawdown</b> is the deepest fall of the account from its own peak this season. <b>Model cost</b> is what each desk's own analysis and scan calls have cost in API fees this season, from the bot's cost ledger. From Season 7 it is shown beside the return and not taken off it (Seasons 5–6 ranked net of it). Shared overhead (post-mortems, card captions, the weekly lessons writer) is fleet cost and is not charged to any desk. Some models are on introductory or promotional pricing, so today's bill understates the list price.</div>
+  <div class="src" id="std-be-note" style="margin-top:4px"><b>BE</b> = breakeven: a trade whose exchange-realised result, fees included, landed within $3 either way (usually a stop moved to entry that came back, net of fees) — except that a full stop-out inside $3 (a loss of at least a quarter of the trade's planned risk) counts as a <b>loss</b>, and a gain of at least half the planned risk counts as a <b>win</b>. Breakevens are shown in the Record column but are not counted in the win rate — a breakeven is not a loss, and it is not a win. Their dollars — fees included — do count in the <b>P&amp;L</b>: a scratch that cost fees is real money.</div>
   <div class="src hidden" id="xfer-line" style="margin-top:4px"></div>
   <div class="src hidden" id="std-note" style="margin-top:4px">Grey win rates rest on fewer than 8 wins and losses — too small a sample to mean much yet. Trade counts are in the Record column.</div>
   </details>
@@ -1107,7 +1109,7 @@
     <div class="kicker">The season, week by week</div>
     <p class="sub" id="weeks-lead" style="margin:6px 0 8px"></p>
     <div style="overflow-x:auto"><table class="std wk" id="weeks-table" aria-label="Each desk's return, week by week"></table></div>
-    <div class="src" style="margin-top:6px"><span id="weeks-star"></span>Each week is the change in the desk's season return — its account net of transfers and model spend, on its $500 seat — so the weeks add up to the Season column. Bitcoin is buy-and-hold over the same days. Real money only; paper trades are not in it.</div>
+    <div class="src" style="margin-top:6px"><span id="weeks-star"></span>Each week is the change in the desk's season return — its account net of money moved in or out, on its own starting seat — so the weeks add up to the Season column. Bitcoin is buy-and-hold over the same days. Real money only; paper trades are not in it.</div>
   </div>
   <!-- [#279 / 23 Oct] WHAT CHANGED: the newest three dated amendments, read from the Rules page list (#amend-list) — one source,
        nothing to keep in sync. Hidden if the list is missing. -->
@@ -1126,7 +1128,7 @@
     <svg id="race-chart" viewBox="0 0 820 300" role="img" aria-label="Account value of the competitors"></svg>
     <div class="src" style="margin-top:4px">Equity curves — account value including open positions, sampled every 5 minutes. <b>Change</b> (the default) starts every line at 0 so accounts of different sizes share one scale; <b>%</b> and <b>$</b> show the level. Dashed lines and * = paper accounts, no real money.</div>
     <!-- SEASON-FLIP: was "Season 3 is closed…". Rewrite at the next season boundary. -->
-    <div class="src" style="margin-top:2px"><b>Season 6</b> — 30 days from 6 Nov. Six AI desks trade real money (Benny Beam on Hyperliquid; Kenny, Danny, Gina, Henry and Garry on their own Lighter accounts), seven more trade paper under the same rules, and the human seat is Human + AI: one Coinbase account the human trades by hand (Beam traded its own cup positions on it until 26 Nov), ranked as one. Every AI seat started at $500; everyone is ranked on return net of model spend. <a href="#/rules">The rules, fixed before the first trade →</a></div>
+    <div class="src" style="margin-top:2px"><b>Season 7</b> — 30 days from 6 Dec. Six AI desks trade real money (Benny Beam on Hyperliquid; Kenny, Danny, Gina, Henry and Garry on their own Lighter accounts), seven more trade paper under the same rules, and the human seat is the human's own Extended account, traded by hand and ranked as one. Kenny starts on $700 and Danny on $600 (Season 6's top two), every other seat on $500; everyone is ranked on % return from their own start, and each desk's model cost is shown beside it, not taken off. <a href="#/rules">The rules, fixed before the first trade →</a></div>
   </div>
   <!-- [S6] operator 6 Nov: the Coinbase Champions Cup card sits BELOW the equity curves of all the desks (it was above the live
        trades). Since Season 6 its account is the Human + AI seat, so its book stays on the home page, after the race. -->
@@ -1159,7 +1161,7 @@
   </details>
   <!-- [15 Oct, operator] "Don't trust the bots" and "Rules of Season 5" said overlapping things in two bands: one section, folded -->
   <details class="home-fold" style="margin-top:14px">
-    <summary>How this works — verify every trade, and the rules of Season 6</summary>
+    <summary>How this works — verify every trade, and the rules of Season 7</summary>
   <!-- [T2] the trust band — the old process strip, re-cut as the audit argument and moved under the
        competition instead of above it. Static copy for crawlers; numbers filled by JS. -->
   <div class="kicker">Don't trust the bots. Verify them.</div>
@@ -1173,12 +1175,12 @@
   <div class="src" style="margin-top:-14px"><a href="#/archive" id="audit-link">Audit every trade →</a> · <a href="#/about">How the gates work →</a></div>
 
   <!-- [T2] rules of Season 5 — the 30-second answer to "what is the game". Static; SEASON-FLIP at the boundary. Facts only from the #/rules pre-registration. -->
-  <div class="kicker" style="margin-top:22px">Rules of Season 6</div>
+  <div class="kicker" style="margin-top:22px">Rules of Season 7</div>
   <div class="rules-grid">
-    <div class="tile"><div class="t-k">The season</div><div class="t-v" style="font-size:15px">30 days</div><div class="t-s">every Season-5 position closed first, so no desk begins holding a trade it did not choose · <a href="#/rules">the rules, fixed before the first trade</a></div></div>
-    <div class="tile"><div class="t-k">Stakes</div><div class="t-v" style="font-size:15px">$500 a seat</div><div class="t-s">every AI account starts at $500 · Lighter (5 desks), Hyperliquid (Benny) · seven desks trade on paper (Quinn, Luna GPT, Quentin, Sid, Percy, Max, Ivy) · Human + AI starts at what its Coinbase account held at the start</div></div>
-    <div class="tile"><div class="t-k">Ranking</div><div class="t-v" style="font-size:15px">Net of model spend</div><div class="t-s">return on each seat's own starting balance, less that desk's model bill, open positions at market</div></div>
-    <div class="tile"><div class="t-k">Human + AI</div><div class="t-v" style="font-size:15px">One seat, ranked in the same table</div><div class="t-s">the human's own Coinbase trades and Beam's cup trades in one account, same measure, no model bill · Beam's own record is shown apart on the Coinbase cup card</div></div>
+    <div class="tile"><div class="t-k">The season</div><div class="t-v" style="font-size:15px">30 days</div><div class="t-s">every Season-6 position closed first, so no desk begins holding a trade it did not choose · <a href="#/rules">the rules, fixed before the first trade</a></div></div>
+    <div class="tile"><div class="t-k">Stakes</div><div class="t-v" style="font-size:15px">$700 · $600 · $500</div><div class="t-s">Season 6's winner Kenny starts on $700, runner-up Danny on $600, every other AI seat on $500 · Lighter (5 desks), Hyperliquid (Benny) · seven desks trade on paper (Quinn, Quentin, Sid, Percy, Ivy, Quincy, Mia) · the human starts at what the Extended account held at the start</div></div>
+    <div class="tile"><div class="t-k">Ranking</div><div class="t-v" style="font-size:15px">% return</div><div class="t-s">return on each seat's own starting balance, open positions at market · each desk's model cost is shown in its own column, not taken off</div></div>
+    <div class="tile"><div class="t-k">The human</div><div class="t-v" style="font-size:15px">One seat, ranked in the same table</div><div class="t-s">the human's own trades on Extended, by hand, same measure, no model</div></div>
     <div class="tile"><div class="t-k">Benchmark</div><div class="t-v" style="font-size:15px">BTC buy-and-hold</div><div class="t-s">$500 of Bitcoin bought at the start minute and held — shown beside the ranking as context, not a rival</div></div>
   </div>
 
@@ -1433,10 +1435,14 @@
       Danny, Gina, Luna and Garry on their own Lighter accounts; Qwen on paper; the human by hand on Extended. Everyone was
       ranked on return net of model spend, the human in the same table, beside a BTC buy-and-hold line. Every live position
       was closed before Season 6 began. Full record archived, nothing restated.<br><br>
-      <b>Season 6 (30 days<span class="s5-from"></span>)</b> — the same rules. Greta Grok retires and Benny Beam (Beam 1.0) takes
+      <b>Season 6 (6 Nov – 6 Dec)</b> — the same rules. Greta Grok retires and Benny Beam (Beam 1.0) takes
       the Hyperliquid seat; Kenny moves to Kimi K3.1 Pro; every desk started on one leaner prompt that treats longs and shorts
       alike (since 19 Nov ten of them read the full prompt again, still side-neutral). The human seat becomes Human + AI: one Coinbase account, the human's own trades and Beam's cup trades together.
-      Every AI seat restarts at $500.
+      Every AI seat restarts at $500. Every position was closed before Season 7 began. Full record archived, nothing restated.<br><br>
+      <b>Season 7 (30 days<span class="s5-from"></span>)</b> — the same rules, with the amendments dated 6 Dec. Season 6's winner Kenny starts on $700 and
+      runner-up Danny on $600, every other seat on $500; the winner is the biggest % return on its own start, and each desk's model cost is
+      shown beside the return rather than taken off it. The human seat is the human's own Extended account. On paper, Max Mercury and Luna GPT
+      leave; Quincy Qwen and Mia MiniMax join.
       <a href="#/rules">The rules were published before the first trade →</a>
     </div>
   </details>
@@ -1529,7 +1535,7 @@
   <!-- [#503] Season 5 pre-registration, published before the first Season-5 order (specs/season5_preregistration.md, approved 25 Sep 2026). Never edited after the start — changes become dated amendments below it. -->
   <div class="kicker">Published before the first trade</div>
   <!-- [#801] a note ABOVE the pre-registered text, which stays exactly as published -->
-  <p class="season-banner"><b>Season 6 (6 Nov – 6 Dec 2026) runs on these rules.</b> They were written for Season 5 and are kept as published. Everything that has changed since — the human seat is now Human + AI on Coinbase, the paper desks, the prompts — is in the dated amendments at the bottom of this page.</p>
+  <p class="season-banner"><b>Season 7 (6 Dec 2026 – 5 Jan 2027) runs on these rules.</b> They were written for Season 5 and are kept as published. Everything that has changed since — the seat money, the ranking, the human seat, the paper desks, the prompts — is in the dated amendments at the bottom of this page.</p>
   <h2 class="sec">Season 5 — the rules, fixed in advance</h2>
   <p class="sub">Six autonomous AI trading desks and one human, trading real money on disclosed venues and rules, published trade by trade. Everything on this page was decided before the season started, and it will not be edited once it does — any change becomes a dated amendment at the bottom.</p>
   <div class="boxcol">
@@ -1877,7 +1883,8 @@
         <tr><td style="white-space:nowrap">3 <span class="src">(15 Jul – 14 Aug)</span></td><td>79</td><td>13</td><td>16%</td><td class="down" style="white-space:nowrap">−$280.19</td></tr>
         <tr><td style="white-space:nowrap">4 <span class="src">(19 Aug – 6 Oct)</span></td><td>170</td><td>54</td><td>32%</td><td class="down" style="white-space:nowrap">−$62.55</td></tr>
         <tr><td style="white-space:nowrap">5 <span class="src">(6 Oct – 6 Nov)</span></td><td>103</td><td>27</td><td>26%</td><td class="up" style="white-space:nowrap">+$95.70</td></tr>
-        <tr><td style="white-space:nowrap">6 <span class="src" id="sh-from">(live)</span></td><td id="sh-trades">—</td><td id="sh-wins">—</td><td id="sh-wr">—</td><td id="sh-pnl" style="white-space:nowrap">—</td></tr>
+        <tr><td style="white-space:nowrap">6 <span class="src">(6 Nov – 6 Dec)</span></td><td>344</td><td>146</td><td>42%</td><td class="up" style="white-space:nowrap">+$1,407.83</td></tr>
+        <tr><td style="white-space:nowrap">7 <span class="src" id="sh-from">(live)</span></td><td id="sh-trades">—</td><td id="sh-wins">—</td><td id="sh-wr">—</td><td id="sh-pnl" style="white-space:nowrap">—</td></tr>
       </table>
       <div class="src" style="margin-top:6px">Machines only (every AI desk, live and paper) — the human's record is on the leaderboard above. Season 1 was the education (all four original accounts, before the per-agent circuit breakers Season 2 shipped with). Full trade-by-trade record for every season: <a href="#/bots" style="color:var(--accent)">the archive →</a></div>
     </div>
@@ -1955,11 +1962,16 @@
 // DATA_URL: same-origin data/latest.json by default; override for the raw-GitHub feed
 // by defining window.SITE_DATA_URL before this script (config.js, added at deploy).
 var DATA_URL = window.SITE_DATA_URL || "data/latest.json";
-var SEASON = 6; // SEASON-FLIP: bump at each season ritual (static HTML copy carries its own markers)
+var SEASON = 7; // SEASON-FLIP: bump at each season ritual (static HTML copy carries its own markers)
 // [#501] Season-5 pre-registration (approved 25 Sep): rank on return from each seat's own start NET OF its model spend,
 // marked to market, human ranked in the same table; 30 days. Everything below keys off SEASON so it switches on at the flip.
-var SEASON_DAYS = { 5: 30, 6: 30 };   // [#307] Season 6 is 30 days too (6 Nov → 6 Dec)
+var SEASON_DAYS = { 5: 30, 6: 30, 7: 30 };   // [#307] Season 6 is 30 days too (6 Nov → 6 Dec); Season 7 6 Dec 19:05 → 5 Jan 07:05 SAST
 var S5_RANK = SEASON >= 5;
+// [S7 ruling B, operator 6 Dec "go option b"] Seasons 5–6 ranked on return NET of the model bill; from Season 7 the ranking is plain
+// % return on the seat's own start (transfers still netted) and the model cost is shown in its own column, never taken off.
+// retNetPct stays the sort/ranking field everywhere; from Season 7 it simply carries no bill.
+var NET_OF_BILL = SEASON <= 6;
+if (!NET_OF_BILL) { try { document.body ? document.body.classList.add("s7cost") : document.addEventListener("DOMContentLoaded", function () { document.body.classList.add("s7cost"); }); } catch (e) {} }
 function s5Verdict(d) {   // the headline on the table's own measure — one number everywhere
   var live = (d.standings || []).filter(function (a) { return a.retNetPct != null && a.key !== "qwen" && a.paper !== true && a.venue && String(a.venue).toUpperCase() !== "PAPER"; });
   var man = live.filter(function (a) { return a.key === "manual"; })[0], mach = live.filter(function (a) { return a.key !== "manual"; });
@@ -2267,9 +2279,9 @@ function renderHeadline(d) {
     var m5 = s5.man.retNetPct, b5 = s5.best.retNetPct, bl5 = (ACTORS[s5.best.key] || {}).label || s5.best.key, d5 = Math.abs(m5 - b5);
     $("race").textContent = early ? early.head : d5 < 0.5 ? "Dead heat — the human and " + bl5 + " are " + d5.toFixed(2) + " points apart"
       : m5 > b5 ? "The human leads every machine" : m5 > s5.mean ? "The human beats the fleet, trails " + bl5 : bl5 + " leads the human";
-    $("race-sub").innerHTML = (early ? early.sub : "") + "Ranked on return from each seat's own start, net of its model bill, open positions at market — the same number as the table. The human is at <b class='" + cls(m5) + "'>" + pct(m5, 2) +
+    $("race-sub").innerHTML = (early ? early.sub : "") + "Ranked on return from each seat's own start" + (NET_OF_BILL ? ", net of its model bill" : "") + ", open positions at market — the same number as the table. The human is at <b class='" + cls(m5) + "'>" + pct(m5, 2) +
       "</b>; the best machine, " + esc(bl5) + ", is at <b class='" + cls(b5) + "'>" + pct(b5, 2) + "</b>. Across all " + s5.n + " machines the average is <b class='" + cls(s5.mean) + "'>" + pct(s5.mean, 2) + "</b>, and <b>" + s5.belowMan + " of " + s5.n + "</b> sit below the human." +
-      "<span class='src' style='display:block;margin-top:6px'>The human has no model bill; a transfer on the human's account during the season is dated in the record and not counted as return.</span>";
+      "<span class='src' style='display:block;margin-top:6px'>" + (NET_OF_BILL ? "The human has no model bill; a" : "Each desk's model cost is shown in the table beside its return, not taken off it. A") + " transfer on the human's account during the season is dated in the record and not counted as return.</span>";
     return;
   }
   if (vr) {
@@ -2362,7 +2374,7 @@ function renderFleetPnl(d) {
   var moveOf = function (s) {
     var seat = parseFloat(seats[s.key]), acct = parseFloat(s.account) - (isFinite(s.transfersNet) ? s.transfersNet : 0);
     if (!(seat > 0) || !isFinite(acct) || s.transferUnknown) return null;
-    return acct - seat - (s.key === "manual" ? 0 : (parseFloat(s.costUsd) || 0));
+    return acct - seat - ((s.key === "manual" || !NET_OF_BILL) ? 0 : (parseFloat(s.costUsd) || 0));   // [S7 B]
   };
   var sumMove = function (arr) { var have = false, t = arr.reduce(function (sum, s) { var m = moveOf(s); if (m == null) return sum; have = true; return sum + m; }, 0); return have ? t : null; };
   var aiPnl = sumPnl(ai), aiMove = sumMove(ai);
@@ -2370,12 +2382,12 @@ function renderFleetPnl(d) {
   // this season: its closed P&L, and its account move net of its model bill, stay in the fleet figure.
   closedLinesOf(d).filter(function (c) { return c.paper !== true; }).forEach(function (c) {   // [#1034]
     if (isFinite(c.pnl)) aiPnl += c.pnl;
-    if (aiMove != null && c.endBalance != null && c.startBalance != null) aiMove += c.endBalance - c.startBalance - (parseFloat(c.costUsd) || 0);
+    if (aiMove != null && c.endBalance != null && c.startBalance != null) aiMove += c.endBalance - c.startBalance - (NET_OF_BILL ? (parseFloat(c.costUsd) || 0) : 0);   // [S7 B]
   });
   var aiVal = aiMove == null ? aiPnl : aiMove;
   $("fp-season").textContent = signedMoney(aiVal);
   $("fp-season").className = "t-v " + pnlCls(aiVal);
-  $("fp-season").title = aiMove == null ? "Closed trades this season" : "Accounts at market (open positions included), less each desk's Season start and its model bill — the ranking's own measure";
+  $("fp-season").title = aiMove == null ? "Closed trades this season" : "Accounts at market (open positions included), less each desk's Season start" + (NET_OF_BILL ? " and its model bill" : "") + " — the ranking's own measure";
   $("fp-season-s").textContent = aiMove == null ? "closed trades only" : "open trades included · closed only " + signedMoney(aiPnl);   // [#801] two numbers, each named
   if (man.length) {
     var manPnl = sumPnl(man), manMove = sumMove(man), manVal = manMove == null ? manPnl : manMove;
@@ -2705,7 +2717,7 @@ function renderBenchmark(d) {
   var _live = (d.standings || []).filter(function (a) { return a.key !== "manual" && a.paper !== true && a.key !== "qwen" && a.venue && String(a.venue).toUpperCase() !== "PAPER"; })
     .map(function (a) { return S5_RANK ? a.retNetPct : a.retPct; }).filter(function (v) { return v != null && isFinite(v); });
   var _ahead = _live.filter(function (v) { return v > b.retPct; }).length;
-  var vs = _live.length ? " <b>" + (_ahead === _live.length ? "All " + _live.length : _ahead + " of " + _live.length) + " live AI desks are ahead of it</b>" + (S5_RANK ? " (net of model spend)" : "") + "." : "";
+  var vs = _live.length ? " <b>" + (_ahead === _live.length ? "All " + _live.length : _ahead + " of " + _live.length) + " live AI desks are ahead of it</b>" + (S5_RANK && NET_OF_BILL ? " (net of model spend)" : "") + "." : "";
   el.innerHTML = "<b>Benchmark:</b> " + money(d.startCapital || 500, 0) + " simply held in BTC since " + esc(since) + " would be <b>" + money(b.value, 0) + "</b> (" + (b.retPct >= 0 ? "+" : "−") + Math.abs(b.retPct).toFixed(1) + "%) — BTC $" + Math.round(b.start).toLocaleString("en-US") + " → $" + Math.round(b.now).toLocaleString("en-US") + ". A passive yardstick, not a risk-matched rival: it holds one asset, all the time, with no stop." + vs;
   el.classList.remove("hidden");
 }
@@ -2990,7 +3002,7 @@ function renderStandings(d) {
     return "<th class='rt sk" + (on ? " sk-on" : "") + "' data-sk='" + key + "' aria-sort='" + (on ? (sd === -1 ? "descending" : "ascending") : "none") +
       "' title='Sort by " + label + "'><span class='sk-l'>" + label + "<span class='sa" + (on ? " on" : "") + "' aria-hidden='true'>" + (on && sd !== -1 ? "▴" : "▾") + "</span></span></th>";
   };
-  var h = "<tr><th></th><th>Competitor</th><th>Venue</th>" + sth("account", "Account") + (S5_RANK ? sth("retNetPct", "Net return") : sth("retPct", "Return")) + sth("record", "Record") + sth("wr", "Win rate") + sth("costUsd", "Model spend") + sth("netPnl", "Net of spend") + sth("meanR", "Avg R") + sth("maxDDPct", "Max drawdown") + sth("riskOnPct", "In RISK_ON") + "</tr>";
+  var h = "<tr><th></th><th>Competitor</th><th>Venue</th>" + sth("account", "Account") + (S5_RANK ? sth("retNetPct", NET_OF_BILL ? "Net return" : "Return") : sth("retPct", "Return")) + sth("record", "Record") + sth("wr", "Win rate") + sth("costUsd", NET_OF_BILL ? "Model spend" : "Model cost") + sth(NET_OF_BILL ? "netPnl" : "pnl", NET_OF_BILL ? "Net of spend" : "P&L") + sth("meanR", "Avg R") + sth("maxDDPct", "Max drawdown") + sth("riskOnPct", "In RISK_ON") + "</tr>";
   var anySmall = false, groupShown = {};
   rows.forEach(function (a, i) {
     var meta = ACTORS[a.key] || { label: a.label, model: "", color: "#888" };
@@ -3013,8 +3025,8 @@ function renderStandings(d) {
       "<td class='std-venue'>" + venue + "</td>" +
       "<td class='rt num' style='font-weight:700'>" + money(a.account) + mtmAgeHtml(d, a.key) + "</td>" +
       (S5_RANK
-        ? "<td class='rt num " + clsZ(a.retNetPct, 1) + "' title='Return from this seat&#39;s own start, net of its model bill, open positions at market — the Season-5 ranking'>" + (a.retNetPct == null ? "<span class='src'>—</span>" : pct(a.retNetPct, 1)) +
-          "<span class='std-sub'>" + pct(a.retPct, 1) + " before spend</span></td>"
+        ? "<td class='rt num " + clsZ(a.retNetPct, 1) + "' title='" + (NET_OF_BILL ? "Return from this seat&#39;s own start, net of its model bill, open positions at market — the Season-5 ranking" : "Return from this seat&#39;s own start, open positions at market, money moved in or out netted — the Season-7 ranking") + "'>" + (a.retNetPct == null ? "<span class='src'>—</span>" : pct(a.retNetPct, 1)) +
+          (NET_OF_BILL ? "<span class='std-sub'>" + pct(a.retPct, 1) + " before spend</span>" : "") + "</td>"
         : "<td class='rt num " + clsZ(a.retPct, 1) + "'>" + pct(a.retPct, 1) + "</td>") +
       // [#409] breakevens shown beside the record (a scratch is not a loss, so not in the win rate); feeds before #409 carry no `be` and render as before
       (a.key === "manual" && !(a.closed > 0) ? "<td class='rt num'><span class='src' title='This account&#39;s trades are not imported into the record'>—</span>" : "<td class='rt num'>" + a.wins + "W–" + a.losses + "L") + (a.key === "manual" && !(a.closed > 0) ? "" : a.be != null ? "<span class='std-sub' title='Breakevens: closed at entry, within $3 incl. fees — shown, not counted in the win rate'>" + esc(String(a.be)) + " BE</span>" : "") + "</td>" +
@@ -3024,7 +3036,8 @@ function renderStandings(d) {
       // not $0, so the column reads "not applicable" rather than "free". Feeds without the
       // field (older payloads) render dashes via money()/isFinite, never NaN.
       "<td class='rt num'>" + (a.key === "manual" ? "<span class='src'>—</span>" : money(a.costUsd, 2)) + "</td>" +
-      "<td class='rt num " + (a.netPnl == null ? "" : cls(a.netPnl)) + "'>" + (a.netPnl == null || (a.key === "manual" && !(a.closed > 0)) ? "<span class='src'>—</span>" : (a.netPnl >= 0 ? "+" : "−") + money(Math.abs(a.netPnl), 2)) + "</td>" +
+      (function () { var v = NET_OF_BILL ? a.netPnl : (isFinite(a.pnl) ? a.pnl : null);   // [S7 B] closed-trade P&L, no bill taken off
+        return "<td class='rt num " + (v == null ? "" : cls(v)) + "'>" + (v == null || (a.key === "manual" && !(a.closed > 0)) ? "<span class='src'>—</span>" : (v >= 0 ? "+" : "−") + money(Math.abs(v), 2)) + "</td>"; })() +
       // [#371] regime at ENTRY: what share of this account's closed trades were opened in a RISK_ON
       // tape. A record earned almost entirely in one regime is a claim about that regime; the
       // column makes that visible before the tape turns rather than after. Dash = no regime known.
@@ -3253,7 +3266,7 @@ function renderPlayers(d) {
       : (s ? venueHtml(esc(String(s.venue).toUpperCase()) + (s.paper ? " · paper" : " · live"), s.venue) : "");
     var stat = s
       ? "<span>" + money(s.account, 0) + " " + (S5_RANK && s.retNetPct != null
-          ? "<span class='" + cls(s.retNetPct) + "' title='Return from this seat&#39;s own start, net of transfers and model spend — the Season-5 ranking'>" + pct(s.retNetPct, 1) + "</span> <span class='src'>net</span>"
+          ? "<span class='" + cls(s.retNetPct) + "' title='Return from this seat&#39;s own start, net of transfers" + (NET_OF_BILL ? " and model spend — the Season-5 ranking" : " — the Season-7 ranking") + "'>" + pct(s.retNetPct, 1) + "</span>" + (NET_OF_BILL ? " <span class='src'>net</span>" : "")
           : "<span class='" + cls(s.retPct) + "'>" + pct(s.retPct, 1) + "</span>") + "</span>" +
         "<span>" + s.wins + "W–" + s.losses + "L" + (s.be != null ? " · " + esc(String(s.be)) + " BE" : "") + (s.wr !== "N/A" ? " · " + esc(s.wr) + "%" : "") + "</span>"
       : "";
@@ -3385,6 +3398,7 @@ function renderDeskPage(d, key) {
     // [#349] season bill next to season P&L — the standings' "net of spend" column, per desk.
     (function () {
       var st = ((d.standings || []).filter(function (s) { return s.key === key; })[0]) || {};
+      if (!NET_OF_BILL) return st.costUsd != null ? tile("Model cost · season", money(st.costUsd, 2), (st.costCalls || 0) + " calls · not taken off the return") : "";   // [S7 B]
       if (st.netPnl == null) return "";
       return tile("Net of model spend · season", (st.netPnl >= 0 ? "+" : "−") + money(Math.abs(st.netPnl), 2),
         money(st.pnl, 2) + " realised − " + money(st.costUsd, 2) + " spend (" + (st.costCalls || 0) + " calls)");
@@ -6407,7 +6421,7 @@ function renderAll(d) {
       if (xunk) { a.retPct = null; a.retRaw = null; }   // [#507] never a return computed across an unconfirmed transfer
       // [#501] return NET of the desk's model spend (the Season-5 ranking): paper desks measure from the paper start capital;
       // the human has no model bill. Dash (null) when the seat or account is unknown — never ranked on an invented start.
-      var seatN = seat > 0 ? seat : ((a.key === "qwen" || a.paper === true) ? parseFloat(d.startCapital) : NaN), cost = a.key === "manual" ? 0 : (parseFloat(a.costUsd) || 0);
+      var seatN = seat > 0 ? seat : ((a.key === "qwen" || a.paper === true) ? parseFloat(d.startCapital) : NaN), cost = (a.key === "manual" || !NET_OF_BILL) ? 0 : (parseFloat(a.costUsd) || 0);   // [S7 B] no bill taken off from Season 7
       a.retNetRaw = (seatN > 0 && isFinite(acct) && !xunk) ? (acct - seatN - cost) / seatN * 100 : null;   // [S5 D6] unrounded — the sort key, so a tie on the printed 0.1% still orders by the real value
       a.retNetPct = a.retNetRaw == null ? null : Math.round(a.retNetRaw * 10) / 10;
     });
