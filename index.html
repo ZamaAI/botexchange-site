@@ -1972,7 +1972,11 @@ var SEASON = 7; // SEASON-FLIP: bump at each season ritual (static HTML copy car
 // [#501] Season-5 pre-registration (approved 25 Sep): rank on return from each seat's own start NET OF its model spend,
 // marked to market, human ranked in the same table; 30 days. Everything below keys off SEASON so it switches on at the flip.
 var SEASON_DAYS = { 5: 30, 6: 30, 7: 30 };
-var SEASON_END = { 7: "2027-01-05T22:00:00.000Z" };   // [S7] planned end: midnight at the END of 5 Jan SAST (operator 6 Dec) — a plan shown on the site, nothing stops on it   // [#307] Season 6 is 30 days too (6 Nov → 6 Dec); Season 7 6 Dec 19:05 → 5 Jan 07:05 SAST
+var SEASON_END = { 7: "2027-01-05T22:00:00.000Z" };
+// [S7] the equity chart starts at the first point the bot wrote on the season's own basis. Season 7 began at 19:05 SAST but the bot
+// loaded it at the 20:29 restart: the points in between carry Season 6 paper balances (Quinn $698) and the Coinbase human seat ($4),
+// which the chart drew as a −$185 fall / a +$1,000 jump at the reset. Nothing else reads this; the feed is unchanged.
+var SEASON_CHART_FROM = { 7: "2026-12-06T18:30:00.000Z" };   // [S7] planned end: midnight at the END of 5 Jan SAST (operator 6 Dec) — a plan shown on the site, nothing stops on it   // [#307] Season 6 is 30 days too (6 Nov → 6 Dec); Season 7 6 Dec 19:05 → 5 Jan 07:05 SAST
 var S5_RANK = SEASON >= 5;
 // [S7 ruling B, operator 6 Dec "go option b"] Seasons 5–6 ranked on return NET of the model bill; from Season 7 the ranking is plain
 // % return on the seat's own start (transfers still netted) and the model cost is shown in its own column, never taken off.
@@ -6418,6 +6422,7 @@ function humanSeatLabels(d) {
 function renderAll(d) {
   try { tidyFeedStrings(d, 0); } catch (e) {}
   try { humanSeatLabels(d); } catch (e) {}
+  try { var _cf = SEASON_CHART_FROM[SEASON]; if (_cf) { var _ok = function (r) { return r && String(r.ts) >= _cf; }; if (d.equityHourly) d.equityHourly = d.equityHourly.filter(_ok); if (d.equityLive) d.equityLive = d.equityLive.filter(_ok); } } catch (e) {}   // [S7] see SEASON_CHART_FROM
   try { registerClosedLines(d); } catch (e) {}   // [#1034] before any list resolves a trade's name
   _liveFeed = d; setTimeout(function () { try { mlAnswer(); } catch (e) {} }, 0);   // after renderAll has computed retNetPct on the same object
   // [#248 S3] Return = (account − the seat's ACTUAL season start) / that start — the basis the #460 headline already uses.
