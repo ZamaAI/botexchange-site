@@ -514,16 +514,20 @@
   .vol-m i.fz { background: #3d6fc0; } .vol-m i.co { background: #c79a3a; } .vol-m i.ht { background: #c0673a; }
   .vol-m b { position: absolute; left: 15%; top: -2px; width: 1px; height: 9px; background: var(--ink2); opacity: .5; }
   .vol-stale { background: #fdf3e0; border: 1px solid #ecd9ac; color: #6b4a08; font-size: 12px; padding: 4px 10px; margin: 6px 0 8px; max-width: 900px; }
-  .lev-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; max-width: 900px; margin: 4px 0 10px; }
-  .lev-score { font: 700 30px var(--mono); line-height: 1; padding: 6px 10px; border: 1px solid var(--line); border-radius: 3px; }
+  .lev-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "sc hl sp" "sc ds sp"; align-items: start; gap: 4px 16px; max-width: 900px; margin: 4px 0 10px; }
+  .lev-score { grid-area: sc; font: 700 30px var(--mono); line-height: 1; padding: 6px 10px; border: 1px solid var(--line); border-radius: 3px; }
   .lev-score small { font-size: 13px; font-weight: 600; color: var(--ink3); margin-left: 2px; }
   .lev-score.ht { color: #9a3f14; background: #fbeee6; border-color: #efcfbd; } .lev-score.co { color: var(--watch); background: #fdf3e0; border-color: #ecd9ac; }
   .lev-score.fz { color: #1f4f9c; background: #e9f0fb; border-color: #c7d8f2; }
-  .lev-hl { flex: 1 1 320px; font-size: 13.5px; }
-  .lev-sp { display: flex; flex-direction: column; gap: 2px; }
+  .lev-hl { grid-area: hl; font-size: 13.5px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+  .lev-hl .vol-chip { white-space: nowrap; margin-left: 0; }
+  .lev-ds { grid-area: ds; font-size: 13.5px; }
+  .lev-mean { margin-top: 5px; color: var(--ink2); font-size: 13px; }
+  .lev-key { margin: -6px 0 12px; max-width: 900px; }
+  .lev-sp { grid-area: sp; display: flex; flex-direction: column; gap: 2px; }
   .lev-spark { width: 168px; height: 22px; display: block; }
   .lev-spark rect { fill: var(--ink3); } .lev-spark rect.ht { fill: #c0673a; } .lev-spark rect.co { fill: #c79a3a; } .lev-spark rect.fz { fill: #3d6fc0; }
-  .lev-spark .lev-8 { stroke: var(--ink2); stroke-width: .5; stroke-dasharray: 2 2; opacity: .6; }
+  .lev-spark .lev-8 { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 2; opacity: .7; vector-effect: non-scaling-stroke; }
   .lev-m { display: inline-flex; gap: 1px; vertical-align: middle; margin-right: 6px; }
   .lev-m i { width: 4px; height: 8px; background: var(--line); border-radius: 1px; }
   .lev-m i.fz { background: #3d6fc0; } .lev-m i.co { background: #c79a3a; } .lev-m i.ht { background: #c0673a; } .lev-m i.nm { background: var(--ink3); }
@@ -536,11 +540,28 @@
   .lev-pb { position: relative; width: 70px; height: 6px; background: var(--line); border-radius: 3px; flex: none; }
   .lev-pb i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--ink3); }
   .lev-pb b { position: absolute; left: 50%; top: -2px; width: 1px; height: 10px; background: var(--ink2); opacity: .5; }
-  .lev-ah { font-weight: 700; font-size: 13.5px; } .lev-ah .vol-chip { margin-left: 8px; }
+  .lev-ah { font-weight: 700; font-size: 13.5px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; } .lev-ah .vol-chip { margin-left: 0; white-space: nowrap; }
   .lev-lv { font: 600 11.5px var(--sans); } .lev-lv.high { color: #9a3f14; } .lev-lv.low { color: #1f4f9c; } .lev-lv.normal { color: var(--ink3); }
   .lev-rec { display: flex; flex-wrap: wrap; gap: 6px 26px; align-items: baseline; max-width: 900px; margin: 0 0 10px; padding: 8px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .lev-rec > div { display: flex; align-items: baseline; gap: 8px; } .lev-rn { font: 700 20px var(--mono); }
   .lev-rx { flex-basis: 100%; }
+  /* [7 Dec] the Leverage card on a phone: score beside the headline, the explanation and the 7-day strip full width under
+     them, and each coin's four comparison columns as one plain line under the coin, so nothing is cut off to the right */
+  .lev-t tr.lev-mr { display: none; } .lev-mn { white-space: nowrap; }
+  @media (max-width: 640px) {
+    .lev-head { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "sc hl" "ds ds" "sp sp"; gap: 8px 12px; }
+    .lev-hl { align-self: center; }
+    .lev-spark { width: 100%; height: 30px; }
+  }
+  @media (max-width: 860px) {
+    .lev-t th.lev-x, .lev-t td.lev-x, .lev-t .lev-w { display: none; }
+    .lev-t tr.lev-mr { display: table-row; }
+    .lev-t tr.lev-r td { border-bottom: 0; padding-bottom: 2px; white-space: normal; }
+    .lev-t tr.lev-mr td { white-space: normal; padding-top: 0; padding-bottom: 9px; color: var(--ink3); font-size: 11.5px; line-height: 1.5; }
+    .lev-t tr.lev-r td .src { white-space: nowrap; }
+  }
+  .lev-ls { display: none; }
+  @media (max-width: 480px) { .lev-t th.lev-l, .lev-t td.lev-l { display: none; } .lev-ls { display: inline; color: var(--ink2); } }
   .lev-after ul { list-style: none; margin: 4px 0; padding: 0; } .lev-after li { margin: 1px 0; } .lev-after li.ok { color: var(--ink); } .lev-after li.no { color: var(--ink3); }
   .vol-more { font: 600 11.5px var(--mono); padding: 3px 11px; border: 1px solid var(--line); background: #fff; cursor: pointer; color: var(--ink2); border-radius: 2px; margin: -8px 0 12px; }
   .fng-bar { position: relative; height: 8px; border-radius: 4px; margin: 12px 2px 24px; background: linear-gradient(90deg,#c5524a,#c58b4a,#a3a35c,#6aa46a,#3a9152); }
@@ -2846,7 +2867,7 @@ function levSpark(arr) {
   var a = (arr || []).filter(function (x) { return x != null && isFinite(x); }); if (a.length < 12) return "";
   var w = 168, h = 26, n = arr.length, bw = w / n, s = "";
   arr.forEach(function (v, i) { if (v == null || !isFinite(v)) return; var bh = Math.max(1, v / 10 * h); s += "<rect x='" + (i * bw).toFixed(2) + "' y='" + (h - bh).toFixed(2) + "' width='" + Math.max(0.6, bw - 0.2).toFixed(2) + "' height='" + bh.toFixed(2) + "' class='" + levCls(v) + "'/>"; });
-  return "<svg class='lev-spark' viewBox='0 0 " + w + " " + h + "' preserveAspectRatio='none' role='img' aria-label='Market crowding, hourly, last 7 days'><line x1='0' x2='" + w + "' y1='" + (h - 0.8 * h).toFixed(1) + "' y2='" + (h - 0.8 * h).toFixed(1) + "' class='lev-8'/>" + s + "</svg>";
+  return "<svg class='lev-spark' viewBox='0 0 " + w + " " + h + "' preserveAspectRatio='none' role='img' aria-label='Market crowding, hourly, last 7 days'>" + s + "<line x1='0' x2='" + w + "' y1='" + (h - 0.8 * h).toFixed(1) + "' y2='" + (h - 0.8 * h).toFixed(1) + "' class='lev-8'/></svg>";
 }
 // the market's funding sign from the BTC and ETH rows (the market block carries only percentiles)
 function levFundSide(v) {
@@ -2864,6 +2885,18 @@ function levSentence(m, fundSide) {
   if (l === "high") parts.push("more accounts long than usual"); else if (l === "low") parts.push("more accounts short than usual");
   return parts.length ? parts.join(", ") : "nothing far from its usual range";
 }
+// [7 Dec] what the reading means for someone deciding on a trade, in plain words. Every statement is relative to the last
+// 30 days (that is what the score measures) and none of them says which way price goes.
+function levMeaning(m) {
+  var s = m.score, tail = " This says how sharp a move could get, not which way price will go.";
+  if (s == null) return "";
+  var t = s >= 7 && m.side === "shorts crowded" ? "More traders than usual are short with borrowed money. If price rises, some can be forced to buy back, which can make a rally sharper." + tail
+    : s >= 7 && m.side === "longs crowded" ? "More traders than usual are long with borrowed money. If price falls, some can be forced to sell, which can make a drop sharper." + tail
+    : s >= 7 ? "More borrowed money than usual is in the market, on both sides, so a move either way could be sharper than usual." + tail
+    : s >= 4 ? "Borrowed positions are about their usual size. Forced buying or selling is no more likely than normal."
+    : "Less borrowed money than usual is in the market. Forced buying or selling is unlikely to drive the next move.";
+  return "<div class='lev-mean'><b>What it means:</b> " + esc(t) + "</div>";
+}
 function levPart(label, p, note) {
   var w = p == null || !isFinite(p) ? 0 : Math.max(2, Math.min(100, p)), lv = levLvl(p);
   return "<div class='lev-part'><span class='lev-pl'>" + esc(label) + "</span><span class='lev-pb' aria-hidden='true'><i style='width:" + w + "%'></i><b></b></span>" +
@@ -2876,14 +2909,15 @@ function renderLevPanel(d) {
   if (!v || !v.market) { el.innerHTML = "<div class='bxr-card lev-card'><div class='kicker' style='margin:0 0 6px'>Leverage meter</div><div class='src' style='margin:0 0 12px'>Leverage data unavailable right now.</div></div>"; el.classList.remove("hidden"); return; }
   var t = new Date(v.asOf), clientAge = isNaN(t) ? null : (Date.now() - t.getTime()) / 6e4 - 60;
   var age = Math.max(isFinite(v.ageMin) ? v.ageMin : -1, clientAge == null ? -1 : clientAge);
-  var m = v.market, fs = levFundSide(v);
+  var m = v.market, fs = levFundSide(v), sp = levSpark(v.spark);
   var h = "<div class='bxr-card lev-card'><div class='kicker' style='margin:0 0 10px'>Leverage meter</div>";
   if (age > LEV_STALE_MIN) h += "<div class='vol-stale'>These readings are " + (age >= 120 ? Math.round(age / 60) + "h" : Math.round(age) + " min") + " old — the leverage logger has not updated since. Treat them as out of date.</div>";
   h += "<div class='lev-head'><span class='lev-score " + levCls(m.score) + "'>" + (m.score == null ? "—" : m.score) + "<small>/10</small></span>" +
     "<span class='lev-hl'><b class='lev-big'>Leverage is " + esc(levWord(m.score)) + "</b>" + (m.side && m.side !== "mixed" ? " <span class='vol-chip " + levCls(m.score) + "'>" + esc(m.side.toUpperCase()) + "</span>" : "") +
-    "<br>" + esc(levSentence(m, fs).replace(/^./, function (c) { return c.toUpperCase(); })) + ".</span>" +
-    "<span class='lev-sp'>" + levSpark(v.spark) + "<span class='src'>Last 7 days · dashed line = 8</span></span></div>";
-  h += "<div class='lev-parts'>" + levPart("Open interest", m.oiPct) + levPart("Funding", m.fundPct) + levPart("Long accounts", m.lsPct) + "</div>";
+    "</span><div class='lev-ds'>" + esc(levSentence(m, fs).replace(/^./, function (c) { return c.toUpperCase(); })) + "." + levMeaning(m) + "</div>" +
+    (sp ? "<span class='lev-sp'>" + sp + "<span class='src'>Last 7 days · dashed line = 8</span></span>" : "") + "</div>";
+  h += "<div class='lev-parts'>" + levPart("Open interest", m.oiPct) + levPart("Funding", m.fundPct) + levPart("Accounts long", m.lsPct) + "</div>" +
+    "<div class='src lev-key'>Where each stands against its own last 30 days: 0 is the lowest, 100 the highest, the tick is the middle.</div>";
   var a = v.after;
   if (a) {
     var tick = function (okk, yes, no) { return "<li class='" + (okk ? "ok" : "no") + "'>" + (okk ? "&#10003; " : "&#9675; ") + esc(okk ? yes : no) + "</li>"; };
@@ -2896,14 +2930,17 @@ function renderLevPanel(d) {
   } else if (v.lastFlush) {
     h += "<div class='src' style='margin:0 0 10px'>Last flush: " + esc(v.lastFlush.side) + " on " + esc((v.lastFlush.coins || []).join(" + ")) + " at " + levHour(v.lastFlush.hour) + ".</div>";
   }
-  var cell = function (p) { var lv = levLvl(p); return "<td class='rt'>" + (lv ? "<span class='lev-lv " + lv + "'>" + lv + "</span> <span class='num src'>" + Math.round(p) + "</span>" : "<span class='src'>—</span>") + "</td>"; };
+  var cell = function (p) { var lv = levLvl(p); return "<td class='rt lev-x'>" + (lv ? "<span class='lev-lv " + lv + "'>" + lv + "</span> <span class='num src'>" + Math.round(p) + "</span>" : "<span class='src'>—</span>") + "</td>"; };
+  var word = function (label, p) { var lv = levLvl(p); return lv ? label + ": " + lv + " (" + Math.round(p) + ")" : null; };
   var rows = (v.coins || []).map(function (c) {
     var ch = c.oiChg24hPct;
-    return "<tr><td><b>" + esc(c.asset) + "</b></td><td>" + levMeter(c.score) + "<span class='num'>" + (c.score == null ? "—" : c.score) + "</span> <span class='src'>" + esc(levWord(c.score)) + "</span></td>" +
-      "<td>" + (c.side && c.side !== "mixed" ? esc(c.side) : "<span class='src'>mixed</span>") + "</td>" + cell(c.oiPct) + cell(c.fundPct) + cell(c.lsPct) +
-      "<td class='rt'>" + (ch == null ? "<span class='src'>—</span>" : "<span class='num'>" + (ch > 0 ? "+" : "") + ch.toFixed(1) + "%</span>") + "</td></tr>";
+    var mob = [word("Open interest", c.oiPct), word("Funding", c.fundPct), word("Accounts long", c.lsPct), ch == null ? null : "Open interest in 24h: " + (ch > 0 ? "+" : "") + ch.toFixed(1) + "%"].filter(Boolean).join(" · ");
+    return "<tr class='lev-r'><td><b>" + esc(c.asset) + "</b></td><td><span class='lev-mn'>" + levMeter(c.score) + "<span class='num'>" + (c.score == null ? "—" : c.score) + "</span></span> <span class='src'>" + esc(levWord(c.score)) + "</span></td>" +
+      "<td class='lev-l'>" + (c.side && c.side !== "mixed" ? esc(c.side).replace(/ crowded$/, "<span class='lev-w'> crowded</span>") : "<span class='src'>mixed</span>") + "</td>" + cell(c.oiPct) + cell(c.fundPct) + cell(c.lsPct) +
+      "<td class='rt lev-x'>" + (ch == null ? "<span class='src'>—</span>" : "<span class='num'>" + (ch > 0 ? "+" : "") + ch.toFixed(1) + "%</span>") + "</td></tr>" +
+      (mob ? "<tr class='lev-mr'><td colspan='7'>" + (c.side ? "<span class='lev-ls'>Leaning: " + esc(c.side) + " · </span>" : "") + esc(mob) + "</td></tr>" : "");
   }).join("");
-  h += "<div class='lm-wrap' style='margin-bottom:8px'><table class='data vol-t' aria-label='Leverage crowding by coin'><tr><th>Coin</th><th>Crowding</th><th>Leaning</th><th class='rt'>Open interest</th><th class='rt'>Funding</th><th class='rt'>Long accounts</th><th class='rt'>OI 24h</th></tr>" + rows + "</table></div>";
+  h += "<div class='lm-wrap' style='margin-bottom:8px'><table class='data vol-t lev-t' aria-label='Leverage crowding by coin'><tr><th>Coin</th><th>Crowding</th><th class='lev-l'>Leaning</th><th class='rt lev-x'>Open interest</th><th class='rt lev-x'>Funding</th><th class='rt lev-x'>Accounts long</th><th class='rt lev-x'>Open interest, 24h change</th></tr>" + rows + "</table></div>";
   h += "<div class='src' style='margin:0 0 10px'>Each coin against its own last 30 days: 50 is normal, 80+ high, 20 or below low. Open interest is counted in coins, so a price move alone does not show up.</div>";
   var r = v.record;
   if (r && r.baseHours) {
