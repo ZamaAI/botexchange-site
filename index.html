@@ -1728,6 +1728,7 @@
   <details class="ml-sec hidden" id="ml-screens-box" open>
     <summary>The first test every new model takes</summary>
     <p class="sub" style="max-width:980px">Since 20 Nov 2026 every model we consider answers the same <b>580 chart questions</b>: June to October 2026, Bitcoin and Solana, with the coin's name and the dates hidden and prices rescaled. Each answer is compared, chart by chart, with the answer of <b>Garry's model</b> (GLM 5.3 Flash, which trades one of our live desks) on the same chart. A model that is clearly worse is stopped early. Passing earns a paper seat, where the real question is answered; it is not a ranking. From 8 Dec a second test on <b>November 2026</b> (120 charts), a falling month, sits beside it, so every model is also seen in a falling market; the table says which months each row covers. Three rows cover all eleven months, January to November 2026 (1,304 charts).</p>
+    <div id="ml-screens-graphs"></div>
     <div class="ml-wrap"><table class="data ml-table" id="ml-screens"></table></div>
     <div class="src" id="ml-screens-legend"></div>
   </details>
@@ -7196,6 +7197,32 @@ function mlScreens(j) {
       "<td class='rt'>" + (r.costUsd == null ? "—" : "$" + r.costUsd.toFixed(2)) + "</td></tr>";
   });
   t.innerHTML = h;
+  // [#1149] 8 Dec: the same results as bars, one graph per span so every bar in a graph is on the same charts: the standard
+  // June–October test (every model) and the eleven-month test. A model's newest run on that span; pilot drops left out. Colour = kind.
+  var g = $("ml-screens-graphs");
+  if (g) {
+    var graph = function (want) { var seen = {}, out = [];
+      rows.forEach(function (r) { var v = r.vsRef, m = mlMonths(r.sets);
+        if (m !== want || /^DROPPED/.test(String(r.verdict || "")) || !v || v.per100 == null) return;
+        var k = r.model + "|" + (r.effort || "") + "|" + (r.route || ""); if (seen[k]) return; seen[k] = 1;   // rows are newest first
+        var seat = ML_SEATS[mlShort(r.model)], ci = v.ci && v.ci.length === 2 ? v.ci : null;
+        out.push({ name: mlPretty(r.model).replace(/^Claude /, ""), sub: r.effort || "default",   // the label column is narrow: the full name and route are in the tip and the table
+          kind: seat ? "seat" : "cand", v: v.per100, lo: ci ? ci[0] : null, hi: ci ? ci[1] : null, label: "<b>" + mlSigned(v.per100, 1) + "R</b>",
+          tip: "<b>" + esc(mlPretty(r.model)) + "</b> · " + esc(r.effort || "default") + " effort" + (r.route && r.route !== "OpenRouter" ? " · " + esc(r.route) : "") + "<br>" + mlSigned(v.per100, 1) + "R per 100 charts against Garry's model" +
+            (ci ? "<br>90% interval " + mlSigned(ci[0], 1) + " to " + mlSigned(ci[1], 1) : "") + "<br>" + r.charts + " charts, " + esc(m) + (seat ? "<br>" + esc(seat) + "'s model today" : "") });
+      });
+      // a phone hides the grey sub-label: where a model appears more than once (Haiku at three thinking levels) the level goes in the name
+      var n = {}; out.forEach(function (x) { n[x.name] = (n[x.name] || 0) + 1; });
+      out.forEach(function (x) { if (n[x.name] > 1) { x.name += " " + x.sub; x.sub = ""; } });
+      return out.sort(function (a, b) { return b.v - a.v; }); };
+    var note = function (items) { var up = items.filter(function (x) { return x.lo != null && x.lo > 0; }).length, dn = items.filter(function (x) { return x.hi != null && x.hi < 0; }).length;
+      return (up || dn ? up + " proven ahead, " + dn + " proven behind." : "Every interval crosses zero: none is proven ahead or behind.") + " The word after a name is its thinking level."; };
+    var std = graph("Jun–Oct"), lng = graph("Jan–Nov"), cards = "";   // the word after a name is its thinking level
+    if (std.length) cards += mlCard("Standard test · June–October 2026", "Against Garry's model on the same 580 charts · R per 100 charts · right of zero = ahead · line = 90% interval", mlBars(std, { signed: true }), note(std));
+    if (lng.length) cards += mlCard("Long test · January–November 2026", "Against Garry's model on the same 1,304 charts · R per 100 charts · right of zero = ahead · line = 90% interval", mlBars(lng, { signed: true }),
+      note(lng) + " November alone (120 charts) is in the table.");
+    g.innerHTML = cards ? mlLegend([["sw k-cand", "Candidate model"], ["sw k-seat", "Holds one of our live seats today"]]) + "<div class='ml-grid'>" + cards + "</div>" : "";
+  }
   $("ml-screens-legend").innerHTML = "Results are in R per 100 charts: each chart's trade counts its result in units of the risk taken (a stop is −1R), and a chart the model passed on counts 0. " +
     "<b>Difference</b> = the model minus Garry's model on the same charts, with its interval (charts on the same day count as one). A verdict needs that interval to be wholly above zero (better) or below it (worse); otherwise it is \"not worse\". " +
     "<b>Always long</b> = buying every chart with a 2% stop, for scale. Idea quality only: no fees, slippage, position sizing or our live gates. Calls are sent through OpenRouter unless the row says otherwise; cost is what that test cost.";
@@ -8023,7 +8050,7 @@ function mlMethod(d) {
       d.providersTable.slice(0, 14).map(function (p) { return "<tr><td class='ml-model'>" + esc(p.provider) + "</td><td class='rt'>" + p.calls + "</td><td class='rt'>" + mlFmt(p.medianSec, 1, "s") + "</td><td class='rt'>" + (p.outPerSec || "—") + "</td><td>" + p.models.map(function (x) { return esc(ML_NAMES[x] || x); }).join(", ") + "</td></tr>"; }).join("") +
       "</table></div>" + (d.providersTable.length > 14 ? "…and " + (d.providersTable.length - 14) + " more with a handful of answers each. " : "") + "A failed call names no provider, so this table shows who served, not who failed.</div></details>" : "") +
     "<details class='box'><summary class='box-h'>Changelog</summary><div class='box-b ml-prose'><ul>" +
-      "<li><b>8 Dec 2026 (night)</b> — the long test: January to May 2026 added for Garry's model, Haiku 5.5 and Opus 5.5 (1,304 charts in all). Against Garry's model: Opus +6.4R per 100 charts (interval −1.1 to +13.6), Haiku low +3.4, Haiku medium +3.4; all not worse, none proven. The gaps come from how often each model buys in months that mostly fell.</li>" +
+      "<li><b>8 Dec 2026 (night)</b> — the long test: January to May 2026 added for Garry's model, Haiku 5.5 and Opus 5.5 (1,304 charts in all). Against Garry's model: Opus +6.4R per 100 charts (interval −1.1 to +13.6), Haiku low +3.4, Haiku medium +3.4; all not worse, none proven. The gaps come from how often each model buys in months that mostly fell. Two graphs now sit above the first-test table: every model on the standard June–October charts, and the eleven-month test.</li>" +
       "<li><b>8 Dec 2026 (late)</b> — Tencent HY4 Flash took the standard first test: not worse than Garry's model (−3.6R per 100 charts, interval −15.6 to +8.3), but it trades on nearly every chart and takes about a minute a chart. Claude Haiku 5.5 at low against medium thinking, chart by chart, on 1,304 charts from January to November 2026: no difference (+0.1R per 100 charts, interval −3.5 to +3.6). Henry's desk keeps its setting.</li>" +
       "<li><b>8 Dec 2026 (evening)</b> — correction: since it began on 20 Nov the first test had no prices after 3 October 2026, so October's charts counted as no trade for every model. All tests are re-scored from their saved answers and no verdict changed. With October counted, Garry's model made −6.6R per 100 charts (it read −1.6R), Opus 5.5 is 1.1R ahead of it and Fable 5.2 0.8R behind, not 4.5R and 4.3R behind as the two lines below say. A November test (a falling month, 120 charts) now sits beside the standard one. New today: Inkling 2 Mini, GLM 5.4 and Tencent HY4 Flash.</li>" +
       "<li><b>8 Dec 2026</b> — three more Claude tests, also sent to Anthropic directly. Claude Fable 5.2 took the standard first test: not worse than Garry's model and not better (−4.3R per 100 charts, interval −14.4 to +5.5), level with Opus, trading on 70% of charts. Claude Haiku 5.5 took it at low, medium and high thinking: all three not worse, and more thinking did not score better. Opus, Fable and Claude Sonnet 5.5 answered 24 of our real desk prompts, all 24 in the right format. The table now names each row's thinking level.</li>" +
