@@ -36,6 +36,27 @@
   .num { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: .96em; }
   .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
   .hidden { display: none !important; }
+  /* [#1142] Market now + trend board (Markets) and the one market line on Home */
+  .mn-brief { border: 1px solid var(--line); border-radius: 12px; padding: 4px 16px; margin: 8px 0 14px; background: var(--bg2); }
+  .mn-line { display: grid; grid-template-columns: 104px 1fr; gap: 12px; padding: 9px 0; line-height: 1.5; }
+  .mn-line + .mn-line { border-top: 1px solid var(--line); }
+  .mn-line b { color: var(--ink); }
+  table.data.tb { width: 100%; }
+  table.data.tb td, table.data.tb th { white-space: nowrap; }
+  table.data.tb td:last-child, table.data.tb th:last-child { white-space: normal; min-width: 170px; padding-left: 18px; }
+  .tb-subrow { display: none; }
+  .tb-ma span { font-size: 12px; margin-left: 3px; }
+  .home-mkt { font-size: 14px; line-height: 1.5; padding: 9px 14px; border: 1px solid var(--line); border-radius: 10px; margin: 0 0 16px; background: var(--bg2); }
+  .home-mkt b { margin-right: 6px; color: var(--ink); } .home-mkt a { margin-left: 6px; white-space: nowrap; }
+  @media (max-width: 760px) {
+    .tb-x { display: none; }
+    .tb-subrow { display: table-row; }
+    table.data.tb tr.tb-subrow td { font-size: 12px; color: var(--ink3); padding-top: 0; white-space: normal; }
+    table.data.tb tr.tb-main td { border-bottom: 0; padding-bottom: 2px; }
+    .tb-note { display: none; }
+    .mn-line { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    table.data.tb td:last-child, table.data.tb th:last-child { min-width: 0; padding-left: 8px; }
+  }
   /* [#565] Extended Calls */
   .ec-cta { display: inline-block; background: var(--ink); color: #fff; text-decoration: none; font-weight: 700; font-size: 13px; padding: 8px 14px; border-radius: 3px; margin-right: 8px; }
   .ec-cta:hover { background: var(--accent); }
@@ -1097,11 +1118,12 @@
        indicator numbers. SEASON-FLIP: rewrite the season line at the next season boundary. -->
   <!-- [T2c] hero text left, the real-money P&L tiles flush right beside it (they sat in dead space
        under the hero); one sentence per line; the season/accounts facts appear ONCE. -->
+  <div id="home-mkt" class="home-mkt hidden"></div>   <!-- [#1142] one market line; the full read is on Markets -->
   <div class="hero-row">
   <div class="hero">
-    <div class="kicker" id="hero-kicker">Season 6 · 30 days</div>
+    <div class="kicker" id="hero-kicker">Season 7 · 30 days</div>
     <h1 class="hero-h" id="hero-h">6 AIs on real money. 7 on paper. 1 human + AI team.</h1>
-    <p class="hero-sub" id="hero-sub">Six AI desks trade real money from $500 each, seven more trade on paper under the same rules, and every position, stop and post-mortem goes public the moment it exists.</p>
+    <p class="hero-sub" id="hero-sub">Six AI desks trade real money from $500 to $700 each, seven more trade on paper under the same rules, and every position, stop and post-mortem goes public the moment it exists.</p>
     <div class="hero-cta"><a class="btn-primary" href="#floor">Watch the live floor</a><a class="btn-ghost" href="#/archive">See every trade →</a></div>
     <div class="src hero-ind" id="hero-ind">Standings and positions load with the feed.</div>
   </div>
@@ -1235,7 +1257,19 @@
   </div>
 </div>
 <div class="page" data-page="markets">
-  
+  <!-- [#1142] MARKET NOW — read this first: what the market is doing, positioning, the next scheduled risk, what the desks hold;
+       then the trend board. Built by the bot from daily closes (lib/trend_board_1142.js); hidden when the feed has no board. -->
+  <div id="mn-wrap" class="hidden" style="margin-bottom:26px">
+    <div class="kicker">Read this first</div>
+    <h2 class="sec" id="market-now">Market now</h2>
+    <div class="mn-brief" id="mn-brief"></div>
+    <div style="overflow-x:auto"><table class="data tb" id="trend-board"></table></div>
+    <div class="src" id="trend-src" style="margin-top:6px"></div>
+    <details class="src" style="margin-top:6px"><summary>How to read the trend board</summary>
+      <p style="margin:6px 0 0">The trend comes from two readings: the move over the last 4 weeks, and which side of its 200-day average the price sits on. Down over 4 weeks and below the 200-day is a <b>downtrend</b>; up and above is an <b>uptrend</b>; one of each is <b>pulling back</b> (still above) or <b>recovering</b> (still below). The 4-week move is what the bot's Weekly Trend rule trades on: tested on Bitcoin and Ether over 406 weeks since 2019, it made money. The 200-day average is the line most traders watch. ▲ / ▼ = above / below the 20-, 50- and 200-day averages. This board is context for you; the AI desks do not read it. Not financial advice.</p>
+    </details>
+  </div>
+  <hr class="rule">
   <!-- [T2] the daily check-in moved here from the home page: this is the terminal, home is the sport -->
   <div class="kicker">The daily check-in</div>
   <h2 class="sec" id="checkin">Today in the markets</h2>
@@ -2405,11 +2439,15 @@ function renderHeroCounts(d) {
   if (!live) return;
   var W = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"], w = function (n) { return W[n] || String(n); };
   var cap = function (t) { return t.charAt(0).toUpperCase() + t.slice(1); };
+  // [#1142] the seat money from the season's own seats (Season 7: $500 to $700) — "$500 each" was Season 6's
+  var _seats = st.filter(function (s) { return !s.paper && s.key !== "manual"; }).map(function (s) { return parseFloat((d.seasonSeats || {})[s.key]); }).filter(function (v) { return v > 0; });
+  var _r50 = function (v) { return Math.round(v / 50) * 50; };
+  var seatTxt = !_seats.length ? "$500 each" : _r50(Math.min.apply(null, _seats)) === _r50(Math.max.apply(null, _seats)) ? "$" + _r50(_seats[0]) + " each" : "$" + _r50(Math.min.apply(null, _seats)) + " to $" + _r50(Math.max.apply(null, _seats)) + " each";
   var team = humanOnCup(d);   // [S6] the human seat is the Human + AI team (one Coinbase account)
   var cup = !!(d.coinbaseCup && d.coinbaseCup.equity != null && d.coinbaseCup.live === true) && !team;   // [5 Dec 2026] + only while the cup is live   // [#746] the AI + Human team (Coinbase cup) is counted wherever the roster is
   $("hero-h").textContent = live + " AIs on real money. " + (paper ? paper + " on paper. " : "") + (team ? "1 human + AI team." : "1 human.") + (cup ? " 1 AI + human team." : "");
-  $("hero-sub").textContent = cap(w(live)) + " AI desks trade real money from $500 each" + (paper ? ", " + w(paper) + " more trade" + (paper === 1 ? "s" : "") + " on paper under the same rules" : "") + (cup ? ", an AI + human team shares a real Coinbase account in the Champions Cup" : "") + (team ? ", the human trades one Coinbase account by hand (Beam's cup trades on it stopped on 26 Nov), ranked as one seat" : "") + ", and every position, stop and post-mortem goes public the moment it exists.";
-  var bl = $("bots-lead"); if (bl) bl.innerHTML = "One human trader and " + w(live + paper + (cup ? 1 : 0)) + " AI models: " + w(live) + " trade real money from <b>$500</b> each" + (paper ? ", " + w(paper) + " trade" + (paper === 1 ? "s" : "") + " on paper under the same rules" : "") + (cup ? ", and Beam 1.0 trades beside the human on a shared Coinbase account (the AI + Human seat)" : "") + (team ? ", and Beam 1.0 traded beside the human on one Coinbase account (the Human + AI seat) until 26 Nov" : "") + ".";   // [15 Oct] was "Eight $500 accounts … Seven autonomous AI models"
+  $("hero-sub").textContent = cap(w(live)) + " AI desks trade real money from " + seatTxt + (paper ? ", " + w(paper) + " more trade" + (paper === 1 ? "s" : "") + " on paper under the same rules" : "") + (cup ? ", an AI + human team shares a real Coinbase account in the Champions Cup" : "") + (team ? ", the human trades one Coinbase account by hand (Beam's cup trades on it stopped on 26 Nov), ranked as one seat" : "") + ", and every position, stop and post-mortem goes public the moment it exists.";
+  var bl = $("bots-lead"); if (bl) bl.innerHTML = "One human trader and " + w(live + paper + (cup ? 1 : 0)) + " AI models: " + w(live) + " trade real money from <b>" + seatTxt.replace(" each", "") + "</b> each" + (paper ? ", " + w(paper) + " trade" + (paper === 1 ? "s" : "") + " on paper under the same rules" : "") + (cup ? ", and Beam 1.0 trades beside the human on a shared Coinbase account (the AI + Human seat)" : "") + (team ? ", and Beam 1.0 traded beside the human on one Coinbase account (the Human + AI seat) until 26 Nov" : "") + ".";   // [15 Oct] was "Eight $500 accounts … Seven autonomous AI models"
   var tag = $("mast-tag"); if (tag) tag.textContent = (team ? "One human + AI team. " : "One human. ") + cap(w(live)) + " machines on real money" + (paper ? ", " + w(paper) + " on paper" : "") + (cup ? ", one AI + human team" : "") + " — every trade tracked live, in public.";
 }
 function renderFleetPnl(d) {
@@ -2937,6 +2975,39 @@ function levGauge(sc) {
   return h + "</div><div class='lev-zones'>" + [[1, 3, "light"], [4, 6, "normal"], [7, 8, "crowded"], [9, 10, "very crowded"]].map(function (z) {
     return "<span" + (sc != null && levCls(sc) === levCls(z[0]) ? " class='now'" : "") + "><b>" + z[0] + "&ndash;" + z[1] + "</b> " + z[2] + "</span>";
   }).join("") + "</div>";
+}
+/* [#1142] MARKET NOW + TREND BOARD (operator 8 Dec 2026: "make daily, weekly, monthly trends"; Home: one line). The brief a
+   visitor reads first, then one row per major: the move over 7 days / 4 weeks / 13 weeks, which side of its 20/50/200-day
+   averages, how far under its 52-week high, and a plain label from the 4-week move × the 200-day side. Built by the bot
+   (lib/trend_board_1142.js) from daily closes; context, not a signal. No board in the feed → both places stay hidden. */
+function renderTrend(d) {
+  var t = d && d.trend, wrap = $("mn-wrap"), home = $("home-mkt");
+  if (!t || !t.rows || !t.rows.length) { if (wrap) wrap.classList.add("hidden"); if (home) home.classList.add("hidden"); return; }
+  var b = t.brief || {};
+  var pc = function (v) { if (v == null) return "—"; var a = Math.abs(v); return "<span class='" + (v > 0 ? "up" : v < 0 ? "down" : "") + "'>" + (v > 0 ? "+" : v < 0 ? "−" : "") + (a >= 10 ? a.toFixed(0) : a.toFixed(1)) + "%</span>"; };
+  var px = function (v) { return v == null ? "—" : "$" + (v >= 1000 ? Math.round(v).toLocaleString("en-US") : v >= 1 ? Number(v).toFixed(2) : Number(v).toPrecision(3)); };
+  var lines = [["Trend", b.market], ["Positioning", b.crowd], ["Next", b.next], ["The desks", b.desks]].filter(function (x) { return x[1]; });
+  if ($("mn-brief")) $("mn-brief").innerHTML = lines.map(function (x) { return "<div class='mn-line'><b>" + x[0] + "</b><span>" + esc(x[1]) + "</span></div>"; }).join("");
+  var ma = function (r, k) { var s = r.side && r.side[k], n = k.slice(1); return s ? "<span class='" + (s === "above" ? "up" : "down") + "' title='" + s + " its " + n + "-day average (" + px(r.ma[k]) + ")'>" + (s === "above" ? "▲" : "▼") + "</span>" : "<span class='src' title='under " + n + " days of history'>·</span>"; };
+  var h = "<tr><th>Coin</th><th class='rt'>Price</th><th class='rt'>7 days</th><th class='rt'>4 weeks</th><th class='rt tb-x'>13 weeks</th>" +
+    "<th class='rt tb-x' title='▲ above / ▼ below the 20-, 50- and 200-day averages'>20 · 50 · 200-day</th><th class='rt tb-x'>From 52-wk high</th><th>Trend</th></tr>";
+  t.rows.forEach(function (r) {
+    var off = r.offHighPct == null ? "—" : r.offHighPct < -0.5 ? "−" + Math.abs(r.offHighPct).toFixed(0) + "%" : "at the high";
+    // phones: the hidden columns + the note become one line under the coin's row (tb-subrow)
+    var sub = "13 weeks " + pc(r.chg.w13) + (r.side && r.side.d200 ? " · " + r.side.d200 + " its 200-day average" : "") + (r.offHighPct != null && r.offHighPct < -0.5 ? " · " + Math.abs(r.offHighPct).toFixed(0) + "% under its " + (r.yearHigh ? "52-week" : "recorded") + " high" : "") + (r.note ? " · " + esc(r.note) : "");
+    h += "<tr class='tb-main'><td><b>" + esc(r.sym) + "</b></td><td class='rt num'>" + px(r.px) + "</td><td class='rt num'>" + pc(r.chg.w1) + "</td><td class='rt num'>" + pc(r.chg.w4) + "</td>" +
+      "<td class='rt num tb-x'>" + pc(r.chg.w13) + "</td><td class='rt tb-x tb-ma'>" + ma(r, "d20") + ma(r, "d50") + ma(r, "d200") + "</td><td class='rt num tb-x'>" + off + "</td>" +
+      "<td><b class='" + (r.trend === "up" ? "up" : r.trend === "down" ? "down" : "") + "'>" + esc(r.label) + "</b>" + (r.note ? "<div class='src tb-note'>" + esc(r.note) + "</div>" : "") + "</td></tr>" +
+      "<tr class='tb-subrow'><td colspan='8'>" + sub + "</td></tr>";
+  });
+  if ($("trend-board")) $("trend-board").innerHTML = h;
+  var alt = t.rows.filter(function (r) { return r.src && !/^binance/.test(r.src); }).map(function (r) { return r.sym + " from " + (/^hl/.test(r.src) ? "Hyperliquid" : /^lighter/.test(r.src) ? "Lighter" : r.src); });
+  if ($("trend-src")) $("trend-src").innerHTML = "Daily closes from Binance" + (alt.length ? " (" + esc(alt.join(", ")) + ")" : "") + " · the board refreshes every 15 minutes" + (t.ageMin != null ? ", last read " + (t.ageMin < 2 ? "just now" : t.ageMin + " min ago") : "") + (t.missing ? " · not read this time: " + esc(t.missing) : "");
+  wrap.classList.remove("hidden");
+  if (home) {
+    if (b.oneLine) { home.innerHTML = "<b>Market now</b>" + esc(b.oneLine) + "<a href='#/markets'>What it means →</a>"; home.classList.remove("hidden"); }
+    else home.classList.add("hidden");
+  }
 }
 function renderLevPanel(d) {
   var el = $("lev-panel"); if (!el) return;
@@ -4296,6 +4367,8 @@ function renderDesk(d) {
           "<td class='rt " + (r.bias === "BALANCED" ? "num" : "down") + "'>" + lab + "</td></tr>";
       });
       h += "</table>";
+      // [#1142] the same day can read "crowded long" here and "leaning short" on the Leverage meter: say why
+      h += "<div class='src' style='margin-top:4px'>The raw share of Binance accounts that are long. The Leverage meter above compares each reading with its own last 30 days, so it can say “leaning short” while most accounts are still long.</div>";
     }
     // Desk dials — funding temperature, crowding verdicts, macro coupling, regimes
     var dials = "";
@@ -4459,7 +4532,7 @@ function renderLighterWhales(d) {
   };
   var h = "<div class='kicker' style='margin-top:26px'>Lens 2 — the tape</div>" +
     "<h2 class='sec'>Big money on Lighter" + blockAsOf(d.marketsDesk, "lighterWhales").replace(/^ · /, " <span class='src'>·</span> ") + "</h2>" +
-    "<p class='sub'>A <b>print</b> is a single trade that actually executed — every trade below is one that really happened, not an estimate. Three views, zooming in: <b>where the money flowed</b> across all large prints (≥$" + esc(lw.minUsdK) + "k each) over 7 days, then <b>what the biggest books hold</b> right now, then the <b>individual accounts</b> behind it. Lighter is live for three of the agents, so this is the venue they trade on.</p>";
+    "<p class='sub'>A <b>print</b> is a single trade that actually executed — every trade below is one that really happened, not an estimate. Three views, zooming in: <b>where the money flowed</b> across all large prints (≥$" + esc(lw.minUsdK) + "k each) over 7 days, then <b>what the biggest books hold</b> right now, then the <b>individual accounts</b> behind it. Five of the six AI desks trade real money on Lighter, so this is the venue they trade on.</p>";
   // [#196] coinFlow has been computed and shipped in the feed since the Lighter desk landed
   // and rendered NOWHERE — zero references in this file. It is the only CROWD-sized whale
   // measure on the page (hundreds of prints per coin) while both positioning boards run on
@@ -5747,9 +5820,14 @@ function renderHome(d) {
   l += "<a class='more' href='#/bots'>The trading floor →</a>";
   $("hw-live-body").innerHTML = l;
   refreshOpenLive();
-  // calendar: next 5
-  var c = "";
-  (d.calendar || []).slice(0, 5).forEach(function (e) {
+  // calendar: next 5 — [#1142] from today (SAST) on; it listed 1, 3 and 4 Dec on 8 Dec (the feed keeps past rows)
+  var c = "", _today1142 = new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10);
+  // HIGH-impact first (on 8 Dec five crypto items hid Thursday's FOMC + CPI), filled with MED, shown in date order
+  var _up1142 = (d.calendar || []).filter(function (e) { return !/^\d{4}-\d{2}-\d{2}$/.test(e.date) || e.date >= _today1142; });
+  var _pick1142 = _up1142.filter(function (e) { return String(e.impact || "").toUpperCase() === "HIGH"; }).slice(0, 5);
+  _up1142.forEach(function (e) { if (_pick1142.length < 5 && _pick1142.indexOf(e) < 0) _pick1142.push(e); });
+  _pick1142.sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
+  _pick1142.forEach(function (e) {
     var dt = /^\d{4}-\d{2}-\d{2}$/.test(e.date) ? new Date(e.date + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : e.date;
     c += "<div class='row'><span>" + esc(dt) + " · " + esc(e.event) + "</span>" + impBadge(e) + "</div>";
   });
@@ -6527,7 +6605,7 @@ function renderAll(d) {
   _feedForReveal = d;
   renderStamps(d); renderStrip(d.market); renderHeadline(d); renderFleetPnl(d); renderSeasonHistory(d); try { renderRules(d); } catch (e) {} renderStandings(d); try { renderWeeks(d); } catch (e) {} renderReferee(d); try { renderCalls(d); } catch (e) {} try { renderHero(d); } catch (e) {} try { renderLabExtended(d); } catch (e) {}
   try { renderHook(d); } catch (e) {}
-  renderChart(d); renderPlayers(d); renderSeasonStats(d); renderLearned(d); renderFloor(d); renderRiskIndex(d); renderDesk(d); try { renderVolPanel(d); } catch (e) {}   /* [#516] */ try { renderLevPanel(d); } catch (e) {}   /* [#1111] */ try { if (_deskKey || location.hash === "#/desks" || location.hash.indexOf("#/desk/") === 0) renderDeskPage(d, _deskKey); } catch (e) {} try { if (location.hash.indexOf("#/t/") === 0) renderTradePage(d, location.hash.slice(4)); } catch (e) {} renderHLWhales(d); renderTopTraders(d); renderLighterWhales(d); renderCalendar(d); renderCalMonth(d); renderThisWeek(d); renderIntel(d); renderIntelRail(d);
+  renderChart(d); renderPlayers(d); renderSeasonStats(d); renderLearned(d); renderFloor(d); renderRiskIndex(d); renderDesk(d); try { renderVolPanel(d); } catch (e) {}   /* [#516] */ try { renderLevPanel(d); } catch (e) {}   /* [#1111] */ try { renderTrend(d); } catch (e) {}   /* [#1142] */ try { if (_deskKey || location.hash === "#/desks" || location.hash.indexOf("#/desk/") === 0) renderDeskPage(d, _deskKey); } catch (e) {} try { if (location.hash.indexOf("#/t/") === 0) renderTradePage(d, location.hash.slice(4)); } catch (e) {} renderHLWhales(d); renderTopTraders(d); renderLighterWhales(d); renderCalendar(d); renderCalMonth(d); renderThisWeek(d); renderIntel(d); renderIntelRail(d);
   // [#289] the risk-rules card reads the FEED's enforced limits — the static prose went
   // stale once already (fleet breaker 6->7 at #214, wrong on this page for a week).
   // Static text above stays as the no-JS/old-feed fallback.
