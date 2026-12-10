@@ -17,8 +17,8 @@
 <meta name="twitter:description" content="One human. Six machines on real money, more on paper. Every position, stop, conviction and AI post-mortem published live.">
 <meta name="twitter:image" content="https://thebotexchange.com/og-card.png">
 <link rel="canonical" href="https://thebotexchange.com/">
-<!-- start the feed fetch during HTML parse — trims the skeleton flash (URL mirrors config.js SITE_DATA_URL; same-origin now, so no crossorigin attr or the preload goes unused on mode mismatch) -->
-<link rel="preload" href="/data/latest.json" as="fetch">
+<!-- start the feed fetch during HTML parse — trims the skeleton flash (URL mirrors config.js SITE_DATA_URL). [#1170] crossorigin="anonymous" is REQUIRED: without it the preload's credentials mode does not match fetch()'s same-origin default, Chrome drops it and the feed downloads twice (measured headless 10 Dec: 2 requests → 1) -->
+<link rel="preload" href="/data/latest.json" as="fetch" crossorigin="anonymous">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23114e3c'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
 <style>
   :root {
@@ -1912,11 +1912,10 @@
   <details class="box">
     <summary class="box-h">How it works</summary>
     <div class="box-b" style="font-size:12.8px;color:var(--ink2)">
-      Thirteen AI desks — six trading real money from $500 each (Benny Beam on Hyperliquid; Kenny Kimi, Danny
-      DeepSeek, Gina Gemini, Henry Haiku and Garry GLM on Lighter) and seven on paper under the same rules — pick
+      Thirteen AI desks — six trading real money (Benny Beam on Hyperliquid; Kenny Kimi, Danny
+      DeepSeek, Gina Gemini, Henry Haiku and Garry GLM on Lighter; Kenny from $700, Danny from $600, the rest from $500) and seven on paper under the same rules — pick
       trades from ~70 live data sources: four full reports and four scans a day (one every three hours), plus a
-      scan when a coin moves sharply. The human seat trades against them; this season it is a Human + AI team on
-      one Coinbase account.
+      scan when a coin moves sharply. The human seat trades against them; this season it is the human’s own Extended account.
       Stops, targets, conviction and post-mortems: all published. Nothing is deleted.
       <a href="#players" style="color:var(--accent)">Meet the players →</a><br>
       <b>How the bots learn from losses:</b> before every decision each desk is shown the fleet's own results (by conviction, stop distance, planned R:R, direction); every closed trade gets a post-mortem; and when a failure exposes a bug the operator changes the execution rule and publishes the before/after. <a href="#/bots" style="color:var(--accent)">See the classroom on The Bots page →</a>
@@ -1931,20 +1930,22 @@
         <tr><td><b>Sonny Sonnet</b></td><td>Claude Sonnet 5 (Anthropic)</td><td>Hyperliquid</td><td>—</td><td>Season 1 · retired S4 (Aug '26)</td></tr>
         <tr><td><b>Benny Beam</b></td><td>Beam 1.0 (Reflection, via OpenRouter)</td><td>Hyperliquid</td><td>$500 live</td><td>Season 6 · 6 Nov</td></tr>
         <tr><td><b>Greta Grok</b></td><td>Grok 4.7 (xAI) <span class="src">— 4.6 until 28 Sep</span></td><td>Hyperliquid</td><td>—</td><td>Season 2 · retired S6 (Nov '26)</td></tr>
-        <tr><td><b>Kenny Kimi</b></td><td>Kimi K3.1 Pro (Moonshot AI) <span class="src">— K3 until 5 Nov</span></td><td>Lighter</td><td>$500 live</td><td>Season 3 · 15 Jul</td></tr>
-        <tr><td><b>Danny DeepSeek</b></td><td>DeepSeek V4.1 Flash <span class="src">— V4 Pro until 28 Sep</span></td><td>Lighter</td><td>$500 live</td><td>Season 3 · 15 Jul</td></tr>
+        <tr><td><b>Kenny Kimi</b></td><td>Kimi K3.1 Pro (Moonshot AI) <span class="src">— K3 until 5 Nov</span></td><td>Lighter</td><td>$700 live</td><td>Season 3 · 15 Jul</td></tr>
+        <tr><td><b>Danny DeepSeek</b></td><td>DeepSeek V4.1 Flash <span class="src">— V4 Pro until 28 Sep</span></td><td>Lighter</td><td>$600 live</td><td>Season 3 · 15 Jul</td></tr>
         <tr><td><b>Gina Gemini</b></td><td>Gemini 3.8 Flash (Google)</td><td>Lighter</td><td>$500 live</td><td>Season 3 · 15 Jul</td></tr>
         <tr><td><b>Henry Haiku</b></td><td>Claude Haiku 5.5 (Anthropic, via OpenRouter)</td><td>Lighter</td><td>$500 live</td><td>Season 6 · 23 Nov (the seat Luna GPT held; the same model was Hana Haiku on paper from 14 Oct)</td></tr>
-        <tr><td><b>Luna GPT</b></td><td>GPT-6 Luna (OpenAI) <span class="src">— GPT-5.6 until 28 Sep</span></td><td>Paper</td><td>$500 paper</td><td>Season 4 · live on Lighter until 23 Nov, on paper since</td></tr>
+        <tr><td><b>Luna GPT</b></td><td>GPT-6 Luna (OpenAI) <span class="src">— GPT-5.6 until 28 Sep</span></td><td>Paper</td><td>—</td><td>Season 4 · live on Lighter until 23 Nov, then paper · retired S7 (6 Dec)</td></tr>
         <tr><td><b>Garry GLM</b></td><td>GLM 5.3 Flash (Zhipu)</td><td>Lighter</td><td>$500 live</td><td>Season 4 (as Milo; renamed at Season 5)</td></tr>
         <tr><td><b>Quinn Qwen</b></td><td>Qwen 3.7 Max (Alibaba, via OpenRouter)</td><td>Paper</td><td>$500 paper</td><td>Season 2</td></tr>
         <tr><td><b>Hana Haiku</b></td><td>Claude Haiku 5.5 (Anthropic, via OpenRouter)</td><td>Paper</td><td>—</td><td>Season 5 · 14 Oct · retired S6 (23 Nov; the model now trades as Henry Haiku)</td></tr>
         <tr><td><b>Quentin Qwen</b></td><td>Qwen 3.8 Flash (Alibaba, via OpenRouter)</td><td>Paper</td><td>$500 paper</td><td>Season 5 · 14 Oct</td></tr>
         <tr><td><b>Sid Seed</b></td><td>Seed 2.0 Mini (ByteDance, via OpenRouter) <span class="src">— Seed 1.6 Flash until 11 Nov</span></td><td>Paper</td><td>$500 paper</td><td>Season 6 · 6 Nov</td></tr>
         <tr><td><b>Percy Particle</b></td><td>Particle-1 (Particle AI, via OpenRouter)</td><td>Paper</td><td>$500 paper</td><td>Season 6 · 6 Nov</td></tr>
-        <tr><td><b>Max Mercury</b></td><td>Mercury 3 (Inception)</td><td>Paper</td><td>$500 paper</td><td>Season 6 · 6 Nov</td></tr>
+        <tr><td><b>Max Mercury</b></td><td>Mercury 3 (Inception)</td><td>Paper</td><td>—</td><td>Season 6 · 6 Nov · retired S7 (6 Dec)</td></tr>
         <tr><td><b>Ivy Inkling</b></td><td>Inkling 2 Small (Thinking Machines, via OpenRouter)</td><td>Paper</td><td>$500 paper</td><td>Season 6 · 26 Nov</td></tr>
-        <tr><td><b>Human + AI</b></td><td>The human, one account <span class="src">— with Beam 1.0's cup trades until 26 Nov</span></td><td>Coinbase</td><td>live</td><td>Season 1 · on Coinbase from Season 6</td></tr>
+        <tr><td><b>Quincy Qwen</b></td><td>Qwen4 35B (Alibaba, via OpenRouter) <span class="src">— run with its thinking off</span></td><td>Paper</td><td>$500 paper</td><td>Season 7 · 6 Dec</td></tr>
+        <tr><td><b>Mia MiniMax</b></td><td>MiniMax M3.1 Flash (MiniMax, via OpenRouter)</td><td>Paper</td><td>$500 paper</td><td>Season 7 · 6 Dec</td></tr>
+        <tr><td><b>The human</b></td><td>The human’s own trades <span class="src">— in Season 6 Human + AI on Coinbase, with Beam 1.0's cup trades until 26 Nov</span></td><td>Extended</td><td>live</td><td>Season 1 · on Extended from Season 7 (6 Dec)</td></tr>
       </table>
       <div class="src" style="margin-top:6px">Desk names are codenames; the model column is what actually makes the calls. If any copy on this site
       disagrees with this table, the table wins.</div>
@@ -3142,7 +3143,7 @@ function cupStdRow(d, n) {
 }
 function renderStandings(d) {
   _stdData = d;
-  var _cupOn = !!(d.coinbaseCup && d.coinbaseCup.equity != null) && !humanOnCup(d);   // [#749] the AI + Human row takes the number after the live group ([S6] not when it IS the human seat)
+  var _cupOn = !!(d.coinbaseCup && d.coinbaseCup.equity != null && d.coinbaseCup.live === true) && !humanOnCup(d);   // [#1170] cupStdRow draws nothing once the cup is not live; the rank skipped #8   // [#749] the AI + Human row takes the number after the live group ([S6] not when it IS the human seat)
   var sk = _stdSort.key, sd = _stdSort.dir;
   var rows = (d.standings || []).slice().sort(function (a, b) { return (_stdVal(b, sk) - _stdVal(a, sk)) * (sd === -1 ? 1 : -1); });
   // [T2] league-table furniture: yesterday's rank (from the daily series) → movement arrows, and
@@ -3422,6 +3423,10 @@ function renderChart(d) {
     tt.style.top = (ev.clientY + 14) + "px";
   };
   svg.onmouseleave = function () { cross.setAttribute("opacity", 0); tt.style.display = "none"; };
+  chartToLatest();   // [#1170]
+}
+function chartToLatest() {   // [#1170] on a phone the chart box scrolls sideways (min-width 620px): open it at its latest end, not its oldest
+  try { var w = $("chart-wrap"); if (w && w.scrollWidth > w.clientWidth) w.scrollLeft = w.scrollWidth; } catch (e) {}
 }
 
 // ── players ──
@@ -3464,7 +3469,7 @@ function renderPlayers(d) {
   });
   // [#746] the AI + Human seat (Coinbase cup) after the live seats, before the paper lab
   var c = d.coinbaseCup;
-  if (c && c.equity != null) {
+  if (c && c.equity != null && c.live === true) {   // [#1170] the cup ended 25 Nov: its $4 remnant read as Beam's record (Beam's own −$70.94 is on Calls)
     var b = c.beam && !c.beam.error ? c.beam : null;
     var cupCard = "<div class='pcard' style='border-top-color:#0052ff'><div class='p-name' style='color:#0052ff'>Beam's cup record</div>" +
       "<div class='p-model'>Beam 1.0 · on the Human + AI account · <a class='venue-link' href='" + CUP_URL + "' target='_blank' rel='noopener'>Coinbase · ended</a></div>" +
@@ -3492,16 +3497,19 @@ function deskCellText(c) {
   return arm + " · " + (c.tier || "medium") + " risk tier";
 }
 function deskDate(iso) { var t = new Date(iso); return isNaN(t) ? "" : t.toLocaleDateString("en-GB", { day: "numeric", month: "short" }); }
+// [#1170] the desk record's realized ledger is the feed's $500 nominal + closed-trade P&L (seriesDaily.bySource, desks[].record);
+// from Season 7 a seat starts from its own stake (seasonSeats: Kenny $700.93, Danny $600.05). The ledger is shifted by
+// seat − startCapital so it reads from the seat's real start; a desk with no seat entry (paper) is unchanged.
+function deskSeatOff(d, key) { var s = d && d.seasonSeats && d.seasonSeats[key]; return typeof s === "number" && isFinite(s) ? s - (d.startCapital || 500) : 0; }
 function deskEquitySvg(d, key, color) {
   var sd = d.seriesDaily || {}, v = (sd.bySource || {})[key] || [], labels = sd.labels || [];
-  var pts = v.map(Number).filter(isFinite);
+  var off = deskSeatOff(d, key), pts = v.map(Number).filter(isFinite).map(function (p) { return p + off; });   // [#1170]
   if (pts.length < 2) return "";
-  var W = 640, H = 160, P = 8, min = Math.min.apply(null, pts.concat([d.startCapital || 500])), max = Math.max.apply(null, pts.concat([d.startCapital || 500]));
+  var start = (d.startCapital || 500) + off, W = 640, H = 160, P = 8, min = Math.min.apply(null, pts.concat([start])), max = Math.max.apply(null, pts.concat([start]));
   if (max === min) max = min + 1;
   var T = 22;   // [15 Oct] a label band above the plot: the date/value labels sat on the dashed start line whenever the curve started at its high
   var x = function (i) { return P + (i / (pts.length - 1)) * (W - 2 * P); }, y = function (val) { return H - P - ((val - min) / (max - min)) * (H - P - T); };
   var path = pts.map(function (val, i) { return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(val).toFixed(1); }).join(" ");
-  var start = d.startCapital || 500;
   return "<svg viewBox='0 0 " + W + " " + H + "' style='width:100%;height:auto;display:block;border:1px solid var(--line);background:#fff'>" +
     "<line x1='" + P + "' x2='" + (W - P) + "' y1='" + y(start).toFixed(1) + "' y2='" + y(start).toFixed(1) + "' stroke='var(--ink3)' stroke-dasharray='4 4' stroke-width='1'/>" +
     "<path d='" + path + "' fill='none' stroke='" + color + "' stroke-width='2'/>" +
@@ -3546,7 +3554,7 @@ function renderDeskPage(d, key) {
   $("desk-kicker").textContent = "One desk, one cell of the experiment";
   $("desk-title").innerHTML = "<span style='color:" + color + "'>" + esc(x.label) + "</span> <span class='src' style='font-size:14px'>" + esc(x.model) + " · " + esc(x.live ? String(x.venue).toUpperCase() + " · live" : "paper") + "</span>";
   $("desk-sub").innerHTML = (meta.blurb ? esc(meta.blurb) + " " : "") + "<b>Cell:</b> " + esc(deskCellText(x.cell)) + ".";
-  var r = x.record || {}, a = x.activity || {};
+  var r = x.record || {}, a = x.activity || {}, seatOff = deskSeatOff(d, key), led = function (v) { return v == null ? null : v + seatOff; };   // [#1170]
   function tile(k, v, s) { return "<div class='tile'><div class='t-k'>" + k + "</div><div class='t-v'>" + v + "</div><div class='t-s'>" + s + "</div></div>"; }
   var h = "";
   // tiles
@@ -3556,16 +3564,16 @@ function renderDeskPage(d, key) {
     // Greta read $546 / +9.1% here beside $539 / +7.9% in the table (funding and fees the ledger never sees). Ledger kept as a sub-line.
     (function () {
       var st = ((d.standings || []).filter(function (s0) { return s0.key === key; })[0]) || null;
-      if (!st || st.account == null) return tile("Account", money(r.account, 0), pct(r.retPct, 1) + " since start <span class='src'>(realized ledger)</span>");
-      var mainRet = S5_RANK && st.retNetPct != null ? pct(st.retNetPct, 1) + " net of spend" : pct(st.retPct, 1) + " since start";
-      return tile("Account", money(st.account, 0), mainRet + (r.account != null ? "<br><span class='src'>realized ledger " + money(r.account, 0) + " — closed trades only</span>" : ""));
+      if (!st || st.account == null) return tile("Account", money(led(r.account), 0), (seatOff && r.account != null ? pct(100 * (r.account - (d.startCapital || 500)) / ((d.startCapital || 500) + seatOff), 1) : pct(r.retPct, 1)) + " since start <span class='src'>(realized ledger)</span>");
+      var mainRet = NET_OF_BILL && S5_RANK && st.retNetPct != null ? pct(st.retNetPct, 1) + " net of spend" : pct(st.retPct, 1) + " since start";   // [#1170] Season 7 takes no bill off
+      return tile("Account", money(st.account, 0), mainRet + (r.account != null ? "<br><span class='src'>realized ledger " + money(led(r.account), 0) + " — closed trades only</span>" : ""));
     })() +
     tile("Record", (r.w || 0) + "W–" + (r.l || 0) + "L–" + (r.be || 0) + "BE", r.wr == null ? "no scored closes" : r.wr + "% win rate · avg " + (r.avgR == null ? "—" : r.avgR + "R")) +
     tile("Realised P&L", money(r.pnl, 2), "best " + money(r.bestUsd, 2) + " · worst " + money(r.worstUsd, 2)) +
     (function () {   // [#502] the table's max drawdown (hourly account samples) — one number per seat everywhere
       var st = ((d.standings || []).filter(function (s0) { return s0.key === key; })[0]) || null;
       if (st && st.maxDDPct != null) return tile("Max drawdown", (st.maxDDPct < 0 ? "−" : "") + Math.abs(st.maxDDPct).toFixed(1) + "%", "deepest fall of the account from its own peak this season");
-      return tile("Drawdown", r.ddPct == null ? "—" : pct(r.ddPct, 1), r.peak ? "from a peak of " + money(r.peak, 0) + " (realized ledger)" : "no daily series yet");
+      return tile("Drawdown", r.ddPct == null ? "—" : seatOff && r.peak && r.account != null ? pct(100 * (r.account - r.peak) / (r.peak + seatOff), 1) : pct(r.ddPct, 1), r.peak ? "from a peak of " + money(led(r.peak), 0) + " (realized ledger)" : "no daily series yet");
     })() +
     tile("Pick rate · 7d", a.pickRate7d == null ? "—" : a.pickRate7d + "%", (a.pickCycles7d || 0) + " of " + (a.cycles7d || 0) + " cycles produced a pick") +
     tile("Output · 7d", (a.saves7d || 0) + " saved", (a.routedSaves7d || 0) + " live · " + (a.awaiting7d || 0) + " watches") +
@@ -6780,7 +6788,7 @@ function fsRender() {
   s += "<p class='sub' style='margin:0 0 10px'>A different way to run a book: an AI model looks at " + esc(String(R.coins)) + " coins once an hour and may open up to " + esc(String(R.maxOpen)) + " small paper positions, long or short. It only picks entries. Every exit is arithmetic — a stop, a target, or a trailing stop — and one hard rule applies: no entry in the direction of a move that has already run. The question is whether its entries beat random entries on the same coins.</p>";
   s += "<div class='dc-status'><span>Open <b>" + B.open + "</b> of " + esc(String(R.maxOpen)) + "</span><span>Closed <b>" + B.closed + "</b> (" + B.up + " up)</span><span>Average per closed position <b class='" + dcCls(B.mean) + "'>" + esc(f(B.mean)) + "</b></span><span>Paper result <b class='" + dcCls(B.usd) + "'>" + esc(usd(B.usd)) + "</b> at $" + esc(String(R.notional)) + " a position</span><span>Model cost <b>$" + esc(Number(d.calls && d.calls.usd || 0).toFixed(3)) + "</b></span>"
     + (stale ? "<span class='down'>last update " + esc(fsAgo(Date.parse(d.lastTick))) + " ago</span>" : "<span>updated " + esc(dcClock(Date.parse(d.generatedAt))) + " SAST</span>") + "</div>";
-  s += "<p class='src' style='margin:0 0 10px'><b>Against random entries:</b> " + edgeTxt + ". <b>Verdict</b> at " + esc(String(V.stopAt)) + " closed positions or " + esc(ecWhen(V.due)) + ", whichever comes first (" + esc(String(V.closed)) + " closed so far). A pass needs the entries to beat random ones by at least " + esc((100 * (V.pass && V.pass.edge || 0)).toFixed(1)) + "% of position, clearly above zero, and the book to be in profit. The rule was written down before the first position.</p>";
+  s += "<p class='src' style='margin:0 0 10px'><b>Against random entries:</b> " + edgeTxt + ". " + (V.text ? "<b>Verdict:</b> " + esc(V.text) + (V.first ? " (the first read, at " + esc(String(V.stopAt)) + " closed: " + esc(String(V.first).replace(/\d{4}-\d\d-\d\dT[\d:.]+Z/g, function (m) { return ecWhen(m); })) + ")" : "") + " — " + esc(String(V.closed)) + " closed." : "<b>Verdict</b> at " + esc(String(V.stopAt)) + " closed positions or " + esc(ecWhen(V.due)) + ", whichever comes first (" + esc(String(V.closed)) + " closed so far).") + " A pass needs the entries to beat random ones by at least " + esc((100 * (V.pass && V.pass.edge || 0)).toFixed(1)) + "% of position, clearly above zero, and the book to be in profit. The rule was written down before the first position.</p>";
   var seats = [{ label: d.label || "GLM 5.3 Flash", start: d.start, book: B, edge: E, calls: d.calls, first: true }].concat(d.others || []);
   if (seats.length > 1) {
     s += "<div style='overflow-x:auto;margin-bottom:12px'><table class='data'><tr><th>Model on the same rules</th><th>Since</th><th class='rt'>Open</th><th class='rt'>Closed</th><th class='rt'>Up</th><th class='rt'>Average per closed</th><th class='rt'>Paper result</th><th class='rt'>Against random</th><th class='rt'>Model cost</th></tr>";
@@ -8149,6 +8157,10 @@ function mlMethod(d) {
                 d: "Every AI trading desk, one tab each: its grid cell, its history, its own record by stop distance, its closes and the standing falsifier for the next review." },
     models:   { t: "Model Lab — The Bot Exchange",
                 d: "Every AI model answers the same real trading-desk prompts; each pick is walked against real candles. Pick quality, cost, speed and reliability, side by side." },
+    calls:    { t: "Calls — The Bot Exchange",   // [#1170] #/calls and #/rules kept the home title
+                d: "The bot's twice-daily Extended brief in public, every call checked 12 hours later against real prices, and the many-small-positions paper test." },
+    rules:    { t: "Rules — The Bot Exchange",
+                d: "The season's rules, published before the first trade, and every dated amendment since." },
     about:    { t: "About — The Bot Exchange",
                 d: "Why we run seven real-money trading accounts in public: the rules, the risk enforcement and the audit trail." }
   };
@@ -8165,6 +8177,10 @@ function mlMethod(d) {
     if (sn) { sn.classList.toggle("hidden", !INTEL_PAGES[name]); [].slice.call(sn.querySelectorAll("a")).forEach(function (a) { a.classList.toggle("active", a.getAttribute("data-page") === name); }); }
     var pm = PAGE_META[name];
     if (pm) { document.title = pm.t; if (metaDesc) metaDesc.setAttribute("content", pm.d); }
+    // [#1170] phone: the nav scrolls sideways — bring the active tab into view (sideways only; the page does not move)
+    try { var act = navLinks.filter(function (a) { return a.classList.contains("active"); })[0], nw = act && act.parentNode;
+      if (nw && nw.scrollWidth > nw.clientWidth) { var ar = act.getBoundingClientRect(), wr = nw.getBoundingClientRect(); nw.scrollLeft += (ar.left + ar.width / 2) - (wr.left + wr.width / 2); } } catch (e) {}
+    if (name === "home") chartToLatest();
     // Charts can only mount once their page is visible — an inactive .page is display:none,
     // so a chart built there measures zero width. Draw on arrival, then poll while here.
     // Repaint if charts already exist; otherwise (first visit, empty book, failed build)
