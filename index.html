@@ -5590,6 +5590,28 @@ function renderOpenSeaSpot(d) {
   h += "<p class='src'>The lane's last pass: " + esc(t2(o.lastPass)) + " SAST. An answer is what the model said; a buy the bot's rules refused (not enough cash, a position already open) is not in the trades.</p>";
   host.innerHTML = h;
 }
+// [#1197] Retired lanes: the Coinbase cup (ended 25 Nov) and the OpenSea spot lane (off since 23 Nov). Their last feed
+// blocks are fixed files on this site (data/retired/), no longer in every feed push (53 KB, 8% of each push). A feed that
+// still carries a block wins; the files fill a block only when the feed has none. Fetched once, then the Calls page and the
+// home panel render again.
+var _retired = { cup: null, os: null, asked: false };
+function fillRetired(d) {
+  if (!d) return d;
+  if (d.coinbaseCup == null && _retired.cup) d.coinbaseCup = _retired.cup;
+  if (d.openseaSpot == null && _retired.os) d.openseaSpot = _retired.os;
+  if (!_retired.asked && (d.coinbaseCup == null || d.openseaSpot == null)) {
+    _retired.asked = true;
+    var get = function (f) { return fetch("data/retired/" + f, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
+    Promise.all([get("coinbase_cup.json"), get("opensea_spot.json")]).then(function (a) {
+      _retired.cup = a[0]; _retired.os = a[1];
+      if (!_feedLast) return;
+      fillRetired(_feedLast);
+      try { renderCalls(_feedLast); } catch (e) {}
+      try { renderCup(_feedLast); } catch (e) {}
+    });
+  }
+  return d;
+}
 function renderCalls(d) {
   try { renderBeamCalls(d); } catch (e) { console.warn("beam calls", e); }
   try { renderOpenSeaSpot(d); } catch (e) { console.warn("opensea spot", e); }
@@ -6621,6 +6643,7 @@ function renderAll(d) {
       a.retNetPct = a.retNetRaw == null ? null : Math.round(a.retNetRaw * 10) / 10;
     });
   } catch (e) {}
+  fillRetired(d);   // [#1197] the retired lanes' last blocks, from fixed files on this site
   _feedLast = d;   // [#323]
   _feedForReveal = d;
   renderStamps(d); renderStrip(d.market); renderHeadline(d); renderFleetPnl(d); renderSeasonHistory(d); try { renderRules(d); } catch (e) {} renderStandings(d); try { renderWeeks(d); } catch (e) {} renderReferee(d); try { renderCalls(d); } catch (e) {} try { renderHero(d); } catch (e) {} try { renderLabExtended(d); } catch (e) {}
