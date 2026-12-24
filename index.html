@@ -1864,8 +1864,8 @@
   <div id="ec-history"></div>
   <div class="boxcol" style="max-width:900px">
     <div class="box"><div class="box-h">How the competition scores — and what these calls are built for</div><div class="box-b">
-      <p>Extended's Final Arc competition (7 Oct – 3 Nov, now over) scored each trader on <b>PnL × (weighted volume)<sup>0.7</sup> × (time-weighted open interest)<sup>0.3</sup></b>. Crypto taker fills counted 100% toward volume, RWA taker fills (commodities, indices, FX, stocks) 50%, maker fills 10%. The pickers still put profit first.</p>
-      <p>PnL multiplies everything else, so volume on a losing book earns nothing. The pickers are told exactly that: <b>profit first</b>, then volume and time in the market — prefer a liquid market that takes a taker order at size, and a position that can stay open because funding pays it or at least does not charge it. Never a trade for the volume alone.</p>
+      <p>Extended's Final Arc competition (7 Oct – 3 Nov, now over) scored each trader on <b>PnL × (weighted volume)<sup>0.7</sup> × (time-weighted open interest)<sup>0.3</sup></b>. Crypto taker fills counted 100% toward volume, RWA taker fills (commodities, indices, FX, stocks) 50%, maker fills 10%. Up to the 24 Dec evening brief the pickers were still asked for profit first and volume second; since 25 Dec they are asked for profit after fees only, and a stock or commodity counts like a coin.</p>
+      <p>PnL multiplies everything else, so volume on a losing book earns nothing. In that period the pickers were told exactly that: <b>profit first</b>, then volume and time in the market — prefer a liquid market that takes a taker order at size, and a position that can stay open because funding pays it or at least does not charge it. Never a trade for the volume alone.</p>
     </div></div>
     <div class="box"><div class="box-h">How to read a call</div><div class="box-b">
       <p><b>Entry</b> is the market price at the moment the brief was sent — not a limit order and not anyone's fill. Re-check the price before acting on a level you read here.</p>
@@ -5494,7 +5494,7 @@ function ecCard(k, b, horizonH) {
   if (k.error) h += "<div class='ec-call'><span class='src'>No answer this brief — " + esc(k.error) + "</span></div>";
   else if (!k.picks.length) h += "<div class='ec-call'><div class='ec-t'>No call</div><div class='ec-why'>" + esc(k.noPicks || (k.key === "screen" ? "No setup cleared the screen's bar." : "The model made no call this brief.")) + "</div></div>";
   k.picks.forEach(function (p) {
-    h += "<div class='ec-call'><div class='ec-t'><span class='" + (p.dir === "LONG" ? "up" : "down") + "'>" + esc(p.asset) + " " + esc(p.dir) + "</span>" + (p.rwa ? "<span class='ec-tag' title='RWA market: taker fills count 50% in the competition'>RWA</span>" : "") + ecOrigin(p) + ecResult(p, horizonH, b.at) + "</div>" +
+    h += "<div class='ec-call'><div class='ec-t'><span class='" + (p.dir === "LONG" ? "up" : "down") + "'>" + esc(p.asset) + " " + esc(p.dir) + "</span>" + (p.rwa ? "<span class='ec-tag' title='RWA market: a stock, commodity, index or currency'>RWA</span>" : "") + ecOrigin(p) + ecResult(p, horizonH, b.at) + "</div>" +
       "<div class='ec-lv'>entry ~" + esc(ecPx(p.entry)) + " · target " + esc(ecPx(p.target)) + (p.targetPct != null ? " (" + p.targetPct.toFixed(1) + "%)" : "") + " · stop " + esc(ecPx(p.stop)) + (p.stopPct != null ? " (" + p.stopPct.toFixed(1) + "%)" : "") +
       "<br>R:R " + (p.rr != null && isFinite(p.rr) ? p.rr.toFixed(1) : "—") + " after fees" + (p.carryDayPct != null ? " · funding " + (p.carryDayPct >= 0 ? "pays " : "costs ") + Math.abs(p.carryDayPct).toFixed(3) + "%/day" : "") + (p.setup && p.origin !== "own" ? " · " + esc(String(p.setup).toLowerCase()) + " setup" : "") + "</div>" +
       (p.reason ? "<div class='ec-why'>" + esc(p.reason) + "</div>" : "") + "</div>";
