@@ -1171,7 +1171,7 @@
     <div class="kicker">The season, week by week</div>
     <p class="sub" id="weeks-lead" style="margin:6px 0 8px"></p>
     <div style="overflow-x:auto"><table class="std wk" id="weeks-table" aria-label="Each desk's return, week by week"></table></div>
-    <div class="src" style="margin-top:6px"><span id="weeks-star"></span>Each week is the change in the desk's season return — its account net of money moved in or out, on its own starting seat — so the weeks add up to the Season column. Bitcoin is buy-and-hold over the same days. Real money only; paper trades are not in it.</div>
+    <div class="src" style="margin-top:6px"><span id="weeks-star"></span>Each week is the change in the desk's season return — its account net of money moved in or out<span id="weeks-bill"></span>, on its own starting seat — so the weeks add up to the Season column. Bitcoin is buy-and-hold over the same days. Real money only; paper trades are not in it.</div>
   </div>
   <!-- [#279 / 23 Oct] WHAT CHANGED: the newest three dated amendments, read from the Rules page list (#amend-list) — one source,
        nothing to keep in sync. Hidden if the list is missing. -->
@@ -1713,8 +1713,12 @@
         <li><b>8 Dec — Paper Trade’s hard stop moves to −$150 #1152.</b> On 8 Dec the three bots trading real money on papertrade.xyz lost $69.48, each stopping at its daily limit, on a day BTC went up and down twice and ended where it began. That left Season 2 at −$80.75 against the −$100 hard stop, close enough for one more ordinary bad day to end the test before its 5 Jan verdict. The operator raised the hard stop to −$150, counted from the same Season 2 start. Nothing else changed: the same bots, stakes, daily limits and prompt.</li>
         <li><b>10 Dec — two data labels in the desks’ prompt name their source #1172.</b> The predicted-funding figures the desks read come from Binance, but were labelled only with the data service’s name, so a Binance “squeeze alert” (shorts crowded there) read as the whole market’s. From 6 to 10 Dec it appeared in 17 of Kenny’s 69 prompts, and in every one of those episodes Hyperliquid or Lighter, the venues the desks trade, was paying the other way. The label now names Binance and, when it shows a squeeze or overheating, one line beside it gives Hyperliquid’s and Lighter’s own funding and says where the sign is opposite. Deribit has published options open interest with an 8-hour delay since 10 Nov; the max-pain and wall lines now say the figures are 8 hours old. Information only: no rule, limit, gate or record line changed.</li>
         <li><b>12 Dec — Paper Trade stopped at its −$150 limit and restarted at the minimum stake #1174.</b> At 01:03 SAST on 12 Dec the three bots trading real money on papertrade.xyz reached −$150.49 for Season 2, and the lane stopped opening trades. In the six days from 6 Dec Bitcoin rose 8.4% and Ether 5.7%; every model on the board lost money on its shorts, and the coin-flip seat was the only one up. Of the $140.82 lost by 09:00, $84.85 was the venue’s share of winning trades (its published payout rule and its 2% fee on a winning close, which we checked trade by trade against its own records: it paid what its rule says, to within a cent a trade), and $37.50 was three liquidations. At 09:30 SAST the operator restarted the lane with all three bots at the venue minimum ($12.50 × 40 = $500 a position; GLM 5.3 Flash had been at $20, and its daily limit moves from −$32 to −$20 with the stake), and the −$150 hard stop now counts from 09:30 on 12 Dec. The same bots and prompt; every seat is still judged on 5 Jan against the bar fixed in advance.</li>
+        <li><b>14 Dec, written 25 Dec — Paper Trade: DeepSeek V4.1 Flash replaces Inkling 2 Small on real money #1180.</b> From 6 to 14 Dec the three bots trading real money on papertrade.xyz lost $195.51 over 309 trades. Inkling 2 Small lost the most: $85.33 on 100 trades, $37.50 of it in three liquidations. The operator put DeepSeek V4.1 Flash in its place at the venue minimum ($12.50 × 40). Inkling 2 Small stayed on the board on paper, so its record goes on.</li>
         <li><b>17 Dec — the followed Hyperliquid wallets leave the desks’ prompt #1207.</b> Since 18 Nov every desk read one line on what a short list of Hyperliquid wallets had put new risk into. A test fixed in advance on 17 Nov judged it: when the list put $250,000 or more of new risk into a coin, did that coin go its way over the next 24 hours by more than the same bet made at any report? Over 30 cases on 14 days it came out level (0.01% worse on average; the bar was +0.30%), so the line is removed from every desk’s prompt from 17 Dec. Information only: no rule, limit, gate or record line changed.</li>
+        <li><b>18 Dec, written 25 Dec — Paper Trade: Seed 2.0 Mini replaces Particle-1, and GLM 5.3 Flash’s stake goes up #1210 #1211.</b> Particle-1 had lost $50.61 on 79 real trades since the 12 Dec restart. Seed 2.0 Mini, which had never traded real money, took its place at $12.50 × 40. GLM 5.3 Flash was up $55.71 on 70 trades over the same days: its stake went from $12.50 to $17.50 a trade and its daily limit from −$20 to −$28. The same day GLM 5.4 joined the board for ten days, on paper only; it leaves by itself at 15:00 SAST on 28 Dec.</li>
+        <li><b>23 Dec, written 25 Dec — Paper Trade: a second prompt, a new line-up and an outage #1177 #1215 #1216.</b> (1) From 12 to 22 Dec four models were asked twice each round: once on the usual prompt, and once on a prompt whose scoring line says what real money pays after the venue’s cut. The test was fixed in advance, and it did not show that the second prompt is better. (2) On 23 Dec the operator set the real-money line-up: GLM 5.3 Flash on the usual prompt ($17.50 a trade), DeepSeek V4.1 Flash and Inkling 2 Small on the second prompt ($12.50 each; the page marks them “payout facts”). Seed 2.0 Mini went back to paper after losing $71.19 on 210 trades, and Particle-1 left the board. Our own checks did not show that these swaps help. (3) From 12:24 to 15:56 SAST on 23 Dec the program that places these trades was down, because the venue had changed its data format. Three open positions had no working stop in that time. They were closed when it came back, for +$5.22 together.</li>
         <li><b>24 Dec — three corrections to what the desks read #1226 #1227 #1228.</b> (1) Exchange flows: since 10 Dec our source has shown more than a tenth of all Bitcoin held on exchanges leaving within a week, far beyond any other week in a year and most likely wallets being relabelled. The desks were reading it as a bullish sign. A flow figure that large, or one that disagrees with the source’s own balance, is now withheld with the reason. (2) The scans between reports were losing part of the support and resistance levels, because the text was cut at a fixed length; they now carry all of them. (3) Garry GLM, who reads a shorter prompt, is now told when his own recent loss blocks him from re-entering a coin; the rule already applied to him, but he was not shown it. Information only: no rule, limit or gate changed.</li>
+        <li><b>25 Dec — a correction: who writes the weekly lessons #1137.</b> The 6 Dec entry said that Claude Sonnet 5.5 would write them from 13 Dec. It has not: Claude Sonnet 5 wrote the lessons of 13 and 20 Dec and goes on writing them this season. Sonnet 5.5 takes over on 6 Jan, after the season ends.</li>
       </ul>
     </div></div>
   </div>
@@ -1856,8 +1860,8 @@
   </div>
   <div id="cl-main">
   <div class="kicker">Trading calls · Extended brief (live) · twice a day · every call scored at 12 h</div>
-  <h2 class="sec" id="calls">A rulebook and five AI models call Extended perps. Every call is scored.</h2>
-  <p class="sub" style="max-width:900px">Twice a day (06:12 and 18:12 SAST) a rules-only screen reads Extended's most liquid perps — crypto, plus commodities, indices, FX and stocks — and proposes up to three trades from price, range and funding alone. Five AI models (Gemini and DeepSeek since 8 Oct; Beam 1.0 and Mercury 3 from 4 Nov; Seed 1.6 Flash from 4 Nov evening, Seed 2.0 Mini since 11 Nov) then read the same markets <i>and the news</i>, and either take the screen's setups or make calls of their own, with their own stop and target. Twelve hours later each call is checked on real 15-minute bars: target first, stop first, or still open, after taker fees. Nothing is removed afterwards.</p>
+  <h2 class="sec" id="calls">A rulebook and four AI models call Extended perps. Every call is scored.</h2>
+  <p class="sub" style="max-width:900px">Twice a day (06:12 and 18:12 SAST) a rules-only screen reads Extended's most liquid perps — crypto, plus commodities, indices, FX and stocks — and proposes up to three trades from price, range and funding alone. Four AI models (Gemini and DeepSeek since 8 Oct, Beam 1.0 since 4 Nov, and Seed, which was Seed 1.6 Flash from 4 Nov and is Seed 2.0 Mini since 11 Nov) then read the same markets <i>and the news</i>, and either take the screen's setups or make calls of their own, with their own stop and target. Twelve hours later each call is checked on real 15-minute bars: target first, stop first, or still open, after taker fees. Nothing is removed afterwards: Mercury 3, asked from 4 Nov to 6 Dec, keeps its row.</p>
   <p class="sub" style="max-width:900px"><a id="ec-cta" class="ec-cta hidden" target="_blank" rel="sponsored noopener">Trade these markets on Extended →</a> <span class="src" id="ec-cta-note"></span></p>
   <div id="ec-board"></div>
   <div id="ec-latest"></div>
@@ -2647,6 +2651,8 @@ function renderWeeks(d) {
   $("weeks-table").innerHTML = head + rows;
   var cur = sw.weeks[0];
   $("weeks-star").textContent = cur.complete ? "" : "* Week " + cur.n + " so far (" + range(cur) + ", in progress). ";
+  // [#1234] a feed built before the bot's fix still takes the model bill off here (the standings do not since Season 7): say so
+  $("weeks-bill").textContent = sw.netOfBill === false ? "" : NET_OF_BILL ? " and of its model bill" : ", less its model bill (the table above does not take the bill off)";
   box.classList.remove("hidden");
 }
 
@@ -5614,6 +5620,20 @@ function fillRetired(d) {
   }
   return d;
 }
+// [#1234] the plain words under the scoreboard: what may be compared, and whether anything is shown yet. Every figure is the feed's.
+function ecDay(iso) { return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Africa/Johannesburg" }); }
+function ecSameNote(c, same) {
+  var p0 = "<p class='src' style='margin:-8px 0 0'>";
+  if (!same) {
+    var a = c.board.map(function (x) { return x.asked || 0; }).filter(Boolean), lo = Math.min.apply(null, a), hi = Math.max.apply(null, a);
+    return a.length > 1 && lo !== hi ? p0 + "<b>Do not compare the totals yet:</b> the pickers joined on different days and were asked for " + lo + " to " + hi + " briefs, so each total covers different markets.</p>" : p0 + "</p>";
+  }
+  var P = same.pickers, n = P.length, words = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight"], W = function (k) { return words[k] || String(k); };
+  var clear = P.filter(function (p) { return p.lo > 0 || p.hi < 0; }), side = function (s) { return P.filter(function (p) { return p[s].n && p[s].netR > 0; }).length; };
+  return p0 + "<b>Same briefs</b> is the fair comparison. The pickers joined on different days, so that column counts only the " + same.briefs + " briefs since " + esc(ecDay(same.from)) + " that all " + W(n) + " answered; in brackets is the 90% range of that result. " +
+    (clear.length ? "The range is clear of zero for " + clear.map(function (p) { return esc(((c.board.filter(function (x) { return x.key === p.key; })[0]) || {}).label || p.key); }).join(" and ") + " only." : "Every range includes zero, so <b>no picker has shown skill yet</b>.") +
+    " On those briefs shorts made money for " + (side("short") === n ? "all " : "") + W(side("short")) + " of the " + W(n) + " and longs for " + W(side("long")) + ".</p>";
+}
 function renderCalls(d) {
   try { renderBeamCalls(d); } catch (e) { console.warn("beam calls", e); }
   try { renderOpenSeaSpot(d); } catch (e) { console.warn("opensea spot", e); }
@@ -5624,15 +5644,22 @@ function renderCalls(d) {
   if (!c || !c.latest) { bEl.innerHTML = ""; hEl.innerHTML = ""; lEl.innerHTML = "<p class='src'>No brief has been published yet — the next one is at 06:12 or 18:12 SAST.</p>"; return; }
   // scoreboard
   var any = c.board.some(function (x) { return x.scored > 0; });
+  // [#1234] the pickers joined on different days, so their totals cover different briefs. `same` (from the bot) scores each on the
+  // briefs ALL of them answered; the feed before it has no such block and the note under the table says what cannot be compared.
+  var same = c.same && c.same.pickers && c.same.pickers.length > 1 ? c.same : null, sameOf = {}, nowAsked = {};
+  if (same) same.pickers.forEach(function (p) { sameOf[p.key] = p; });
+  c.latest.pickers.forEach(function (p) { nowAsked[p.key] = true; });
   var h = "<div class='ec-h'><b>Scoreboard</b><span class='src'>every call since 8 Oct, checked " + esc(String(c.horizonH)) + "h after its brief, after taker fees · " + esc(String(c.briefs)) + " brief" + (c.briefs === 1 ? "" : "s") + " so far</span></div>" +
-    "<div class='xfade'><div style='overflow-x:auto'><table class='data'><tr><th>Picker</th><th class='rt'>Briefs</th><th class='rt'>Calls</th><th class='rt'>Scored</th><th class='rt'>Hit target</th><th class='rt'>Stopped</th><th class='rt'>Open at 12h</th><th class='rt'>Net R</th><th class='rt'>Per call</th><th>Whose levels</th></tr>";
+    "<div class='xfade'><div style='overflow-x:auto'><table class='data'><tr><th>Picker</th>" + (same ? "<th class='rt' title='Net R on the briefs every picker answered. In brackets: the 90% range'>Same briefs</th>" : "") + "<th class='rt'>" + (same ? "All briefs" : "Net R") + "</th><th class='rt'>Briefs</th><th class='rt'>Calls</th><th class='rt'>Scored</th><th class='rt'>Hit target</th><th class='rt'>Stopped</th><th class='rt'>Open at 12h</th><th class='rt'>Per call</th><th>Whose levels</th></tr>";
   c.board.forEach(function (x) {
     var col = (ACTORS[x.key] || {}).color || "#555", small = x.scored > 0 && x.scored < (c.minRead || 20);
     var lv = x.key === "screen" ? "<span class='src'>its own rulebook</span>" : [["own", "its own"], ["shortlist", "the screen's"]].map(function (o) { var a = x[o[0]]; return a && a.scored ? o[1] + " " + a.scored + ": " + ecR(a.netR) : null; }).filter(Boolean).join(" · ") || "<span class='src'>—</span>";
-    h += "<tr><td><span class='swatch' style='background:" + col + "'></span><b>" + esc(x.label) + "</b> <span class='src'>" + esc(x.model || "") + "</span>" + (x.key !== "screen" && !x.asked && !x.calls ? " <span class='ec-tag'>joins with the next brief</span>" : "") + "</td><td class='rt'>" + (x.asked != null ? x.asked : x.briefs) + (x.noCall ? " <span class='src'>(" + x.noCall + " no call)</span>" : "") + (x.failed ? " <span class='src'>(" + x.failed + " no answer)</span>" : "") + "</td><td class='rt'>" + x.calls + (x.pending ? " <span class='src'>(" + x.pending + " not yet due)</span>" : "") + "</td><td class='rt'>" + x.scored + "</td><td class='rt up'>" + x.target + "</td><td class='rt down'>" + x.stop + "</td><td class='rt'>" + x.open + "</td>" +
-      "<td class='rt " + (x.netR > 0 ? "up" : x.netR < 0 ? "down" : "") + "'><b>" + esc(ecR(x.netR)) + "</b></td><td class='rt'>" + esc(ecR(x.avgR)) + (small ? " <span class='src'>too few to read</span>" : "") + "</td><td>" + lv + "</td></tr>";
+    h += "<tr><td><span class='swatch' style='background:" + col + "'></span><b>" + esc(x.label) + "</b> <span class='src'>" + esc(x.model || "") + "</span>" + (x.key !== "screen" && !x.asked && !x.calls ? " <span class='ec-tag'>joins with the next brief</span>" : x.asked && !nowAsked[x.key] ? " <span class='ec-tag'>no longer asked</span>" : "") + "</td>" +
+      (same ? "<td class='rt'>" + (sameOf[x.key] ? "<b class='" + (sameOf[x.key].netR > 0 ? "up" : sameOf[x.key].netR < 0 ? "down" : "") + "'>" + esc(ecR(sameOf[x.key].netR)) + "</b><br><span class='src' style='white-space:nowrap'>(" + esc(ecR(sameOf[x.key].lo, 0)) + " to " + esc(ecR(sameOf[x.key].hi, 0)) + ")</span>" : "<span class='src'>—</span>") + "</td>" : "") +
+      "<td class='rt " + (x.netR > 0 ? "up" : x.netR < 0 ? "down" : "") + "'>" + (same ? "" : "<b>") + esc(ecR(x.netR)) + (same ? "" : "</b>") + "</td><td class='rt'>" + (x.asked != null ? x.asked : x.briefs) + (x.since ? " <span class='src' style='white-space:nowrap'>since " + esc(ecDay(x.since)) + "</span>" : "") + (x.noCall ? " <span class='src'>(" + x.noCall + " no call)</span>" : "") + (x.failed ? " <span class='src'>(" + x.failed + " no answer)</span>" : "") + "</td><td class='rt'>" + x.calls + (x.pending ? " <span class='src'>(" + x.pending + " not yet due)</span>" : "") + "</td><td class='rt'>" + x.scored + "</td><td class='rt up'>" + x.target + "</td><td class='rt down'>" + x.stop + "</td><td class='rt'>" + x.open + "</td>" +
+      "<td class='rt'>" + esc(ecR(x.avgR)) + (small ? " <span class='src'>too few to read</span>" : "") + "</td><td>" + lv + "</td></tr>";
   });
-  h += "</table></div></div>" + (any ? "<p class='src' style='margin:-8px 0 0'>A picker that makes no call scores nothing for that brief (counted under Briefs), so compare <b>Net R</b> across pickers, not the per-call average. Under " + esc(String(c.minRead || 20)) + " scored calls is too few to read.</p>" : "<p class='src' style='margin:-8px 0 0'>Nothing has reached its 12-hour check yet. The first results appear here the moment they are scored — wins and losses alike.</p>");
+  h += "</table></div></div>" + (any ? ecSameNote(c, same) + "<p class='src' style='margin:4px 0 0'>A picker that makes no call scores nothing for that brief (counted under Briefs), so compare totals, not the per-call average. Under " + esc(String(c.minRead || 20)) + " scored calls is too few to read.</p>" : "<p class='src' style='margin:-8px 0 0'>Nothing has reached its 12-hour check yet. The first results appear here the moment they are scored — wins and losses alike.</p>");
   bEl.innerHTML = h; xfadeWire(bEl);
   // latest brief
   var b = c.latest;
@@ -6803,6 +6830,22 @@ function fsFetch() {
     .catch(function () { var el = $("fs-box"); if (el && !_fs.data) el.innerHTML = "<p class='src'>The test's file could not be loaded just now; it retries while this page is open.</p>"; });   // [#1102] its own tab now: say so, never a blank tab
 }
 function fsAgo(ms) { var m = Math.max(0, Math.round((Date.now() - ms) / 60000)); return m < 90 ? m + " min" : m < 2880 ? (m / 60).toFixed(1) + " h" : (m / 1440).toFixed(1) + " d"; }
+// [#1234] The pre-registered read stopped for both models (9 and 11 Dec) and the page went on printing the running tally beside the
+// verdict, so an ended test looked like one still going. Ended = said first, with the figures AS THEY STOOD at the verdict.
+function fsOver(stage) { return ["stop", "extension-stop", "last"].indexOf(stage) >= 0; }
+function fsWord(text) { return /^PASS/.test(text || "") ? "Passed" : /^NOT PROVEN/.test(text || "") ? "Not proven" : /^FAIL/.test(text || "") ? "Failed" : "—"; }
+function fsEdge(text) { var m = /edge ([+\-−]?\d+(?:\.\d+)?)%/.exec(text || ""); return m ? parseFloat(m[1].replace("−", "-")) : null; }
+function fsEnded(d, V, f, usd) {
+  var one = function (label, dec, book) {
+    if (!dec || !fsOver(dec.stage)) return "";
+    var F = dec.final, e = fsEdge(dec.text);
+    return "<li><b>" + esc(label.replace(/ \(ended.*$/, "")) + ": " + fsWord(dec.text).toLowerCase() + "</b>" + (e == null ? "" : ", " + esc(dcPct(e)) + " a position against random entries") +
+      (F ? ". On " + esc(ecWhen(F.at)) + ", after " + F.closed + " closed positions: " + esc(f(F.mean)) + " each, " + esc(usd(F.usd)) + " in all; longs " + esc(f(F.long.mean)) + ", shorts " + esc(f(F.short.mean)) : "") + ".</li>";
+  };
+  return "<div class='box' style='margin:0 0 12px;max-width:900px'><div class='box-h'>The result: " + esc(fsWord(V.text).toLowerCase()) + "</div><div class='box-b'><ul style='margin:0 0 8px 18px'>" +
+    one(d.label || "GLM 5.3 Flash", V, d.book) + (d.others || []).map(function (x) { return one(x.label, x.edge && x.edge.decision, x.book); }).join("") + "</ul>" +
+    "<p style='margin:0'>To pass, the entries had to beat random ones by " + esc((100 * (V.pass && V.pass.edge || 0)).toFixed(1)) + "% a position, clearly above zero, with the book in profit. The rule was written down before the first position. <b>The bots still trade on paper; everything below runs on after the verdict and does not change it.</b></p></div></div>";
+}
 function fsRender() {
   var el = $("fs-box"), d = _fs.data; if (!el || !d || !d.book) return;
   var f = function (v) { return v == null ? "—" : dcPct(100 * v); }, R = d.rules || {}, B = d.book, V = d.verdict || {}, E = d.edge;
@@ -6811,11 +6854,13 @@ function fsRender() {
   var edgeTxt = E && E.n >= 10 && E.mean != null
     ? "<b class='" + dcCls(E.mean) + "'>" + esc(f(E.mean)) + "</b> per position over " + E.n + " closed" + (E.lo != null ? " <span class='src'>(90% range " + esc(f(E.lo)) + " to " + esc(f(E.hi)) + ")</span>" : "")
     : "<span class='src'>not yet — it needs a week of prices after each entry to compare against" + (E && E.n ? " (" + E.n + " compared so far)" : "") + "</span>";
-  var s = "<div class='ec-h' id='fade'><b>Many small positions · a paper test</b><span class='src'>bot test #783 · started " + esc(ecWhen(d.start)) + " · paper only, no real money</span></div>";
+  var over = fsOver(V.stage);   // [#1234] the test has its verdict; the bots go on trading on paper, and those trades change nothing
+  var s = "<div class='ec-h' id='fade'><b>Many small positions · a paper test" + (over ? " that has ended" : "") + "</b><span class='src'>bot test #783 · started " + esc(ecWhen(d.start)) + (over && V.final ? " · ended " + esc(ecWhen(V.final.at)) : "") + " · paper only, no real money</span></div>";
+  if (over) s += fsEnded(d, V, f, usd);
   s += "<p class='sub' style='margin:0 0 10px'>A different way to run a book: an AI model looks at " + esc(String(R.coins)) + " coins once an hour and may open up to " + esc(String(R.maxOpen)) + " small paper positions, long or short. It only picks entries. Every exit is arithmetic — a stop, a target, or a trailing stop — and one hard rule applies: no entry in the direction of a move that has already run. The question is whether its entries beat random entries on the same coins.</p>";
   s += "<div class='dc-status'><span>Open <b>" + B.open + "</b> of " + esc(String(R.maxOpen)) + "</span><span>Closed <b>" + B.closed + "</b> (" + B.up + " up)</span><span>Average per closed position <b class='" + dcCls(B.mean) + "'>" + esc(f(B.mean)) + "</b></span><span>Paper result <b class='" + dcCls(B.usd) + "'>" + esc(usd(B.usd)) + "</b> at $" + esc(String(R.notional)) + " a position</span><span>Model cost <b>$" + esc(Number(d.calls && d.calls.usd || 0).toFixed(3)) + "</b></span>"
     + (stale ? "<span class='down'>last update " + esc(fsAgo(Date.parse(d.lastTick))) + " ago</span>" : "<span>updated " + esc(dcClock(Date.parse(d.generatedAt))) + " SAST</span>") + "</div>";
-  s += "<p class='src' style='margin:0 0 10px'><b>Against random entries:</b> " + edgeTxt + ". " + (V.text ? "<b>Verdict:</b> " + esc(V.text) + (V.first ? " (the first read, at " + esc(String(V.stopAt)) + " closed: " + esc(String(V.first).replace(/\d{4}-\d\d-\d\dT[\d:.]+Z/g, function (m) { return ecWhen(m); })) + ")" : "") + " — " + esc(String(V.closed)) + " closed." : "<b>Verdict</b> at " + esc(String(V.stopAt)) + " closed positions or " + esc(ecWhen(V.due)) + ", whichever comes first (" + esc(String(V.closed)) + " closed so far).") + " A pass needs the entries to beat random ones by at least " + esc((100 * (V.pass && V.pass.edge || 0)).toFixed(1)) + "% of position, clearly above zero, and the book to be in profit. The rule was written down before the first position.</p>";
+  s += "<p class='src' style='margin:0 0 10px'><b>Against random entries" + (over ? ", to date" : "") + ":</b> " + edgeTxt + (over ? ". This figure moves with every close; the verdict above does not.</p>" : ". " + (V.text ? "<b>Verdict:</b> " + esc(V.text) + (V.first ? " (the first read, at " + esc(String(V.stopAt)) + " closed: " + esc(String(V.first).replace(/\d{4}-\d\d-\d\dT[\d:.]+Z/g, function (m) { return ecWhen(m); })) + ")" : "") + " — " + esc(String(V.closed)) + " closed." : "<b>Verdict</b> at " + esc(String(V.stopAt)) + " closed positions or " + esc(ecWhen(V.due)) + ", whichever comes first (" + esc(String(V.closed)) + " closed so far).") + " A pass needs the entries to beat random ones by at least " + esc((100 * (V.pass && V.pass.edge || 0)).toFixed(1)) + "% of position, clearly above zero, and the book to be in profit. The rule was written down before the first position.</p>");
   var seats = [{ label: d.label || "GLM 5.3 Flash", start: d.start, book: B, edge: E, calls: d.calls, first: true }].concat(d.others || []);
   if (seats.length > 1) {
     s += "<div style='overflow-x:auto;margin-bottom:12px'><table class='data'><tr><th>Model on the same rules</th><th>Since</th><th class='rt'>Open</th><th class='rt'>Closed</th><th class='rt'>Up</th><th class='rt'>Average per closed</th><th class='rt'>Paper result</th><th class='rt'>Against random</th><th class='rt'>Model cost</th></tr>";
@@ -6823,7 +6868,7 @@ function fsRender() {
       var b = x.book || {}, e = x.edge;
       s += "<tr><td><b>" + esc(x.label) + "</b>" + (x.first ? " <span class='src'>positions below</span>" : "") + "</td><td class='src'>" + esc(ecWhen(x.start)) + "</td><td class='rt'>" + esc(String(b.open == null ? "—" : b.open)) + "</td><td class='rt'>" + esc(String(b.closed == null ? "—" : b.closed)) + "</td><td class='rt'>" + esc(String(b.up == null ? "—" : b.up)) + "</td><td class='rt " + dcCls(b.mean) + "'>" + esc(f(b.mean)) + "</td><td class='rt " + dcCls(b.usd) + "'><b>" + esc(usd(b.usd)) + "</b></td><td class='rt'>" + (e && e.n >= 10 && e.mean != null ? "<span class='" + dcCls(e.mean) + "'>" + esc(f(e.mean)) + "</span> <span class='src'>(" + e.n + ")</span>" : "<span class='src'>not yet</span>") + "</td><td class='rt'>$" + esc(Number(x.calls && x.calls.usd || 0).toFixed(3)) + "</td></tr>";
     });
-    s += "</table></div><p class='src' style='margin:-4px 0 12px'>The models in this table run the same rules side by side, each with its own paper book, to see whether the result depends on the model. Each is judged on its own at the same bar; a model that has ended keeps its row.</p>";
+    s += "</table></div><p class='src' style='margin:-4px 0 12px'>The models in this table run the same rules side by side, each with its own paper book, to see whether the result depends on the model. Each is judged on its own at the same bar" + (over ? "; the figures here are to date, not at the verdict" : "") + ". A model that has ended keeps its row.</p>";
   }
   if (d.open && d.open.length) {
     s += "<div style='overflow-x:auto'><table class='data'><tr><th>Open position</th><th class='rt'>Entry</th><th class='rt'>Now</th><th class='rt'>Result so far</th><th class='rt'>Stop</th><th class='rt'>Target</th><th>Open for</th><th class='dc-why-col'>The model’s reason</th></tr>";
@@ -6948,7 +6993,7 @@ function dcReal(d) {
   if (!L) { el.innerHTML = ""; return; }
   var usd = function (v) { return v == null || !isFinite(v) ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + "$" + Math.abs(v).toFixed(2); };
   var kpi = function (l, v, c) { return "<div><div class='l'>" + esc(l) + "</div><div class='v " + (c || "") + "'>" + v + "</div></div>"; };
-  var how = { target: "target", "wrong-at": "stop", "board-closed": "flip", "close-resend": "closed", liquidated: "liquidated", gone: "closed outside the bot" };
+  var how = { target: "target", "wrong-at": "stop", flipped: "model flipped", flat: "model stepped aside", invalidated: "stop", retired: "model retired", "board-closed": "closed by the model", "close-resend": "closed", liquidated: "liquidated", gone: "closed outside the bot" };
   var S = L.stake || {}, small = L.trades < 30;
   // [#1037] more than one bot can trade the wallet: name them all, say whose stop is whose, and give each its own line below
   var bots = S.seats || [], many = bots.length > 1;
@@ -7193,7 +7238,7 @@ function dcRender() {
     var r = "<details class='box' style='margin-top:18px'" + (_dc.recOpen ? " open" : "") + "><summary class='box-h'>Closed calls · the last " + d.recent.length + ", newest first</summary><div style='overflow-x:auto;padding:0 10px'><table class='data'><tr><th>Model</th><th>Call</th><th class='rt'>From</th><th class='rt'>To</th><th>Held</th><th>Ended because</th><th class='rt'>Result</th><th class='rt'>Worst point</th><th>Its reason</th></tr>";
     d.recent.forEach(function (p) {
       var mins = Math.round((p.to - p.from) / 60000), held = mins >= 120 ? (mins / 60).toFixed(1) + " h" : mins + " min";
-      r += "<tr><td>" + esc(p.label) + "</td><td>" + esc(p.asset) + " " + dcDir(p.dir) + "</td><td class='rt'>" + esc(ecPx(p.entry)) + "</td><td class='rt'>" + esc(ecPx(p.exit)) + "</td><td>" + esc(held) + " <span class='src'>to " + esc(ecWhen(new Date(p.to).toISOString())) + "</span></td><td>" + esc(HOW[p.how] || p.how || "") + "</td><td class='rt " + dcCls(p.retPct) + "'><b>" + esc(dcPct(p.retPct)) + "</b></td><td class='rt'>" + esc(dcPct(-Math.abs(p.maePct))) + "</td><td class='src'>" + esc(p.why || "") + "</td></tr>";
+      r += "<tr><td>" + esc(p.label) + "</td><td>" + esc(p.asset) + " " + dcDir(p.dir) + "</td><td class='rt'>" + esc(ecPx(p.entry)) + "</td><td class='rt'>" + esc(ecPx(p.exit)) + "</td><td>" + esc(held) + " <span class='src'>to " + esc(ecWhen(new Date(p.to).toISOString())) + "</span></td><td>" + esc(p.how === "target" && p.retPct < 0 ? "reached its level, closed at a loss" : HOW[p.how] || p.how || "") + "</td><td class='rt " + dcCls(p.retPct) + "'><b>" + esc(dcPct(p.retPct)) + "</b></td><td class='rt'>" + esc(dcPct(-Math.abs(p.maePct))) + "</td><td class='src'>" + esc(p.why || "") + "</td></tr>";
     });
     rEl.innerHTML = r + "</table></div></details>";
     var dt = rEl.querySelector("details"); if (dt) dt.addEventListener("toggle", function () { _dc.recOpen = dt.open; });
