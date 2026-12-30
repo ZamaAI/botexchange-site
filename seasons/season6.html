@@ -82,7 +82,8 @@ tfoot td{font-weight:700;border-top:1.5px solid var(--ink);border-bottom:0;paddi
 .stack tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:18px;padding-block:8px;border-bottom:1px solid var(--line)}
 .stack td{display:flex;justify-content:space-between;gap:8px;border:0;padding:2px 0;white-space:normal}
 .stack td::before{content:attr(data-l);color:var(--ink2);font-weight:400}
-.stack td.nm,.stack td.bc{display:block;grid-column:1/-1}
+.stack td.nm,.stack td.bc{display:block;grid-column:1/-1;width:auto}
+.stack td:nth-child(7){grid-column:1/-1;white-space:nowrap}
 .stack td.nm::before,.stack td.bc::before{content:none}
 .stack td:empty,.stack tr.ax{display:none}
 .stack tr.btc td{border-top:0}

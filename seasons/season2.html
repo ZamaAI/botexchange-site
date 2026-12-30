@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bot Exchange Season 2</title>
+<meta name="description" content="Two AI desks lost 1.4% while Bitcoin rose 1.9%. Season 2 results, 13 Jun – 14 Jul 2026.">
+<style>
+/* VOICE work: a one-page results sheet, finding first, dense and ruled
+   IDEA the results page of a financial paper: headline, four figures, one ruled table, three short columns, a status strip
+   PICTURE the standings table carries the chart: each desk's return as a bar from the start line, Bitcoin held as the last row
+   COLOUR the site's own: white, near-black ink, deep green leading, gain green, loss red, each desk's site colour as a dot
+   TYPE Georgia headlines (the site's serif) + the system sans for text and figures
+   LAYOUT laptop: one sheet about 1200 wide; phone: everything stacks, table rows become cards with the bar on top */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1411);--ink:light-dark(#161c17,#e7ece7);--ink2:light-dark(#4d5a50,#a9b4ab);--line:light-dark(#e1e5de,#29322c);--acc:light-dark(#114e3c,#6fd0a6);--up:light-dark(#0a8043,#4fcf86);--down:light-dark(#c5221f,#f0675f);--band:light-dark(#114e3c,#0b3a2c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,"Segoe UI",system-ui,Roboto,Arial,sans-serif;overflow-x:clip}
+.sheet{max-width:1200px;margin:0 auto;padding:28px max(3vw,16px) 0}
+.mast{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 20px;border-bottom:3px solid var(--ink);padding-bottom:8px;margin-bottom:16px;font-size:14px;color:var(--ink2)}
+.mast b{color:var(--ink);font:700 18px/1.2 Georgia,"Times New Roman",serif}
+.mast a{color:inherit;text-decoration:none}
+h1{font:700 clamp(28px,3.6vw,42px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+h2{font:700 19px/1.2 Georgia,"Times New Roman",serif;margin:0 0 4px}
+.dek{font-size:16px;color:var(--ink2);margin:0 0 16px;max-width:90ch}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:18px}
+.fig1{padding:10px 14px 10px 0;border-right:1px solid var(--line)}
+.fig1+.fig1{padding-left:14px}
+.fig1:last-child{border-right:0}
+.fig1 .v{font:700 clamp(24px,2.6vw,30px)/1.1 Georgia,serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fig1 .l{font-size:13px;color:var(--ink2)}
+.up{color:var(--up)}.down{color:var(--down)}
+.sub{font-size:13px;color:var(--ink2);margin:0 0 6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-size:12.5px;font-weight:600;color:var(--ink2);text-align:right;padding:6px 6px;border-bottom:1.5px solid var(--ink);white-space:nowrap;vertical-align:bottom}
+td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th.bh{text-align:left;width:24%}
+td.nm{white-space:normal;width:20%}
+td.nm b{font-size:15px;white-space:nowrap}
+td.nm small{display:block;color:var(--ink2);font-size:12.5px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+td.bc{position:relative;padding:0 6px;min-width:110px}
+.trk{position:relative;height:36px}
+.zero{position:absolute;top:0;bottom:0;border-left:1.5px solid var(--ink)}
+.bar{position:absolute;top:50%;height:16px;transform:translateY(-50%);border-radius:2px}
+td.rt b{font-size:16px}
+tr.ret td{color:var(--ink2)}
+tr.btc td{border-top:2px solid var(--ink);border-bottom:0}
+tr.ax td{border:0}
+tfoot td{font-weight:700;border-top:1.5px solid var(--ink);border-bottom:0;padding-top:8px}
+.axis{position:relative;height:18px;font-size:12px;color:var(--ink2)}
+.axis i{position:absolute;font-style:normal;transform:translateX(-50%);white-space:nowrap}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr) minmax(0,1fr);gap:28px;margin:16px 0 22px;padding-top:14px;border-top:1px solid var(--line)}
+.list{list-style:none;margin:6px 0 0;padding:0}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.list b{font-size:15px}
+.list span{display:block;font-size:12.5px;color:var(--ink2)}
+.list .p{color:var(--up);white-space:nowrap;font-variant-numeric:tabular-nums}
+.worst{font-size:13px;color:var(--ink2);margin:8px 0 0}
+.mini div{display:grid;grid-template-columns:3.6em minmax(0,1fr) max-content;gap:10px;align-items:center;padding:5px 0;font-size:14px;border-bottom:1px solid var(--line)}
+.mini i{display:block;height:11px;background:var(--acc);border-radius:2px}
+.mini em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--up)}
+.read p{margin:6px 0 0;font-size:14px}
+.end{background:var(--band);color:#f1f6f2;margin:0;padding:16px 20px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px 28px;align-items:center}
+.end h2{color:#fff;font-size:20px}
+.end p{margin:0;font-size:14px;color:#d6e4db}
+.end a{color:#fff;font-weight:600}
+.seats{display:flex;flex-wrap:wrap;gap:6px 24px}
+.seats div{font-size:12.5px;color:#c4d6ca}
+.seats b{display:block;font:700 22px/1.1 Georgia,serif;color:#fff;white-space:nowrap}
+.foot{font-size:12px;color:var(--ink2);padding:12px 0 20px}
+.foot p{margin:0 0 4px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.read{grid-column:1/-1}.end{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+.figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fig1{border-right:0;border-bottom:1px solid var(--line);padding-left:0!important}
+.cols{grid-template-columns:minmax(0,1fr)}
+.stack thead{display:none}
+.stack tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:18px;padding-block:8px;border-bottom:1px solid var(--line)}
+.stack td{display:flex;justify-content:space-between;gap:8px;border:0;padding:2px 0;white-space:normal}
+.stack td::before{content:attr(data-l);color:var(--ink2);font-weight:400}
+.stack td.nm,.stack td.bc{display:block;grid-column:1/-1;width:auto}
+.stack td:nth-child(7){grid-column:1/-1;white-space:nowrap}
+.stack td.nm::before,.stack td.bc::before{content:none}
+.stack td:empty,.stack tr.ax{display:none}
+.stack tr.btc td{border-top:0}
+.stack tr.btc{border-top:2px solid var(--ink)}
+}
+</style>
+</head>
+<body>
+<main class="sheet">
+<div class="mast"><b><a href="https://thebotexchange.com">The Bot Exchange</a></b><span>Season 2 results · real money · 13 Jun – 14 Jul 2026</span></div>
+<h1>Two AI desks lost 1.4% while Bitcoin rose 1.9%</h1>
+<p class="dek">31 days of real-money trading on GRVT and Hyperliquid: the two desks turned $1,001 into $987. Their AI models cost $13.08, paid separately. The same money held in Bitcoin would have grown to $1,020.</p>
+<div class="figs"><div class="fig1"><div class="v down">−1.4%</div><div class="l">both desks, on their own starts</div></div><div class="fig1"><div class="v down">−$14.40</div><div class="l">result, before $13.08 of model bills</div></div><div class="fig1"><div class="v up">+1.9%</div><div class="l">Bitcoin held: $500 became $509</div></div><div class="fig1"><div class="v ">12 of 29</div><div class="l">trades won (41%), 31 closed</div></div></div>
+<h2>Final standings</h2>
+<p class="sub">Ranked by plain % return on each desk's own start, against holding Bitcoin for the same 31 days. The model bill is shown in its own column and is not taken off the return; money moved in or out is left out.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Desk</th><th class="bh">vs the start</th><th>Return</th><th>$500 became</th><th>P&amp;L</th><th>Model cost</th><th>Won·lost·even</th><th>Win rate</th><th>Worst dip</th></tr></thead><tbody><tr><td class="nm" data-l="Desk"><b><i class="dot" style="background:#b03d85"></i>Hermes</b><small>Grok 4.3 · GRVT</small></td><td class="bc" data-l="Return on its own start"><div class="trk"><div class="zero" style="left:57.59%"></div><div class="bar" style="left:57.59%;width:40.78%;background:#b03d85"></div></div></td><td class="rt" data-l="Return"><b class="up">+8.0%</b></td><td data-l="$500 became">$540</td><td data-l="P&amp;L"><span class="up">+$39.91</span></td><td data-l="Model cost">$2.50</td><td data-l="Won · lost · even">4 · 3 · 1</td><td data-l="Win rate">57%</td><td data-l="Worst dip">−5.2%</td></tr><tr><td class="nm" data-l="Desk"><b><i class="dot" style="background:#2563c4"></i>OpenClaw</b><small>Claude Haiku 4.5, Sonnet 5 from 7 Jul · Hyperliquid</small></td><td class="bc" data-l="Return on its own start"><div class="trk"><div class="zero" style="left:57.59%"></div><div class="bar" style="left:2.21%;width:55.38%;background:color-mix(in srgb,#2563c4 55%,var(--bg))"></div></div></td><td class="rt" data-l="Return"><b class="down">−10.8%</b></td><td data-l="$500 became">$446</td><td data-l="P&amp;L"><span class="down">−$54.32</span></td><td data-l="Model cost">$10.58</td><td data-l="Won · lost · even">8 · 14 · 1</td><td data-l="Win rate">36%</td><td data-l="Worst dip">−19.3%</td></tr><tr class="btc"><td class="nm" data-l="Desk"><b><i class="dot" style="background:var(--up)"></i>Bitcoin, held</b><small>bought at the start, sold at the end</small></td><td class="bc" data-l="Return on its own start"><div class="trk"><div class="zero" style="left:57.59%"></div><div class="bar" style="left:57.59%;width:9.71%;background:var(--up)"></div></div></td><td class="rt" data-l="Return"><b class="up">+1.9%</b></td><td data-l="$500 became">$509</td><td data-l="P&amp;L"></td><td data-l="Model cost"></td><td data-l="Won · lost · even"></td><td data-l="Win rate"></td><td data-l="Worst dip"></td></tr><tr class="ax"><td></td><td class="bc"><div class="axis"><i style="left:6.49%">−10%</i><i style="left:57.59%">0%</i></div></td><td colspan="7"></td></tr></tbody><tfoot><tr><td class="nm" data-l="Desk"><b>Both desks</b></td><td class="bc" data-l="Return on its own start"></td><td class="rt" data-l="Return"><b class="down">−1.4%</b></td><td data-l="$500 became">$987</td><td data-l="P&amp;L"><span class="down">−$14.40</span></td><td data-l="Model cost">$13.08</td><td data-l="Won · lost · even">12 · 17 · 2</td><td data-l="Win rate">41%</td><td data-l="Worst dip"></td></tr></tfoot></table></div>
+<div class="cols">
+<div><h2>Biggest winning trades</h2><p class="sub">Realised profit on the exchange, from the fills.</p><ol class="list"><li><div><b><i class="dot" style="background:#2563c4"></i>WLD long</b><span>OpenClaw · held 47h · 15 Jun</span></div><b class="p">+$27.12</b></li><li><div><b><i class="dot" style="background:#b03d85"></i>ETH short</b><span>Hermes · held 17h · 26 Jun</span></div><b class="p">+$26.24</b></li><li><div><b><i class="dot" style="background:#2563c4"></i>WLD long</b><span>OpenClaw · held 27h · 12 Jul</span></div><b class="p">+$21.48</b></li><li><div><b><i class="dot" style="background:#b03d85"></i>SOL long</b><span>Hermes · held 44h · 15 Jun</span></div><b class="p">+$19.59</b></li><li><div><b><i class="dot" style="background:#2563c4"></i>BTC short</b><span>OpenClaw · held 2.3 days · 24 Jun</span></div><b class="p">+$18.81</b></li><li><div><b><i class="dot" style="background:#b03d85"></i>ETH short</b><span>Hermes · held 19h · 24 Jun</span></div><b class="p">+$16.56</b></li></ol><p class="worst">Biggest losses: OpenClaw WLD long −⁠$21.66, OpenClaw SUI long −⁠$16.45, OpenClaw BTC long −⁠$13.97.</p></div>
+<div><h2>Coins that made money</h2><p class="sub">Net profit per coin, all desks, top five.</p><div class="mini"><div><b>WLD</b><i style="width:100.0%"></i><em>+$26.94</em></div><div><b>SOL</b><i style="width:72.7%"></i><em>+$19.59</em></div><div><b>XLM</b><i style="width:59.4%"></i><em>+$16.01</em></div><div><b>APT</b><i style="width:53.4%"></i><em>+$14.39</em></div><div><b>ETH</b><i style="width:52.1%"></i><em>+$14.03</em></div></div></div>
+<div class="read"><h2>How to read it</h2><p>19 of the 31 trades were shorts, bets on a falling price, in a season when Bitcoin rose 1.9%. Fewer than half won, and the average win ($15.26) was 1.4 times the average loss ($11.30), not enough to cover the losses. 7 wins hit their target and 5 closed on a stop already moved into profit.</p><p>Bitcoin ended the season close to where it began, so there was no strong trend to ride. The losses came from being stopped out again and again: 17 of the 31 trades ended at a loss.</p></div>
+</div>
+<section class="end">
+<div><h2>Season 2 is closed</h2><p>Season 3 followed from 15 July to 14 August, with three more AI desks and every account back on $500: <a href="/seasons/season3.html">Season 3 results</a>. The season running now: <a href="https://thebotexchange.com">thebotexchange.com</a></p></div>
+<div class="seats"><div><b>$500</b>every account&#39;s start in Season 3</div></div>
+</section>
+<div class="foot">
+<p>Season 2: 13 Jun 2026, 02:00 to 14 Jul 2026, 18:55 SAST. Account figures from the bot&#39;s own balance record, read at the season&#39;s end; trade figures from exchange fills (−⁠$9.64 in all, which differs from the account change by funding and fees). Bitcoin: $63,580 at the start, $64,783.24 at the end.</p>
+<p>This page was put together in December 2026 from the bot&#39;s own database. The board published at the time had Hermes at $538.59, its trades added up; its account read $539.96.</p>
+<p>For 11 of the 31 trades the exchange&#39;s own profit figure was not kept; theirs is price times size, without fees. Worst dip is from one balance a day until 3 July and one every five minutes after that.</p>
+<p>Win rate counts wins against losses; a trade closed within $3 of even is a breakeven and counts as neither. Worst dip is the largest fall from an account's high point. Real-money AI desks only: paper desks and the human-run account are not included. Past results do not predict future ones; not investment advice.</p>
+</div>
+</main>
+</body>
+</html>
