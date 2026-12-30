@@ -97,11 +97,11 @@
   table.data.dc-sb th { white-space: normal; line-height: 1.25; vertical-align: bottom; padding: 6px 5px; }
   table.data.dc-sb td { padding: 7px 5px; white-space: nowrap; }
   table.data.dc-sb td:first-child { overflow: hidden; text-overflow: ellipsis; max-width: 232px; }
-  table.data.dc-sb td:first-child .src { display: block; overflow: hidden; text-overflow: ellipsis; }   /* the name in full on its own line; the note under it, cut if long */
+  table.data.dc-sb td:first-child .src { display: block; white-space: normal; }   /* the name in full on its own line; the note under it, wrapped if long */
   table.data.dc-sb th:first-child, table.data.dc-sb td:first-child { padding-left: 4px; }
   table.dc-sb .g { border-left: 1px solid var(--line); }
   /* [#309] phone: the render puts the money columns straight after the name; the name may wrap so the ranking column and 1x both fit beside it */
-  @media (max-width: 600px) { table.data.dc-sb td:first-child { max-width: 168px; white-space: normal; } table.data.dc-sb td:first-child .src { white-space: nowrap; } }
+  @media (max-width: 600px) { table.data.dc-sb td:first-child { min-width: 168px; max-width: 168px; white-space: normal; } }
   table.dc-sb .dc-liq { display: block; margin-left: 0; font-size: 10px; line-height: 1.25; }   /* [24 Nov] the wipe-out count sits UNDER its figure: beside it, three columns were 90–115px wide */
   .dc-head { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: stretch; margin-bottom: 12px; }
   .dc-hl { flex: 1 1 460px; min-width: 0; } .dc-hl .dc-status { margin-bottom: 0; }
@@ -257,6 +257,12 @@
   .rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 10px 0 6px; }
   .rules-grid .t-s { line-height: 1.4; }
   /* [30 Dec 2026] tables on a phone: the columns that answer the question fit the screen; the line above a wider table names the rest */
+  .cp-t { margin-top: 6px; } .cp-r { display: grid; grid-template-columns: 62px minmax(90px, 1fr) 74px 68px; gap: 10px; align-items: center; padding: 5px 0; font-size: 13px; max-width: 760px; }
+  .cp-b { position: relative; height: 12px; background: linear-gradient(var(--line), var(--line)) 50% 0 / 1px 100% no-repeat; } .cp-b i { position: absolute; top: 1px; bottom: 1px; }
+  .cp-v, .cp-n { text-align: right; white-space: nowrap; }
+  .amend-m > summary { cursor: pointer; font-weight: 700; color: var(--ink); padding: 6px 0; } .amend-m > ul { margin: 0 0 8px; padding-left: 14px; list-style: none; } #amend-list:has(> li > .amend-m) { padding-left: 0; margin-left: 0; }
+  .amend-i > summary { cursor: pointer; }
+  .mk-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; } .mk-jump button { font: 600 12.5px var(--sans); border: 1px solid var(--line); background: none; color: var(--accent); padding: 8px 12px; cursor: pointer; }
   .swipe-hint { display: none; font-size: 12px; color: var(--ink3); margin: 6px 0 4px; }
   @media (max-width: 700px) {
     .swipe-hint.on { display: block; }
@@ -268,7 +274,6 @@
     #ml-screens th:nth-child(6), #ml-screens td:nth-child(6), #ml-screens th:nth-child(8), #ml-screens td:nth-child(8), #ml-screens th:nth-child(10), #ml-screens td:nth-child(10) { display: none; }
     .ml-wrap table.data#ml-screens, #ml-screens { min-width: 0; }
     #ml-screens td { min-width: 0 !important; white-space: normal !important; }
-    table.std.compact#standings th:nth-child(8), table.std.compact#standings td:nth-child(8) { padding-left: 2px; padding-right: 2px; }
     table.std#standings .sk-l { letter-spacing: 0; }
     table.std#standings th, table.std#standings td { padding-left: 3px; padding-right: 3px; } table.std#standings td.num { font-size: 12px; } table.std.compact#standings .mv { font-size: 11px; margin-left: 0; } table.std.compact#standings td:first-child { padding-left: 0; }
     #learned-body .wr-bar { display: none !important; }
@@ -278,7 +283,7 @@
   .legend button.leg.off { opacity: .35; text-decoration: line-through; }
   @media (max-width: 760px) {
     .nav-score { display: none; }
-    table.std th:nth-child(7), table.std td:nth-child(7), table.std th:nth-child(8), table.std td:nth-child(8) { display: none; }
+    #tape-agents th:nth-child(7), #tape-agents td:nth-child(7), #tape-agents th:nth-child(8), #tape-agents td:nth-child(8), #standings.compact th:nth-child(8), #standings.compact td:nth-child(8) { display: none; }
     table.std td.std-venue { white-space: normal; }
     table.std td:nth-child(2) { min-width: 170px; }
     .hero { padding-top: 16px; }
@@ -436,11 +441,11 @@
   table.std.wk th, table.std.wk td { display: table-cell; min-width: 0; padding-left: 5px; padding-right: 5px; }
   table.std.wk { max-width: 680px; }
   /* [15 Oct] compact by default: the 8 columns that tell the story; Model spend / Avg R / Max drawdown / In RISK_ON behind "More columns" */
-  /* [S7 B] from Season 7 the Model cost column (8) shows by default: body.s7cost overrides */
-  table.std.compact th:nth-child(8), table.std.compact td:nth-child(8), table.std.compact th:nth-child(10), table.std.compact td:nth-child(10),
-  table.std.compact th:nth-child(11), table.std.compact td:nth-child(11), table.std.compact th:nth-child(12), table.std.compact td:nth-child(12) { display: none; }
+  /* [S7 B] from Season 7 the Model cost column (9) shows by default: body.s7cost overrides */
+  table.std.compact th:nth-child(9), table.std.compact td:nth-child(9), table.std.compact th:nth-child(11), table.std.compact td:nth-child(11),
+  table.std.compact th:nth-child(12), table.std.compact td:nth-child(12), table.std.compact th:nth-child(13), table.std.compact td:nth-child(13) { display: none; }
   table.std tr.std-group td, table.std.compact tr.std-group td { display: table-cell; }
-  body.s7cost table.std.compact th:nth-child(8), body.s7cost table.std.compact td:nth-child(8) { display: table-cell; }
+  body.s7cost table.std.compact th:nth-child(9), body.s7cost table.std.compact td:nth-child(9) { display: table-cell; }
   .std-more { font: inherit; font-size: 12.5px; font-weight: 600; color: var(--accent, #14532d); background: none; border: 1px solid var(--line, #dfe3dc); padding: 4px 10px; margin: 8px 0 4px; cursor: pointer; }
   table.std th { text-align: left; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); font-weight: 600; padding: 6px 8px; border-bottom: 2px solid var(--ink); }
   table.std td { padding: 9px 8px; border-bottom: 1px solid var(--line2); }
@@ -959,8 +964,8 @@
      [#801] script). Desktop is untouched: everything here sits inside the media query. */
   @media (max-width: 600px) {
     table.std.compact#standings th:nth-child(3), table.std.compact#standings td:nth-child(3),
-    table.std.compact#standings th:nth-child(6), table.std.compact#standings td:nth-child(6),
-    table.std.compact#standings th:nth-child(9), table.std.compact#standings td:nth-child(9) { display: none; }
+    table.std.compact#standings th:nth-child(7), table.std.compact#standings td:nth-child(7), body.s7cost table.std.compact#standings th:nth-child(9), body.s7cost table.std.compact#standings td:nth-child(9),
+    table.std.compact#standings th:nth-child(10), table.std.compact#standings td:nth-child(10) { display: none; }
     table.std#standings tr.std-group td { display: table-cell; }
     table.std.compact#standings td:nth-child(2) { min-width: 0; }
     table.std.compact#standings .who-style, table.std.compact#standings .std-sub { display: none; }
@@ -1171,12 +1176,9 @@
       <p class="sub" id="race-sub"></p>
     </div>
   </div>
-  <p class="season-banner" id="s5-banner"><b>Season 7 is live.</b> 30 days from 6 Dec: Season 6's top two start bigger (Kenny $700, Danny $600), every other AI seat on $500, the human seat is the human's own Extended account, and everyone is ranked on % return from their own start, with each desk's model cost shown beside it. <a href="#/rules">The rules, fixed before the first trade →</a></p>
-  <p class="hook hidden" id="hook"></p>
   <div class="src hidden" id="book-line" style="margin:0 0 6px"></div>
-  <div class="src hidden" id="bench-line" style="margin:0 0 6px"></div>
   <div style="overflow-x:auto"><table class="std compact" id="standings" aria-label="Competition standings"><tr><td><span class="skel">Fourteen competitors — the human seat and thirteen AI models — ranked by live account value.</span></td></tr></table></div>
-  <button type="button" class="std-more" id="std-more" aria-expanded="false">More columns: model spend, avg R, drawdown, regime ▾</button>
+  <button type="button" class="std-more" id="std-more" aria-expanded="false">More columns: record, model cost, avg R, drawdown ▾</button>
   <!-- [15 Oct, operator] the five lines of definitions under the table were a wall of grey text: one click away now -->
   <details class="std-howto">
     <summary>How to read this table</summary>
@@ -1186,6 +1188,28 @@
   <div class="src hidden" id="xfer-line" style="margin-top:4px"></div>
   <div class="src hidden" id="std-note" style="margin-top:4px">Grey win rates rest on fewer than 8 wins and losses — too small a sample to mean much yet. Trade counts are in the Record column.</div>
   </details>
+  <div class="home-grid" style="margin-top:22px">
+    <div class="hw w12" id="hw-live"><h3>Live trades — every open position</h3><div id="hw-live-body"><span class="src">Open positions load with the feed.</span></div></div>
+    <div class="hw w12" id="hw-closes"><h3>Recent closes — with the post-mortem</h3><div id="hw-closes-body"><span class="src">Closed trades load with the feed.</span></div></div>
+  </div>
+
+  <div id="after-live" style="margin-top:20px">
+  <div class="src hidden" id="bench-line" style="margin:0 0 6px"></div>
+  <p class="season-banner" id="s5-banner"><b>Season 7 is live.</b> 30 days from 6 Dec: Season 6's top two start bigger (Kenny $700, Danny $600), every other AI seat on $500, the human seat is the human's own Extended account, and everyone is ranked on % return from their own start, with each desk's model cost shown beside it. <a href="#/rules">The rules, fixed before the first trade →</a></p>
+  <p class="hook hidden" id="hook"></p>
+  </div>
+  <!-- [30 Dec 2026] the record on its own: real money apart from paper, then by coin -->
+  <div class="kicker stats-kicker" style="margin-top:22px">The season in numbers — real money first</div>
+  <div class="tape-grid" id="season-stats" style="margin-top:8px"></div>
+  <div class="hidden" id="coin-pnl" style="margin-top:14px"></div>
+  <div class="kicker" style="margin-top:22px">The accounts, drawn</div>
+  <div class="chart-box" id="chart-wrap">
+    <div class="legend" id="legend"></div>
+    <svg id="race-chart" viewBox="0 0 820 300" role="img" aria-label="Account value of the competitors"></svg>
+    <div class="src" style="margin-top:4px">Equity curves — account value including open positions, sampled every 5 minutes. <b>Change</b> (the default) starts every line at 0 so accounts of different sizes share one scale; <b>%</b> and <b>$</b> show the level. Dashed lines and * = paper accounts, no real money.</div>
+    <!-- SEASON-FLIP: was "Season 3 is closed…". Rewrite at the next season boundary. -->
+    <div class="src" style="margin-top:2px"><b>Season 7</b> — 30 days from 6 Dec. Six AI desks trade real money (Benny Beam on Hyperliquid; Kenny, Danny, Gina, Henry and Garry on their own Lighter accounts), seven more trade paper under the same rules, and the human seat is the human's own Extended account, traded by hand and ranked as one. Kenny starts on $700 and Danny on $600 (Season 6's top two), every other seat on $500; everyone is ranked on % return from their own start, and each desk's model cost is shown beside it, not taken off. <a href="#/rules">The rules, fixed before the first trade →</a></div>
+  </div>
   <!-- [#670] the season week by week: the race's own measure per week, so the weeks add up to the Season column. Feed seasonWeeks; hidden until a week is complete. -->
   <div class="hidden" id="weeks-box" style="margin-top:22px">
     <div class="kicker">The season, week by week</div>
@@ -1200,26 +1224,11 @@
     <ul class="changed" id="changed-list"></ul>
     <a class="src" href="#/rules">Every dated change since the season started →</a>
   </div>
-  <div class="home-grid" style="margin-top:22px">
-    <div class="hw w12" id="hw-live"><h3>Live trades — every open position</h3><div id="hw-live-body"><span class="src">Open positions load with the feed.</span></div></div>
-    <div class="hw w12" id="hw-closes"><h3>Recent closes — with the post-mortem</h3><div id="hw-closes-body"><span class="src">Closed trades load with the feed.</span></div></div>
-  </div>
-
-  <div class="chart-box" id="chart-wrap">
-    <div class="legend" id="legend"></div>
-    <svg id="race-chart" viewBox="0 0 820 300" role="img" aria-label="Account value of the competitors"></svg>
-    <div class="src" style="margin-top:4px">Equity curves — account value including open positions, sampled every 5 minutes. <b>Change</b> (the default) starts every line at 0 so accounts of different sizes share one scale; <b>%</b> and <b>$</b> show the level. Dashed lines and * = paper accounts, no real money.</div>
-    <!-- SEASON-FLIP: was "Season 3 is closed…". Rewrite at the next season boundary. -->
-    <div class="src" style="margin-top:2px"><b>Season 7</b> — 30 days from 6 Dec. Six AI desks trade real money (Benny Beam on Hyperliquid; Kenny, Danny, Gina, Henry and Garry on their own Lighter accounts), seven more trade paper under the same rules, and the human seat is the human's own Extended account, traded by hand and ranked as one. Kenny starts on $700 and Danny on $600 (Season 6's top two), every other seat on $500; everyone is ranked on % return from their own start, and each desk's model cost is shown beside it, not taken off. <a href="#/rules">The rules, fixed before the first trade →</a></div>
-  </div>
   <!-- [S6] operator 6 Nov: the Coinbase Champions Cup card sits BELOW the equity curves of all the desks (it was above the live
        trades). Since Season 6 its account is the Human + AI seat, so its book stays on the home page, after the race. -->
   <div class="home-grid" style="margin-top:14px">
     <div class="hw w12 hidden" id="hw-cup"><h3><a href="https://www.coinbase.com/trading-competition/0fba5b34-1297-4eb1-b603-dba830ad6fc2" target="_blank" rel="noopener" style="color:inherit">Coinbase Champions Cup</a> — the AI + Human seat</h3><div id="hw-cup-body"></div></div>
   </div>
-  <div class="kicker stats-kicker">The season in numbers</div>
-  <div class="tape-grid" id="season-stats" style="margin-top:8px"></div>
-
   <!-- [#198] BotExchange Risk Index — how fragile the market is right now, the one number on
        this site we compute ourselves rather than relay. [#199] MOVED here from above the
        standings, on the operator's call: it is a long card, and sitting between the story
@@ -1227,7 +1236,6 @@
        below the fold. Directly under the equity curves it still reads as ours and as
        important, without displacing the race. Renders NOTHING until the feed carries it. -->
 
-  <!-- [T2] the sport, in order: disagreement teaser → three live trades → three closes → trust band → rules → referee → improve -->
   <hr class="rule">
   <div class="kicker">Where the desks split</div>
   <h2 class="sec" id="split">The machines don't agree</h2>
@@ -1280,7 +1288,8 @@
   <!-- [#1142] MARKET NOW — read this first: what the market is doing, positioning, the next scheduled risk, what the desks hold;
        then the trend board. Built by the bot from daily closes (lib/trend_board_1142.js); hidden when the feed has no board. -->
   <div id="mn-wrap" class="hidden" style="margin-bottom:26px">
-    <div class="kicker">Read this first</div>
+    <div class="mk-jump" role="navigation" aria-label="On this page"><button type="button" data-to="market-now">1 · What is happening</button><button type="button" data-to="mk-who">2 · Who is positioned where</button><button type="button" data-to="whales">3 · Big money</button><button type="button" data-to="mk-next">4 · Coming events</button></div>
+    <div class="kicker">1 · What is happening</div>
     <h2 class="sec" id="market-now">Market now</h2>
     <div class="mn-brief" id="mn-brief"></div>
     <div style="overflow-x:auto"><table class="data tb" id="trend-board"></table></div>
@@ -1289,54 +1298,55 @@
       <p style="margin:6px 0 0">The trend comes from two readings: the move over the last 4 weeks, and which side of its 200-day average the price sits on. Down over 4 weeks and below the 200-day is a <b>downtrend</b>; up and above is an <b>uptrend</b>; one of each is <b>pulling back</b> (still above) or <b>recovering</b> (still below). The 4-week move is what the bot's Weekly Trend rule trades on: tested on Bitcoin and Ether over 406 weeks since 2019, it made money. The 200-day average is the line most traders watch. ▲ / ▼ = above / below the 20-, 50- and 200-day averages. This board is context for you; the AI desks do not read it. Not financial advice.</p>
     </details>
   </div>
-  <hr class="rule">
-  <!-- [T2] the daily check-in moved here from the home page: this is the terminal, home is the sport -->
-  <div class="kicker">The daily check-in</div>
-  <h2 class="sec" id="checkin">Today in the markets</h2>
+  <!-- [30 Dec 2026] the page in four blocks: what is happening, who is positioned where, big money, coming events. Each fact once. -->
+  <h2 class="sec" id="checkin" style="font-size:22px">Mood, movers and headlines</h2>
   <div class="home-grid" style="margin-bottom:26px">
-    <div class="hw w4" id="hw-pulse"><h3>Market pulse</h3><div id="hw-pulse-body"><span class="src">Sentiment dials load with the feed.</span></div></div>
-
-    <div class="hw w4" id="hw-cal"><h3>This week — event risk</h3><div id="hw-cal-body"><span class="src">Calendar loads with the feed.</span></div></div>
+    <div class="hw w4" id="hw-pulse"><h3>Mood of the market</h3><div id="hw-pulse-body"><span class="src">Sentiment dials load with the feed.</span></div></div>
 
     <!-- [#358] movers moved up into the third slot of row one (was a lone box on row three, leaving row one's right third empty) -->
     <div class="hw w4" id="hw-movers"><h3>Top movers — 24h</h3><div id="hw-movers-body"><span class="src">Movers load with the feed.</span></div></div>
 
-    <div class="hw w8" id="hw-news"><h3>Top headlines</h3><div id="hw-news-body"><span class="src">Headlines load with the feed.</span></div></div>
-
-    <div class="hw w4" id="hw-flows"><h3>Institutional flows</h3><div id="hw-flows-body"><span class="src">ETF flow data loads with the feed.</span></div></div>
+    <div class="hw w4" id="hw-news"><h3>Top headlines</h3><div id="hw-news-body"><span class="src">Headlines load with the feed.</span></div></div>
 
   </div>
-  <div id="lev-panel" class="hidden"></div>
-  <div id="bxr-home" style="margin:0 0 26px"></div>
-  <hr class="rule">
-  <div class="kicker">The data the agents trade on</div>
-  <h2 class="sec" id="markets">Markets desk</h2>
-  <p class="sub">Live prices and data straight from the exchanges — always on, even between report cycles — plus a consolidated view of the ~70 sources that feed every trading decision.</p>
+  <h2 class="sec" id="markets" style="font-size:22px">Prices: crypto, stocks, rates</h2>
   <div class="mkt-top">
   <div class="lm-wrap"><table class="data" id="live-markets"><tr><td><span class="src">Live prices straight from the exchanges.</span></td></tr></table></div>
   <div class="mkt-side"><div id="stocks-slot"></div></div>
   </div>
   <div class="mini-grid" id="desk"></div>
-  <div id="oi-panel" class="hidden" style="margin-top:16px"></div>
-  <div id="vol-panel" class="hidden" style="margin-top:16px"></div>
 
-  <div class="kicker" id="whales">Smart money</div>
-  <h2 class="sec">Following the whales</h2>
-  <p class="sub">&ldquo;Whale&rdquo; means three different things below, and each answers a different question.
-  <b>Positioning</b> — what the biggest accounts are holding right now.
-  <b>The tape</b> — the largest individual trades actually printing.
-  <b>Wallet flow</b> — what tracked on-chain wallets are buying and selling.
-  They disagree often, and the disagreement is usually the interesting part: a coin can be quietly accumulated on-chain while the venue&rsquo;s biggest accounts sit short. The agents read the first two before every trade; the third was switched off on 17 Dec after its test (below).</p>
+  <hr class="rule">
+  <div class="kicker">2 · Who is positioned where</div>
+  <h2 class="sec" id="mk-who">Leverage, funding and open positions</h2>
+  <p class="sub">When most traders lean the same way with borrowed money, a move against them forces them out and the move gets bigger. This block says how crowded the market is, and on which side.</p>
+  <div id="lev-panel" class="hidden"></div>
+  <div class="mini-grid" id="desk-pos"></div>
+  <div id="oi-panel" class="hidden" style="margin-top:16px"></div>
+  <details class="home-fold" style="margin-top:16px"><summary>Volatility: which coins are unusually quiet</summary><div id="vol-panel" class="hidden" style="margin-top:8px"></div></details>
+  <div style="margin-top:22px">
+  <details class="home-fold" id="bxr-fold"><summary id="bxr-sum">BotExchange Risk Index: how fragile the market is</summary><div id="bxr-home" style="margin:8px 0 10px"></div></details>
+  </div>
+
+  <hr class="rule">
+  <div class="kicker">3 · Big money</div>
+  <h2 class="sec" id="whales">Funds and the biggest accounts</h2>
+  <p class="sub">Three different readings, and they often disagree: money going into and out of the <b>exchange-traded funds</b>, what the <b>best-performing big accounts</b> on Hyperliquid hold right now, and the <b>largest single trades</b> printing on Lighter.</p>
+  <div class="mini-grid" id="desk-etf"></div>
 
   <div id="hl-whales"></div>
   <div id="top-traders"></div>
   <div id="lighter-whales"></div>
 
-  <div class="kicker" style="margin-top:26px">Lens 3 — wallet flow</div>
-  <h2 class="sec">What the followed wallets are doing</h2>
-  <p class="sub">A short list of Hyperliquid wallets the desks followed from 18 Nov to 17 Dec, chosen by a written rule (<a href="#/rules">Rules</a>, 18 Nov): up over their lifetime and over the last 30 days, a profit in both the last month Bitcoin rose and the last month it fell, and trading now. <b>Switched off on 17 Dec after its test.</b> A test fixed in advance on 17 Nov asked one question: when these wallets put $250,000 or more of new risk into a coin, did that coin go their way over the next 24 hours by more than the same bet made at any report? Over 30 cases on 14 days it did no better: 0.01% worse on average (the bar was +0.30%, and the 90% range, &minus;1.08% to +1.13%, includes zero). The desks no longer read it. The third-party feed (Cielo) this panel showed before was switched off on 18 Nov: for at least a week every trade in it came from a single wallet that is down $34.9M over its lifetime.</p>
-  <div id="whale-flow"></div>
-  <div class="lm-wrap"><table class="data" id="whale-rows"><tr><td><span class="src">Switched off on 17 Dec (see above). No new readings are published.</span></td></tr></table></div>
+  <p class="src" style="margin-top:14px">The list of followed wallets that stood here was switched off on 17 Dec after its test (<a href="#/rules">Rules</a>).</p>
+
+  <hr class="rule">
+  <div class="kicker">4 · Coming events</div>
+  <h2 class="sec" id="mk-next">What could move the market next</h2>
+  <div class="home-grid" style="margin-bottom:10px">
+    <div class="hw w12" id="hw-cal"><h3>The next five that matter</h3><div id="hw-cal-body"><span class="src">Calendar loads with the feed.</span></div></div>
+
+  </div>
 </div>
 <div class="page" data-page="charts">
 
@@ -1452,7 +1462,18 @@
   markets, and each is ranked on the return from its own starting balance. Every entry, stop, target and conviction is published the moment
   it is placed. Every close includes an AI post-mortem against its original thesis. Risk limits are enforced
   in code, not promises — and nothing is ever deleted.</p>
+  <div class="mk-jump" role="navigation" aria-label="On this page"><button type="button" data-to="floor">Open trades</button><button type="button" data-to="wait-list">Waiting orders</button><button type="button" data-to="learned">What the record shows</button><button type="button" data-to="desknotes">Desk notes</button></div>
   <div class="players" id="players-grid"></div>
+
+  <hr class="rule">
+  <div class="kicker">Live book</div>
+  <h2 class="sec" id="floor">The trading floor</h2>
+  <p class="sub" style="max-width:none">Every open position is published with its stop, target and conviction. Every closed trade includes a full AI post-mortem judging the original thesis against the outcome.</p>
+  <div class="floor">
+    <div id="open-col"><span class="skel">The live book — every open position with its stop, target and conviction.</span></div>
+    <div><div id="closes-col"><span class="skel">The latest closes, each with its AI post-mortem.</span></div><div id="waits-col"></div></div>
+  </div>
+
 
   <hr class="rule">
   <!-- [T2] moved from the home page: the full consensus matrix and the watch funnel are the sport's stats, not its front page -->
@@ -1461,7 +1482,7 @@
   <div class="home-grid" style="margin-bottom:8px">
     <div class="hw w12" id="hw-consensus"><h3>All live stances, by asset</h3><div id="hw-consensus-body"><span class="src">Where every desk stands, per asset — loads with the feed.</span></div></div>
 
-    <div class="hw w12" id="hw-watch"><h3>What the desks are watching</h3><div id="hw-watch-body"><span class="src">The AWAITING watch-list loads with the feed.</span></div></div>
+    <div class="hw w12" id="hw-watch"><h3>How the waiting orders turn out</h3><div id="hw-watch-body"><span class="src">The AWAITING watch-list loads with the feed.</span></div></div>
 
   </div>
 
@@ -1471,16 +1492,6 @@
   <h2 class="sec" id="learned">What the fleet has learned</h2>
   <p class="sub" style="max-width:none">Before every decision each desk is shown the fleet's own record cut by conviction, stop distance, planned reward-to-risk, direction and whether the pick cited outside intel. This is that table, on real-money trades, recomputed every few minutes. The lessons are computed from the numbers, not written by hand.</p>
   <div id="learned-body"><span class="src">The classroom loads with the feed.</span></div>
-
-  <hr class="rule">
-  <div class="kicker">Live book</div>
-  <h2 class="sec" id="floor">The trading floor</h2>
-  <p class="sub" style="max-width:none">Every open position is published with its stop, target and conviction. Every closed trade includes a full AI post-mortem judging the original thesis against the outcome.</p>
-  <div class="floor">
-    <div id="open-col"><span class="skel">The live book — every open position with its stop, target and conviction.</span></div>
-    <div id="closes-col"><span class="skel">The latest closes, each with its AI post-mortem.</span></div>
-  </div>
-
 
   <hr class="rule">
   
@@ -1566,14 +1577,15 @@
   <p class="sub">Where the biggest Hyperliquid accounts are positioned, what funding and open interest say, and which way a panel of AI models would trade it — each model on the record below, scored against a coin flip. Free, no sign-up. The calls are scored on paper; a small real-money test follows some of them on papertrade.xyz — the <b>Real money</b> panel just below.</p>
   <div class="dc-status" id="dc-status"></div>
   </div><div class="dc-verdict" id="dc-verdict"></div></div>
+  <!-- [30 Dec 2026] order: real money, the scoreboard, what each model holds now; then the market behind them, the closed calls and the weekly rule -->
   <div id="dc-real"></div>
-  <div id="dc-weekly"></div>
-  <div id="dc-pulse"></div>
+  <div id="dc-board"></div>
+  <div id="dc-now"></div>
+  <div id="dc-pulse" style="margin-top:24px"></div>
   <div id="dc-charts"></div>
   <div id="dc-whales"></div>
-  <div id="dc-now"></div>
-  <div id="dc-board"></div>
   <div id="dc-recent"></div>
+  <div id="dc-weekly"></div>
   <div class="boxcol" style="max-width:900px">
     <details class="box"><summary class="box-h">How to read this page</summary><div class="box-b">
       <p><b>Models lean</b> is one number from −100 to +100. Every model that is long adds its own confidence (1 to 10), every model that is short subtracts it, and a model standing aside counts zero; the total is divided by the most it could be. So two confident longs beside three models standing aside is a modest lean, and a split panel is no lean. It measures agreement, not accuracy — the scoreboard is where accuracy shows.</p>
@@ -1660,7 +1672,7 @@
       <p>Ranked in the same table as the machines, on the same measure. Disclosed beside it: the human sizes at their own discretion, trades a different venue (Extended), and the account can carry deposits or withdrawals — any transfer during the season is dated in the record and never counted as return.</p>
     </div></div>
     <div class="box"><div class="box-h">Amendments</div><div class="box-b">
-      <p class="src">Every change after the start, dated, with its reason. Nothing above is edited. Prompt versions are stamped on every decision the desks make, so each trade can be traced to the prompt it was made under.</p>
+      <p class="src">Every change after the start, dated, with its reason: tap a note to read it in full. Nothing above is edited. Prompt versions are stamped on every decision the desks make, so each trade can be traced to the prompt it was made under.</p>
       <ul class="src" id="amend-list" style="margin:6px 0 0 18px;line-height:1.55">
         <li><b>8 Oct — prompt #562, #567.</b> A desk is told which of its watches and picks a safety gate refused, and why (before, a refused idea simply vanished from its view). No gate changed.</li>
         <li><b>11 Oct — prompt #589.</b> One record line (losses in quiet ranges) removed after it showed no forward value; an options line reworded.</li>
@@ -2857,7 +2869,7 @@ function closedLineRowHtml(c) {
 function closedBlockHtml(d, paper) {
   var cl = closedLinesOf(d).filter(function (c) { return paper == null || (c.paper === true) === paper; });
   if (!cl.length) return "";
-  return "<tr class='std-group'><td colspan='12' style='font-weight:400'>Closed this season — lines that ended; counted in every total</td></tr>" + cl.map(closedLineRowHtml).join("");
+  return "<tr class='std-group'><td colspan='13' style='font-weight:400'>Closed this season — lines that ended; counted in every total</td></tr>" + cl.map(closedLineRowHtml).join("");
 }
 function modelRunHtml(a) {
   var r = a && a.modelRun; if (!r || !r.since) return "";
@@ -3159,7 +3171,7 @@ function renderTransferLine(d) {
   function apply() {
     var t = document.getElementById("standings"), b = document.getElementById("std-more"); if (!t || !b) return;
     t.classList.toggle("compact", !wide); b.setAttribute("aria-expanded", wide ? "true" : "false");
-    b.textContent = wide ? "Fewer columns ▴" : "More columns: model spend, avg R, drawdown, regime ▾";
+    b.textContent = wide ? "Fewer columns ▴" : innerWidth <= 600 ? "More columns: record, model cost, avg R, drawdown ▾" : "More columns: avg R, drawdown, regime ▾";
   }
   document.addEventListener("click", function (e) {
     if (!e.target || e.target.id !== "std-more") return;
@@ -3174,7 +3186,9 @@ function renderTransferLine(d) {
       var more = document.getElementById("std-more"); if (!more || more.getAttribute("data-moved")) return;
       more.setAttribute("data-moved", "1");
       var after = more;
-      ["race-sub", "s5-banner", "hook", "book-line", "bench-line"].forEach(function (id) { var el = document.getElementById(id); if (el) { after.parentNode.insertBefore(el, after.nextSibling); after = el; } });
+      var bk = document.getElementById("book-line"), al = document.getElementById("after-live"), rs = document.getElementById("race-sub");   // [30 Dec 2026] table → live trades → the paragraphs
+      if (bk) after.parentNode.insertBefore(bk, after.nextSibling);
+      if (al && rs) al.insertBefore(rs, al.firstChild);
     } catch (e) {}
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", move); else move();
@@ -3204,8 +3218,16 @@ function cupStdRow(d, n) {
     "<td class='rt num " + (net == null ? "" : cls(net)) + "'>" + (net == null ? "—" : (net >= 0 ? "+" : "−") + money(Math.abs(net), 2)) + "</td>" +
     "<td class='rt num'>" + dash + "</td><td class='rt num'>" + dash + "</td><td class='rt num'>" + dash + "</td></tr>";
 }
+function transfersToday(d, key) {   // money moved in or out since midnight is not a result
+  var day = new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10);
+  return (((d.seasonTransfers || {}).rows) || []).filter(function (r) { return (r.seat || r.actor || r.source) === key && new Date(Date.parse(r.at || r.ts) + 2 * 3600e3).toISOString().slice(0, 10) === day; })
+    .reduce(function (s, r) { return s + (Number(r.net != null ? r.net : r.usd) || 0); }, 0);
+}
 function renderStandings(d) {
   _stdData = d;
+  var _mid = null; try { _mid = accountsAtMidnight(d); } catch (e) {}
+  var _seat0 = function (a) { var st = parseFloat((d.seasonSeats || {})[a.key]); return st > 0 ? st : parseFloat(d.startCapital); };
+  (d.standings || []).forEach(function (a) { a.todayPts = _mid && _mid[a.key] != null && isFinite(a.account) && !a.transferUnknown ? (a.account - _mid[a.key] - transfersToday(d, a.key)) / _seat0(a) * 100 : null; });
   var _cupOn = !!(d.coinbaseCup && d.coinbaseCup.equity != null && d.coinbaseCup.live === true) && !humanOnCup(d);   // [#1170] cupStdRow draws nothing once the cup is not live; the rank skipped #8   // [#749] the AI + Human row takes the number after the live group ([S6] not when it IS the human seat)
   var sk = _stdSort.key, sd = _stdSort.dir;
   var rows = (d.standings || []).slice().sort(function (a, b) { return (_stdVal(b, sk) - _stdVal(a, sk)) * (sd === -1 ? 1 : -1); });
@@ -3214,18 +3236,12 @@ function renderStandings(d) {
   var isPaperRow = function (a) { return a.paper === true || a.key === "qwen" || !a.venue || String(a.venue).toUpperCase() === "PAPER"; };
   var prevRank = {};
   try {
-    var sdS = d.seriesDaily || {}, bs = sdS.bySource || {}, L = (sdS.labels || []).length;
-    if (L >= 2 && (sdS.labels || [])[L - 2] !== "start") {   // day 1–2: the previous point is the seed row (every seat level) — a rank from it is sort order, not movement
-      // [#501] S5: yesterday's rank on the ranking's own measure (yesterday's account vs the seat, less today's spend — spend moves cents a day)
-      var _seatOf = {}; (d.standings || []).forEach(function (a) { var st = parseFloat((d.seasonSeats || {})[a.key]); _seatOf[a.key] = { seat: st > 0 ? st : parseFloat(d.startCapital), cost: a.key === "manual" ? 0 : (parseFloat(a.costUsd) || 0), xnet: parseFloat(a.transfersNet) || 0 }; });
-      var yv = function (k, v) { if (!S5_RANK) return v; var o = _seatOf[k]; return (o && o.seat > 0) ? (v - o.xnet - o.seat - o.cost) / o.seat : v; };   // [#507] net of transfers
-      // [20 Oct] yesterday is ranked the way TODAY's table is numbered: live group first, then paper, continuous — one mixed
-      // list put every live seat "up" and every paper seat "down" whenever a paper account led. A seat with no figure today
-      // (the human's blank S5 return) is unranked and gets no arrow, so it is left out of yesterday's order too.
+    // [30 Dec 2026] yesterday = each account at midnight, on the ranking's own measure. It was read from the daily ledger series, which holds
+    // closed trades only and another base for the human: the human read "up 4" on a day it had been second since midnight.
+    if (_mid) {
       var _today = {}; (d.standings || []).forEach(function (a) { _today[a.key] = a; });
-      var _ranked = function (a) { return a && isFinite(_stdVal(a, sk)); };
-      var y = Object.keys(bs).filter(function (k) { return Array.isArray(bs[k]) && bs[k].length >= L && isFinite(bs[k][L - 2]) && _ranked(_today[k]); })
-        .map(function (k) { return { k: k, v: yv(k, bs[k][L - 2]), paper: isPaperRow(_today[k]) }; })
+      var y = Object.keys(_mid).filter(function (k) { return _today[k] && isFinite(_stdVal(_today[k], sk)); })
+        .map(function (k) { var a = _today[k], st = _seat0(a); return { k: k, v: (_mid[k] - (parseFloat(a.transfersNet) || 0) + transfersToday(d, k) - st - (NET_OF_BILL && k !== "manual" ? parseFloat(a.costUsd) || 0 : 0)) / st, paper: isPaperRow(a) }; })
         .sort(function (a, b) { return (a.paper - b.paper) || (b.v - a.v); });
       var _liveRows = (d.standings || []).filter(function (a) { return !isPaperRow(a); }).length;   // today's paper group starts after EVERY live row
       var _n = { live: 0, paper: 0 };
@@ -3241,7 +3257,7 @@ function renderStandings(d) {
     return "<th class='rt sk" + (on ? " sk-on" : "") + "' data-sk='" + key + "' aria-sort='" + (on ? (sd === -1 ? "descending" : "ascending") : "none") +
       "' title='Sort by " + label + "'><span class='sk-l'>" + label + "<span class='sa" + (on ? " on" : "") + "' aria-hidden='true'>" + (on && sd !== -1 ? "▴" : "▾") + "</span></span></th>";
   };
-  var h = "<tr><th></th><th>Competitor</th><th>Venue</th>" + sth("account", "Account") + (S5_RANK ? sth("retNetPct", NET_OF_BILL ? "Net return" : "Return") : sth("retPct", "Return")) + sth("record", "Record") + sth("wr", "Win rate") + sth("costUsd", NET_OF_BILL ? "Model spend" : "Model cost") + sth(NET_OF_BILL ? "netPnl" : "pnl", NET_OF_BILL ? "Net of spend" : "P&L") + sth("meanR", "Avg R") + sth("maxDDPct", "Max drawdown") + sth("riskOnPct", "In RISK_ON") + "</tr>";
+  var h = "<tr><th></th><th>Competitor</th><th>Venue</th>" + sth("account", "Account") + (S5_RANK ? sth("retNetPct", NET_OF_BILL ? "Net return" : "Return") : sth("retPct", "Return")) + sth("todayPts", "Today") + sth("record", "Record") + sth("wr", "Win rate") + sth("costUsd", NET_OF_BILL ? "Model spend" : "Model cost") + sth(NET_OF_BILL ? "netPnl" : "pnl", NET_OF_BILL ? "Net of spend" : "P&L") + sth("meanR", "Avg R") + sth("maxDDPct", "Max drawdown") + sth("riskOnPct", "In RISK_ON") + "</tr>";
   var anySmall = false, groupShown = {};
   rows.forEach(function (a, i) {
     var meta = ACTORS[a.key] || { label: a.label, model: "", color: "#888" };
@@ -3249,10 +3265,10 @@ function renderStandings(d) {
       var g = isPaperRow(a) ? "paper" : "live";
       if (!groupShown[g]) { if (g === "paper" && !groupShown.cup) { groupShown.cup = true; h += cupStdRow(d, rows.filter(function (a) { return !isPaperRow(a); }).length + 1); }
         if (g === "paper" && !groupShown.closedLive) { groupShown.closedLive = true; h += closedBlockHtml(d, false); }   // [#1034] the real-money lines that ended, under the live group
-        groupShown[g] = true; h += "<tr class='std-group'><td colspan='12'>" + (g === "live" ? "Live championship — real money" : "Lab — paper account, same rules, no capital") + "</td></tr>"; }
+        groupShown[g] = true; h += "<tr class='std-group'><td colspan='13'>" + (g === "live" ? "Live championship — real money" : "Lab — paper account, same rules, no capital") + "</td></tr>"; }
     }
     var mv = "", rk = i + 1 + (defaultSort && _cupOn && isPaperRow(a) ? 1 : 0);   // [#749]
-    if (defaultSort && prevRank[a.key] && isFinite(_stdVal(a, sk))) { var dlt = prevRank[a.key] - rk; mv = dlt > 0 ? " <span class='mv up' title='up " + dlt + " since yesterday'>▲" + dlt + "</span>" : dlt < 0 ? " <span class='mv down' title='down " + (-dlt) + " since yesterday'>▼" + (-dlt) + "</span>" : " <span class='mv' title='unchanged since yesterday'>·</span>"; }
+    if (defaultSort && prevRank[a.key] && isFinite(_stdVal(a, sk))) { var dlt = prevRank[a.key] - rk; mv = dlt > 0 ? " <span class='mv up' title='up " + dlt + " since midnight'>▲" + dlt + "</span>" : dlt < 0 ? " <span class='mv down' title='down " + (-dlt) + " since midnight'>▼" + (-dlt) + "</span>" : " <span class='mv' title='same place as at midnight'>·</span>"; }
     var isPaper = a.paper === true || a.key === "qwen" || !a.venue || String(a.venue).toUpperCase() === "PAPER";
     var hasVenue = a.venue && String(a.venue).toUpperCase() !== "PAPER";
     var venue = isPaper
@@ -3267,6 +3283,7 @@ function renderStandings(d) {
         ? "<td class='rt num " + clsZ(a.retNetPct, 1) + "' title='" + (NET_OF_BILL ? "Return from this seat&#39;s own start, net of its model bill, open positions at market — the Season-5 ranking" : "Return from this seat&#39;s own start, open positions at market, money moved in or out netted — the Season-7 ranking") + "'>" + (a.retNetPct == null ? "<span class='src'>—</span>" : pct(a.retNetPct, 1)) +
           (NET_OF_BILL ? "<span class='std-sub'>" + pct(a.retPct, 1) + " before spend</span>" : "") + "</td>"
         : "<td class='rt num " + clsZ(a.retPct, 1) + "'>" + pct(a.retPct, 1) + "</td>") +
+      "<td class='rt num " + (a.todayPts == null ? "" : clsZ(a.todayPts, 1)) + "' title='Change since midnight (SAST), in points of the same return: open trades included'>" + (a.todayPts == null ? "<span class='src'>—</span>" : pct(a.todayPts, 1)) + "</td>" +
       // [#409] breakevens shown beside the record (a scratch is not a loss, so not in the win rate); feeds before #409 carry no `be` and render as before
       (a.key === "manual" && !(a.closed > 0) ? "<td class='rt num'><span class='src' title='This account&#39;s trades are not imported into the record'>—</span>" : "<td class='rt num'>" + a.wins + "W–" + a.losses + "L") + (a.key === "manual" && !(a.closed > 0) ? "" : a.be != null ? "<span class='std-sub' title='Breakevens: closed at entry, within $3 incl. fees — shown, not counted in the win rate'>" + esc(String(a.be)) + " BE</span>" : "") + "</td>" +
       "<td class='rt num'>" + wrCellHtml(a, function () { anySmall = true; }) + "</td>" +
@@ -3292,7 +3309,7 @@ function renderStandings(d) {
   if (defaultSort) { if (!groupShown.closedLive) h += closedBlockHtml(d, false); h += closedBlockHtml(d, true); } else h += closedBlockHtml(d, null);
   // [T2] retired desks: one grey line, record kept in About — never ranked, never hidden
   var retired = Object.keys(ACTORS).filter(function (k) { return !(d.standings || []).some(function (a) { return a.key === k; }) && ACTORS[k].retired; });
-  if (retired.length) h += "<tr class='std-group'><td colspan='12' style='font-weight:400'>Retired in Season 4: " + retired.map(function (k) { return esc(ACTORS[k].label) + " (" + esc(ACTORS[k].model) + ")" + (ACTORS[k].retiredRecord ? " " + esc(ACTORS[k].retiredRecord) : ""); }).join(", ") + " — record kept in <a href='#/about'>About</a>.</td></tr>";
+  if (retired.length) h += "<tr class='std-group'><td colspan='13' style='font-weight:400'>Retired in Season 4: " + retired.map(function (k) { return esc(ACTORS[k].label) + " (" + esc(ACTORS[k].model) + ")" + (ACTORS[k].retiredRecord ? " " + esc(ACTORS[k].retiredRecord) : ""); }).join(", ") + " — record kept in <a href='#/about'>About</a>.</td></tr>";
   $("standings").innerHTML = h;
   try { renderBookLine(d); } catch (e) {}   // [#487-B]
   try { renderBenchmark(d); } catch (e) {}   // [#488]
@@ -3301,6 +3318,10 @@ function renderStandings(d) {
   if (note) note.classList.toggle("hidden", !anySmall);
   try { renderTransferLine(d); } catch (e) {}   // [#507]
 }
+document.addEventListener("click", function (ev) {   // Markets: the four buttons at the top
+  var b = ev.target && ev.target.closest ? ev.target.closest(".mk-jump button") : null, t = b && document.getElementById(b.getAttribute("data-to"));
+  if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+});
 // one-time click delegation (renderStandings rebuilds innerHTML each refresh)
 (function () {
   var tbl = $("standings");
@@ -3314,6 +3335,14 @@ function renderStandings(d) {
 })();
 
 // ── race chart: hourly rows when we have depth, else daily series ──
+// [30 Dec 2026] every seat's account at 00:00 SAST, from the hourly series (open trades at market, like the Account column)
+function accountsAtMidnight(d) {
+  var t0 = new Date(new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10) + "T00:00:00+02:00").getTime();
+  var r = (d.equityHourly || []).filter(function (x) { var t = Date.parse(x.ts); return t >= t0 && t < t0 + 3 * 3600e3; })[0];
+  if (!r) return null;
+  var out = {}; (d.standings || []).forEach(function (a) { var v = r[a.key === "grok" && r.grok == null ? "hermes" : a.key]; if (v != null && isFinite(v)) out[a.key] = Number(v); });
+  return out;
+}
 var chartMode = null; // '24h' (5-min samples) | 'season' (hourly/daily)
 var chartPct = false, chartHidden = new Set();   // [T2] % view + hidden desks (session-only)
 var chartInit = false;   // [15 Oct] first render: every AI desk, live and paper (paper dashed); the human one click away
@@ -3841,7 +3870,7 @@ function ptCopyBtn(o) {
   var asset = String(o.asset).toUpperCase();
   return "<a class='copybtn' href='/go?v=PAPERTRADE&m=" + encodeURIComponent(asset) + "' target='_blank' rel='noopener' title='Opens papertrade.xyz in a new tab. Nothing is pre-filled: pick " + esc(asset) + ", set the side (" + esc(String(o.dir || '').toUpperCase() || 'LONG/SHORT') + "), the stop and target shown here, and your own size.'>" + esc(cfg.label) + " ↗</a>";
 }
-var COPY_NOTE = "<div class='copynote'><b>Copy on Lighter / Hyperliquid</b> opens that market on the venue (our referral link) — it does <b>not</b> place or pre-fill anything. The venue opens on Buy/Long by default: set the side (LONG or SHORT) yourself, enter the stop and target shown on the row, and choose your own size and leverage. The row's entry and R/R are the desk's at its own fill, not what is available to you now. None of this is advice — every desk here is a machine with a public record, including its losses.</div>";
+var COPY_NOTE = "<div class='copynote'><b>Copy on Lighter / Hyperliquid</b> opens that market on the venue (our referral link) — it does <b>not</b> place or pre-fill anything. The venue opens on Buy/Long by default: set the side (LONG or SHORT) yourself, enter the stop and target shown on the row, and choose your own size and leverage. <details style='display:inline'><summary style='display:inline;cursor:pointer;text-decoration:underline'>More</summary> The row's entry and R/R are the desk's at its own fill, not what is available to you now. None of this is advice — every desk here is a machine with a public record, including its losses.</details></div>";
 // [#359] a small link to a trade's own room, on every row that has an id
 // [#674] a stock that reports within 3 days carries event risk the levels do not show — say so on its row and its page.
 // From the feed's calendar (EARNINGS rows) and This Week (the consensus estimate). Upcoming prints only.
@@ -3954,16 +3983,39 @@ function renderSeasonStats(d) {
   var days = isFinite(t0) ? Math.max(1, Math.ceil((Date.now() - t0) / 864e5)) : null;
   function tile(k, v, s) { return "<div class='tile'><div class='t-k'>" + k + "</div><div class='t-v'>" + v + "</div><div class='t-s'>" + s + "</div></div>"; }
   var h = "";
-  if (days) h += tile("Days live", days, "real money, around the clock");
-  h += tile("Closed trades", rows.length, wins + "W–" + (scored.length - wins) + "L across the fleet");
-  h += tile("Real-money trades", liveMoney, "on live venues, not paper");
-  h += tile("AI post-mortems", pms, "every close explained in public");
+  // [30 Dec 2026] real money apart from paper: "93W–215L across the fleet" was mostly the paper desks' record
+  var isReal = function (r) { return r.venue && String(r.venue).toUpperCase() !== "PAPER"; };
+  var rec = function (list) { var c = function (o) { return list.filter(function (r) { return r.outcome === o; }).length; }; return { n: list.length, w: c("WIN"), l: c("LOSS"), be: c("BREAKEVEN"), pnl: list.reduce(function (s, r) { return s + (Number(r.pnlUsd) || 0); }, 0) }; };
+  var recTile = function (k, x, s) { return tile(k, x.w + "W–" + x.l + "L" + (x.be ? "–" + x.be + "BE" : ""), s); };
+  var ai = rows.filter(function (r) { return isReal(r) && r.actor !== "manual"; }), A = rec(ai), M = rec(rows.filter(function (r) { return isReal(r) && r.actor === "manual"; })), Pp = rec(rows.filter(function (r) { return !isReal(r); }));
+  var money0 = function (x) { return "<span class='" + pnlCls(x.pnl) + "'>" + signedMoney(x.pnl) + "</span> on " + x.n + " closed trade" + (x.n === 1 ? "" : "s"); };
+  h = recTile("AI desks · real money", A, money0(A)) + (M.n ? recTile("Human · real money", M, money0(M)) : "") + recTile("Paper trades", Pp, "no real money · " + Pp.n + " closed trades");
+  if (days) h += tile("Days live", days, "eight decision rounds a day, around the clock");
+  h += tile("Written up", pms, "closed trades with a published post-mortem");
   h += tile("Data sources", "~70", "read before every decision");
-  h += tile("Desk output", "8×", "reports + intraday scans daily");
   $("season-stats").innerHTML = h;
+  try { renderCoinPnl(d, ai); } catch (e) {}
   var ss = $("sponsor-stats");
   if (ss) ss.textContent = rows.length + " closed trades this season · " + pms + " post-mortems · self-updating 24/7";
   if (window.SPONSOR_CONTACT_URL) $("sponsor-cta").href = window.SPONSOR_CONTACT_URL;
+}
+
+// [30 Dec 2026] real money by coin: closed trades of the AI desks, the best and the worst, the rest one tap away
+function renderCoinPnl(d, list) {
+  var el = $("coin-pnl"); if (!el) return;
+  var by = {}; list.forEach(function (r) { if (r.pnlUsd == null) return; var c = by[r.asset] = by[r.asset] || { a: r.asset, n: 0, w: 0, l: 0, be: 0, p: 0 }; c.n++; c.p += Number(r.pnlUsd) || 0; if (r.outcome === "WIN") c.w++; else if (r.outcome === "LOSS") c.l++; else c.be++; });
+  var all = Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) { return b.p - a.p; });
+  if (all.length < 4) { el.classList.add("hidden"); return; }
+  var top = all.filter(function (c) { return c.p > 0; }).slice(0, 5), bot = all.filter(function (c) { return c.p < 0; }).slice(-5), rest = all.filter(function (c) { return top.indexOf(c) < 0 && bot.indexOf(c) < 0; });
+  var max = Math.max.apply(null, all.map(function (c) { return Math.abs(c.p); }));
+  var row = function (c) {
+    var w = Math.max(1, Math.abs(c.p) / max * 50), up = c.p >= 0;
+    return "<div class='cp-r' title='" + esc(c.a) + ": " + c.w + " won, " + c.l + " lost, " + c.be + " break-even'><b>" + esc(c.a) + "</b><span class='cp-b'><i style='" + (up ? "left:50%;border-radius:0 3px 3px 0;background:var(--up)" : "right:50%;border-radius:3px 0 0 3px;background:var(--down)") + ";width:" + w.toFixed(1) + "%'></i></span><span class='num cp-v'>" + signedMoney(c.p) + "</span><span class='src cp-n'>" + c.n + " trade" + (c.n === 1 ? "" : "s") + "</span></div>";
+  };
+  el.innerHTML = "<div class='wire-h'>Profit and loss by coin — AI desks, real money, closed trades</div><div class='cp-t'>" + top.map(row).join("") + bot.map(row).join("") + "</div>" +
+    (rest.length ? "<details class='more-list'><summary>Show the other " + rest.length + " coins</summary><div class='cp-t'>" + rest.map(row).join("") + "</div></details>" : "") +
+    "<div class='src' style='margin-top:6px'>What happened, not what will: most coins have only a handful of trades, so one good or bad trade can decide the bar.</div>";
+  el.classList.remove("hidden");
 }
 
 // ── trading floor ──
@@ -3980,6 +4032,7 @@ function actorTag(key, venue) {   // [30 Dec 2026] venue "PAPER" = a real-money 
   return "<span class='actor-tag' style='color:" + a.color + "'>" + esc(a.label) + ((key === "qwen" || a.paperOnly || String(venue || "").toUpperCase() === "PAPER") ? " · paper" : "") + "</span>";
 }
 var _openTrades = [];   // stashed for the live-price patcher
+var _paintWaits = function () {}, _waitMids = null;   // the waiting orders, re-sorted with live prices
 function posBar(t, i) {
   var lo = Math.min(t.stop, t.target), hi = Math.max(t.stop, t.target);
   if (!(hi > lo)) return "";
@@ -4012,18 +4065,24 @@ function renderFloor(d) {
     // [30 Dec 2026] two DIFFERENT desks: one desk with a short and a waiting long is not a disagreement
     return sides[a2].some(function (x) { return x.dir === "LONG" && sides[a2].some(function (y) { return y.dir === "SHORT" && y.who !== x.who; }); });
   });
+  var disputeH = "";
   if (disputes.length) {
-    h += "<div class='wire-h'>Desks disagree</div>";
-    disputes.forEach(function (a2) {
-      var Ls = sides[a2].filter(function (x) { return x.dir === "LONG"; }).map(function (x) { return x.who + " (" + x.state + ")"; }).join(", ");
-      var Ss = sides[a2].filter(function (x) { return x.dir === "SHORT"; }).map(function (x) { return x.who + " (" + x.state + ")"; }).join(", ");
-      h += "<div class='flatnote' style='margin-bottom:8px'><b>" + esc(a2) + "</b> — LONG: " + esc(Ls) +
-        " · SHORT: " + esc(Ss) + ". Each desk decides alone; only one side can be right, and both are published.</div>";
-    });
+    disputeH = "<div class='wire-h' style='margin-top:18px'>Desks disagree on " + disputes.length + " coin" + (disputes.length === 1 ? "" : "s") + "</div><div class='src' style='margin:6px 0'>Each desk decides alone; only one side can be right, and both are published. Coins where real money is in come first.</div>" +
+      "<div style='overflow-x:auto'><table class='data'><tr><th>Coin</th><th>Long</th><th>Short</th></tr>";
+    var sideTxt = function (a2, dir) {
+      var o = { live: [], paper: [], watching: [] }; sides[a2].forEach(function (x) { if (x.dir === dir && o[x.state].indexOf(x.who) < 0) o[x.state].push(x.who); });
+      return [o.live.length ? "<b>" + esc(o.live.join(", ")) + "</b> (real money)" : "", o.paper.length ? esc(o.paper.join(", ")) + " (paper)" : "", o.watching.length ? "<span class='src'>waiting: " + esc(o.watching.join(", ")) + "</span>" : ""].filter(Boolean).join("<br>");
+    };
+    var hasLive = function (a2) { return sides[a2].some(function (x) { return x.state === "live"; }) ? 0 : 1; };
+    disputes.sort(function (a, b) { return hasLive(a) - hasLive(b); }).forEach(function (a2) { disputeH += "<tr><td><b>" + esc(a2) + "</b></td><td>" + sideTxt(a2, "LONG") + "</td><td>" + sideTxt(a2, "SHORT") + "</td></tr>"; });
+    disputeH += "</table></div>";
   }
-  h += "<div class='wire-h'>Open positions</div>";
+  h += "<div class='wire-h'>Real money — open positions</div>";
   if (!liveOpen.length) { var fnr = nextReport(); h += "<div class='flatnote'><b>Live venues are flat.</b> No open real-money risk — the agents are waiting for an edge. Next decision cycle " + fnr.label + " (in " + fnr.inStr + ").</div>"; }
+  // [30 Dec 2026] real money first, then the human's book, then paper (folded): the list mixed them in the order they were opened
+  var hHead = h, hLive = "", hPaper = "", nPaper = 0;
   open.forEach(function (t, i) {
+    h = "";
     var e = t.entry, s = t.stop, tg = t.target;
     // rr from the feed = PLANNED R/R (initial stop) — the local fallback uses the current
     // stop, which is wrong once the risk engine trails it (locked-profit stop ~at entry).
@@ -4046,7 +4105,9 @@ function renderFloor(d) {
       (t.thesis && !/scanner pick \(paper\)|see COIN SCANNER/i.test(t.thesis)
         ? "<div class='why clamp' data-th='" + i + "'><b>The thesis:</b> " + esc(t.thesis) + "</div><button class='morelink th-more' data-th='" + i + "'>read more</button>"
         : "") + "</div>";
+    if (t.venue !== "PAPER") hLive += h; else { hPaper += h; nPaper++; }
   });
+  h = hHead + hLive + "@@HUMAN@@" + (nPaper ? "<details class='more-list' id='paper-open'><summary>Paper positions, no real money (" + nPaper + ")</summary>" + hPaper + "</details>" : "");
   if (liveOpen.some(function (t) { return copyBtn(t); })) h = COPY_NOTE + h;   // [#355]; visitor test 6 Sep: the note must come BEFORE the first button, not after the list
   // [#345] the close-confirmation verdict on a watch. Since [#344] a "<tf> close" trigger fills
   // only after the bar has actually CLOSED through the level — a wick to it does not fill — so
@@ -4060,26 +4121,43 @@ function renderFloor(d) {
     return "<div class='src'>needs " + need + "</div>";
   }
   var WAITS_SHOWN = 8;   // [#307] 55+ watches made this list ~13,000px on a phone: the first 8, the rest one tap away
-  waits.forEach(function (t, wi) {
-    if (wi === WAITS_SHOWN) h += "<details class='more-list'><summary>Show the other " + (waits.length - WAITS_SHOWN) + " watches</summary>";
-    h += "<div class='titem'><div class='l1'><span class='asset'>" + esc(t.asset) + "</span>" +
-      "<span class='dirpill " + (t.direction === "SHORT" ? "s" : "l") + "'>" + esc(t.direction) + "</span>" +
-      actorTag(actorKeyOf(t.brain)) + earnPill(d, t.asset) +
-      // The feed has carried `conviction` on watch-list items all along and this rendered only
-      // the WATCHING badge. Conviction is what separates "idly noted" from "one condition away
-      // from a real position", and it is the same 1-10 scale shown on open trades.
-      "<span class='outc'>" + (t.conviction != null ? "<span class='num'>conv " + esc(t.conviction) + "/10</span> " : "") +
-      "<span style='color:var(--watch)'>WATCHING</span></span></div>" +
-      (t.trigger ? "<div class='trig'><b>Trigger:</b> " + esc(smartTrim(String(t.trigger), 200)) + "</div>" : "") +
-      confirmLine(t.confirm) + "</div>";
-  });
-  if (waits.length > WAITS_SHOWN) h += "</details>";
+  // [30 Dec 2026] sorted by how far the price still has to go; re-sorted when the live prices arrive
+  _paintWaits = function (mids) {
+    var box = $("wait-list"); if (!box) return;
+    if (mids) _waitMids = mids; else mids = _waitMids;
+    var wasOpen = !!box.querySelector("details[open]");
+    var list = waits.map(function (t) {
+      var px = mids ? parseFloat(mids[String(t.asset).toUpperCase()]) : NaN, live = isFinite(px);
+      if (!live && t.confirm && t.confirm.lastClose != null) px = Number(t.confirm.lastClose);
+      var gap = isFinite(px) && t.entry > 0 ? Math.abs(px - t.entry) / px * 100 : null;
+      if (gap != null && gap > 50) gap = null;   // another coin under the same ticker
+      return { t: t, gap: gap };
+    }).sort(function (a, b) { return (a.gap == null) - (b.gap == null) || a.gap - b.gap; });
+    var o = "";
+    list.forEach(function (x, wi) {
+      var t = x.t;
+      if (wi === WAITS_SHOWN) o += "<details class='more-list'" + (wasOpen ? " open" : "") + "><summary>Show the other " + (list.length - WAITS_SHOWN) + " waiting orders</summary>";
+      o += "<div class='titem'><div class='l1'><span class='asset'>" + esc(t.asset) + "</span>" +
+        "<span class='dirpill " + (t.direction === "SHORT" ? "s" : "l") + "'>" + esc(t.direction) + "</span>" +
+        actorTag(actorKeyOf(t.brain)) + earnPill(d, t.asset) +
+        "<span class='outc'>" + (x.gap != null ? "<b class='num' title='How far the price is from the opening price of this order'>" + (x.gap < 0.05 ? "at its price" : x.gap.toFixed(1) + "% away") + "</b> " : "") +
+        (t.conviction != null ? "<span class='num'>conv " + esc(t.conviction) + "/10</span>" : "") + "</span></div>" +
+        (t.trigger ? "<div class='trig'><b>Opens on:</b> " + esc(smartTrim(String(t.trigger), 200)) + "</div>" : "") +
+        confirmLine(t.confirm) + "</div>";
+    });
+    if (list.length > WAITS_SHOWN) o += "</details>";
+    box.innerHTML = o;
+  };
+  var wH = "";
+  if (waits.length) wH += "<div class='wire-h' style='margin-top:18px'>Waiting orders — closest to opening first (" + waits.length + ")</div><div class='src' style='margin:6px 0'>A desk names a price and a condition; the order opens only when both are met.</div><div id='wait-list'></div>";
+  if ($("waits-col")) $("waits-col").innerHTML = wH + disputeH;
   // The human's live book (Extended) — entry + live % only; feed omits it when flat/unreadable.
   var mb = humanOnCup(d) ? null : d.manualBook;   // [S6] the Extended book is under the Lab
+  var hHuman = "";
   if (mb && mb.positions && mb.positions.length) {
-    h += "<div class='wire-h' style='margin-top:14px'>The human&#39;s book</div>";
+    hHuman += "<div class='wire-h' style='margin-top:14px'>The human&#39;s book — real money</div>";
     mb.positions.forEach(function (p) {
-      h += "<div class='titem'><div class='l1'><span class='asset'>" + esc(p.asset) + "</span>" +
+      hHuman += "<div class='titem'><div class='l1'><span class='asset'>" + esc(p.asset) + "</span>" +
         "<span class='dirpill " + (p.direction === "SHORT" ? "s" : "l") + "'>" + esc(p.direction) + "</span>" +
         actorTag("manual") +
         "<span class='pill live'>EXTENDED · LIVE</span>" +
@@ -4089,15 +4167,21 @@ function renderFloor(d) {
         " · discretionary — no published stops; the trade joins the record at close</div></div>";
     });
   }
+  h = h.replace("@@HUMAN@@", function () { return hHuman; });
+  var paperWasOpen = !!($("paper-open") && $("paper-open").open);
   $("open-col").innerHTML = h;
-  Array.prototype.forEach.call($("open-col").querySelectorAll(".th-more"), function (b) {
+  if (paperWasOpen && $("paper-open")) $("paper-open").open = true;
+  _paintWaits(null);
+  var wireMore = function () { Array.prototype.forEach.call($("open-col").querySelectorAll(".th-more"), function (b) {
+    if (!b.offsetParent) return;   // inside a closed fold: measured when it opens
     var t = $("open-col").querySelector(".why[data-th='" + b.getAttribute("data-th") + "']");
     if (t && t.scrollHeight <= t.clientHeight + 4) { b.style.display = "none"; return; }
     b.onclick = function () {
       var open = !t.classList.contains("clamp");
       t.classList.toggle("clamp"); b.textContent = open ? "read more" : "show less";
     };
-  });
+  }); };
+  wireMore(); if ($("paper-open")) $("paper-open").addEventListener("toggle", wireMore);
   var c = "<div class='wire-h'>Recent closes — with AI post-mortems</div>";
   (d.recentCloses || []).slice(0, 3).forEach(function (r) {
     // W / L / BE chip — outcome readable at a glance without parsing the pct sign.
@@ -4159,6 +4243,7 @@ function refreshOpenLive() {
       return mids;
     })
     .then(function (mids) {
+      if (mids) try { _paintWaits(mids); } catch (e) {}
       _openTrades.forEach(function (t, i) {
         var vpx = mids ? parseFloat(mids[t.asset.toUpperCase()]) : NaN;
         if (isFinite(vpx)) { paintOpenLive(t, i, vpx); return; }
@@ -4281,6 +4366,7 @@ function renderRiskIndex(d) {
   if (!ri || ri.score == null) { el.innerHTML = ""; return; }
   var v = Math.max(0, Math.min(100, Number(ri.score)));
   var cls = v >= 60 ? "down" : v <= 30 ? "up" : "num";
+  if ($("bxr-sum")) $("bxr-sum").textContent = "BotExchange Risk Index: " + v + " of 100, " + String(ri.band || "").toLowerCase() + " — how fragile the market is, not which way it goes";
   var h = "<div class='bxr-card'>";
   h += "<div class='kicker' style='margin:0 0 10px'>BotExchange Risk Index</div>";
   h += "<div class='bxr-head'><span class='bxr-score " + cls + "'>" + v + "</span>" +
@@ -4385,6 +4471,7 @@ function renderDesk(d) {
       h += "</table>";
     }
   }
+  var hNow = h; h = "";   // [30 Dec 2026] prices and rates stay up here; fund flows go to "Big money", liquidations / funding / accounts to "Who is positioned where"
   if (md && md.etf && (md.etf.BTC || md.etf.ETH || md.etf.SOL)) {
     // [Fix #666] a provisional day (issuers still reporting) is published labelled; the last complete day sits beside it
     h += "<table class='data'><caption>ETF flows" + (md.etf.BTC && md.etf.BTC.date ? " (data for " + esc(md.etf.BTC.date) + (md.etf.BTC.provisional ? " — partial, issuers still reporting" : "") + ")" : "") + blockAsOf(md, "etf") + "</caption>";
@@ -4396,16 +4483,18 @@ function renderDesk(d) {
     });
     h += "</table>";
   }
+  var hEtf = h; h = "";
   if (md && md.liq) {
-    h += "<table class='data'><caption>Derivatives · 24h" + blockAsOf(md, "liq") + "</caption>" +
+    h += "<table class='data'><caption>Forced closes (liquidations) · 24h" + blockAsOf(md, "liq") + "</caption>" +
       "<tr><td>Liquidations</td><td class='rt'><span class='down'>$" + esc(md.liq.longM) + "M L</span> / <span class='up'>$" + esc(md.liq.shortM) + "M S</span></td></tr>" +
       (md.liq.btcOiB ? "<tr><td>BTC open interest</td><td class='rt'>$" + esc(md.liq.btcOiB) + "B</td></tr>" : "") +
-      (md.liq.dominant ? "<tr><td>Status</td><td class='rt'>" + esc(md.liq.dominant) + "</td></tr>" : "") + "</table>";
+      "</table>" + (md.liq.dominant ? "<div class='src' style='margin:-6px 0 16px'>" + esc(md.liq.dominant) + "</div>" : "");
   }
   // HL whale positioning MOVED out of this mini-grid into the grouped "Smart money"
   // section below (renderHLWhales) — it was sitting between ETF flows and chain rotation,
   // which read as one more stat table rather than the first of three whale lenses.
   // chain rotation: per-chain DEX volume + 7d momentum (feed market.chainRotation, bot-side #144c/#145)
+  var hPos = h; h = "";
   var cr = mkt.chainRotation;
   if (cr && cr.chains && cr.chains.length) {
     h += "<table class='data'><caption>Chain rotation · 24h DEX volume</caption>";
@@ -4419,6 +4508,7 @@ function renderDesk(d) {
     });
     h += "</table>";
   }
+  hNow += h; h = hPos;
   if (md && md.funding && md.funding.length) {
     h += "<table class='data'><caption>Funding gaps (APR)" + blockAsOf(md, "funding") + "</caption>";
     md.funding.forEach(function (f) {
@@ -4428,13 +4518,12 @@ function renderDesk(d) {
   }
   // (stocks & commodities live in the #stocks-slot side rail next to the crypto table now)
   if (mkt.fearGreed || mkt.regime || mkt.equityRegime || (mkt.longShort || []).length) {
-    h += "<div><table class='data'><caption>Sentiment</caption></table>";
+    h += "<div>";
     var fngBar = function (label, fg) {
       var v = Math.max(0, Math.min(100, fg.value));
       return "<div class='src' style='margin-top:2px'>" + label + " — Fear &amp; Greed</div>" +
         "<div class='fng-bar'><span class='fng-mark' style='left:" + v + "%'></span><span class='fng-lab' style='left:" + v + "%'>" + v + " · " + esc(fg.classification) + "</span></div>";
     };
-    if (mkt.fearGreed) h += fngBar("Crypto", mkt.fearGreed);
     // Positioning — retail long/short account ratio (a crowded side = fuel for the move against it)
     if ((mkt.longShort || []).length) {
       h += "<table class='data'><caption>Positioning — long/short accounts (Binance)</caption>";
@@ -4461,14 +4550,13 @@ function renderDesk(d) {
       var read = c.verdict === "CROWDED SHORT" ? "shorts crowded — squeeze fuel above" : "longs crowded — flush risk below";
       dials += "<tr><td>Crowding — " + esc(c.asset) + "</td><td class='rt down'>" + read + "</td></tr>";
     });
-    if (mkt.btcNqCorr) {
+    if (false) {
       dials += "<tr><td>BTC↔Nasdaq 30d</td><td class='rt'><span class='num'>" + esc(mkt.btcNqCorr.corr) + "</span> · " +
         esc(String(mkt.btcNqCorr.label).toLowerCase()) + "</td></tr>";
     }
     var regimeRow = function (label, r) {
       return "<tr><td>" + label + " regime</td><td class='rt " + (r === "RISK_ON" ? "up" : r === "NEUTRAL" ? "num" : "down") + "'>" + esc(String(r).replace("_", "-")) + "</td></tr>";
     };
-    if (mkt.regime) dials += regimeRow("Crypto", mkt.regime);
     // [#197] Dollar liquidity — the macro axis behind the crypto regime badge above it.
     // Fed balance sheet minus the Treasury account minus reverse repo: the dollars actually
     // loose in markets. Sits directly under the crypto regime because that is what it
@@ -4481,12 +4569,11 @@ function renderDesk(d) {
         " · <span class='num'>" + (nlD >= 0 ? "+" : "-") + "$" + Math.abs(nlD).toFixed(0) + "B</span> over " +
         esc(String(nl.weeks)) + "w · $" + (Number(nl.usdB) / 1000).toFixed(2) + "T" + "</td></tr>";
     }
-    if (mkt.equityRegime) dials += regimeRow("Stocks", mkt.equityRegime);
     if (dials) h += "<table class='data'>" + dials + "</table>";
     h += "<div class='src' style='margin:-10px 0 16px'>Positioning, funding and crowding are the same reads the agents get — a crowded side is fuel for the move against it, not confirmation. Dollar liquidity is the Fed's balance sheet minus the Treasury's cash account and reverse repo — the money actually loose in markets; draining is a headwind for risk assets, adding is a tailwind. It is context the agents read, not a rule that blocks a trade.</div>";
     h += "</div>";
   }
-  $("desk").innerHTML = h;
+  $("desk").innerHTML = hNow; if ($("desk-pos")) $("desk-pos").innerHTML = h; if ($("desk-etf")) $("desk-etf").innerHTML = hEtf;
   // stocks: live HL xyz marks, client-side (free, CORS-open) — indices/macro live in the top strip
   fetch("https://api.hyperliquid.xyz/info", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "metaAndAssetCtxs", dex: "xyz" }) })
     .then(function (r) { return r.json(); })
@@ -4522,7 +4609,7 @@ function renderTopTraders(d) {
     var a = Math.abs(k);
     return (k < 0 ? "−" : "") + "$" + (a >= 1000 ? (a / 1000).toFixed(1) + "M" : Math.round(a) + "k");
   };
-  var h = "<div class='kicker' style='margin-top:26px'>Lens 1, continued — the same accounts, one by one</div>" +
+  var h = "<div class='kicker' style='margin-top:26px'>Hyperliquid — the same accounts, one by one</div>" +
     "<h2 class='sec'>Top traders on Hyperliquid" + blockAsOf(d.marketsDesk, "topTraders").replace(/^ · /, " <span class='src'>·</span> ") + "</h2>" +
     "<p class='sub'>The table above nets these accounts together; this is them individually, so you can see whether a net figure is one big conviction bet or genuine agreement. Ranked by 7-day profit. Accounts sitting flat are hidden — many of the largest are protocol or market-maker vaults holding nothing.</p>";
   t.forEach(function (tr, i) {
@@ -4580,7 +4667,7 @@ function whaleCoinBoard(rows, fmtNet) {
 function renderHLWhales(d) {
   var md = d.marketsDesk;
   if (!md || !md.whales || !md.whales.length) return;
-  var h = "<div class='kicker' style='margin-top:26px'>Lens 1 — venue positioning</div>" +
+  var h = "<div class='kicker' style='margin-top:26px'>Hyperliquid — the best-performing accounts</div>" +
     "<h2 class='sec'>Where the biggest Hyperliquid accounts sit</h2>" +
     "<p class='sub'>The 30 best-performing accounts on Hyperliquid this week, and how they are positioned per coin. " +
     "<b>3L/1S</b> means three of them are long and one is short; the dollar figure is their combined long minus short. " +
@@ -4608,7 +4695,7 @@ function renderLighterWhales(d) {
     var a = Math.abs(k);
     return (k < 0 ? "−" : "") + "$" + (a >= 1000 ? (a / 1000).toFixed(1) + "M" : Math.round(a) + "k");
   };
-  var h = "<div class='kicker' style='margin-top:26px'>Lens 2 — the tape</div>" +
+  var h = "<div class='kicker' style='margin-top:26px'>Lighter — the largest trades</div>" +
     "<h2 class='sec'>Big money on Lighter" + blockAsOf(d.marketsDesk, "lighterWhales").replace(/^ · /, " <span class='src'>·</span> ") + "</h2>" +
     "<p class='sub'>A <b>print</b> is a single trade that actually executed — every trade below is one that really happened, not an estimate. Three views, zooming in: <b>where the money flowed</b> across all large prints (≥$" + esc(lw.minUsdK) + "k each) over 7 days, then <b>what the biggest books hold</b> right now, then the <b>individual accounts</b> behind it. Five of the six AI desks trade real money on Lighter, so this is the venue they trade on.</p>";
   // [#196] coinFlow has been computed and shipped in the feed since the Lighter desk landed
@@ -5937,7 +6024,7 @@ function renderHome(d) {
   if (m.stockFearGreed) p += "<div class='row'><span>Stocks Fear &amp; Greed</span><b>" + esc(m.stockFearGreed.value) + " — " + esc(m.stockFearGreed.classification) + "</b></div>";
   if (m.regime) p += "<div class='row'><span>Crypto regime</span><b>" + esc(String(m.regime).replace("_", "-")) + "</b></div>";
   if (m.equityRegime) p += "<div class='row'><span>Equity regime</span><b>" + esc(String(m.equityRegime).replace("_", "-")) + "</b></div>";
-  if (m.btcNqCorr) p += "<div class='row'><span>BTC↔Nasdaq 30d</span><b>" + m.btcNqCorr.corr.toFixed(2) + " " + esc(m.btcNqCorr.label) + "</b></div>";
+  if (m.regime) p += "<div class='src' style='margin-top:6px'>The regime is a short reading: price against its 20-day average. The trend board above looks at 4 weeks and 200 days, so “risk-on” inside a downtrend means a bounce, not a new uptrend.</div>";
   if (p) $("hw-pulse-body").innerHTML = p;
   // open positions: floor-style compact items — dir/actor/venue pills, live P&L span and
   // the stop→target position bar (same data-pnl/data-pl indices as the floor; the live
@@ -5978,7 +6065,7 @@ function renderHome(d) {
   var c = "", _today1142 = new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10);
   // HIGH-impact first (on 8 Dec five crypto items hid Thursday's FOMC + CPI), filled with MED, shown in date order
   var _up1142 = (d.calendar || []).filter(function (e) { return !/^\d{4}-\d{2}-\d{2}$/.test(e.date) || e.date >= _today1142; });
-  var _pick1142 = _up1142.filter(function (e) { return String(e.impact || "").toUpperCase() === "HIGH"; }).slice(0, 5);
+  var _pick1142 = _up1142.filter(function (e) { return String(e.impact || "").toUpperCase() === "HIGH" || (e.type === "FEDMIN" && !e.actual); }).slice(0, 5);
   _up1142.forEach(function (e) { if (_pick1142.length < 5 && _pick1142.indexOf(e) < 0) _pick1142.push(e); });
   _pick1142.sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
   _pick1142.forEach(function (e) {
@@ -5986,18 +6073,6 @@ function renderHome(d) {
     c += "<div class='row'><span>" + esc(dt) + " · " + esc(e.event) + "</span>" + impBadge(e) + "</div>";
   });
   if (c) { c += "<a class='more' href='#/calendar'>The full calendar →</a>"; $("hw-cal-body").innerHTML = c; }
-  // flows: ETF + liquidations from marketsDesk
-  var md = d.marketsDesk || {}, f = "";
-  if (md.etf) ["BTC", "ETH", "SOL"].forEach(function (k) {
-    var e = md.etf[k]; if (!e) return;
-    // [15 Oct] an outflow printed as "$1.3M" (red, no minus) and no row said which day it was; the week now sits beside the day
-    var dd = e.date && /^\d{4}-\d{2}-\d{2}$/.test(e.date) ? new Date(e.date + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "";
-    var sg = function (v) { return (v >= 0 ? "+" : "−") + "$" + Math.abs(v).toFixed(1) + "M"; };
-    if (dd && e.provisional) dd += " · partial";   // [Fix #666] issuers still reporting
-    f += "<div class='row'><span>" + k + " ETF" + (dd ? " <span class='src'>" + esc(dd) + "</span>" : "") + (isFinite(e.weekM) ? " <span class='src'>· 7d " + sg(e.weekM) + "</span>" : "") + "</span><b class='" + (e.latestM >= 0 ? "pos" : "neg") + "'>" + sg(e.latestM) + "</b></div>";
-  });
-  if (md.liq) f += "<div class='row'><span>24h liquidations</span><b>$" + (md.liq.longM || 0).toFixed(1) + "M L / $" + (md.liq.shortM || 0).toFixed(1) + "M S</b></div>";
-  if (f) { f += "<a class='more' href='#/markets'>The full markets desk →</a>"; $("hw-flows-body").innerHTML = f; }
   // movers: top 24h gainers/losers (feed market.movers, bot-side #141 — $50M+ mcap universe)
   if (m.movers && ((m.movers.gainers || []).length || (m.movers.losers || []).length)) {
     var mvh = "";
@@ -6010,7 +6085,6 @@ function renderHome(d) {
     });
     // [15 Oct] the list is stashed at report time — say how old it is once it is over an hour (it read 4h old at 10:30)
     if (isFinite(m.movers.ageMin) && m.movers.ageMin >= 60) mvh += "<div class='src' style='margin-top:4px'>as of the last report, " + Math.round(m.movers.ageMin / 60) + "h ago</div>";
-    mvh += "<a class='more' href='#/markets'>The full markets board →</a>";
     $("hw-movers-body").innerHTML = mvh;
   }
   // headlines: first 6 across newsWire sources
@@ -6046,15 +6120,6 @@ function renderHome(d) {
   // what the desks are watching: the AWAITING lane — setups the brains flagged but refused
   // to chase (the trigger hasn't happened). Levels are the feed's published (hunt-safe) ones.
   var aw = d.awaiting || [], awH = "";
-  aw.slice(0, 5).forEach(function (w) {
-    awH += "<div class='row' style='align-items:baseline'><span><b>" + esc(w.asset) + "</b> " +
-      esc(String(w.direction || "").toUpperCase()) + " · " + esc(w.brain || "") +
-      (w.conviction != null ? " · conv " + esc(String(w.conviction)) + "/10" : "") +
-      "<br><span class='src'>waiting for: " + esc(w.trigger || "its trigger level") +
-      (w.entry != null ? " (≈" + esc(fmtLvl(w.entry)) + (w.levelsApprox ? ", approx" : "") + ")" : "") + "</span>" +
-      (w.confirm && w.confirm.tf ? "<br><span class='src'>" + (w.confirm.status === "through" ? "✓ " + esc(String(w.confirm.tf)) + " close confirmed — fills on the next touch" : w.confirm.status === "not" ? "no " + esc(String(w.confirm.tf)) + " close through the level yet — a wick alone won't fill it" : "needs a " + esc(String(w.confirm.tf)) + " close through the level") + "</span>" : "") +
-      "</span></div>";
-  });
   // [#192] ...and how often those watches actually WORK. The lane has been published since
   // [#174] — asset, brain, conviction, trigger — with no way for a reader to know whether any
   // of it is any good. Showing setups without their hit-rate implies they are good calls.
@@ -6134,7 +6199,6 @@ function renderHome(d) {
     }
   }
   // [#496] the feed now carries every standing watch (was: only the last report's) — the panel shows the newest five and says how many more
-  if (aw.length > 5) awH += "<div class='src'>" + (aw.length - 5) + " more standing watch" + (aw.length - 5 > 1 ? "es" : "") + " in the list of positions and watches on this page.</div>";
   if ($("hw-watch-body")) $("hw-watch-body").innerHTML = (awH + awScoreH + funnelH) ||
     "<span class='src'>Nothing on the watch-list this cycle — every setup either confirmed or wasn't worth flagging.</span>";
 }
@@ -7044,7 +7108,7 @@ function dcChart(id, title, sub, pts, o) {
   o = o || {};
   var head = "<div class='dc-ch' data-ch='" + id + "'><h4>" + esc(title) + "</h4><div class='cs'>" + sub + "</div>";
   if (!pts || pts.length < (o.min || 3)) return head + "<div class='ph'>" + esc(o.empty || "Not enough readings yet.") + "</div></div>";
-  var W = 340, H = 132, L = 2, R = 2, T = 12, B = 14 + (o.strip ? 10 : 0), pw = W - L - R, ph = H - T - B;
+  var W = o.wide && innerWidth > 900 ? 1000 : 340, H = W > 340 ? 230 : 132, L = 2, R = 2, T = 12, B = 14 + (o.strip ? 10 : 0), pw = W - L - R, ph = H - T - B;
   var lo = o.lo != null ? o.lo : Infinity, hi = o.hi != null ? o.hi : -Infinity;
   if (o.lo == null || o.hi == null) { pts.forEach(function (p) { if (o.lo == null) lo = Math.min(lo, p[1]); if (o.hi == null) hi = Math.max(hi, p[1]); }); if (o.bars) { lo = Math.min(lo, 0); hi = Math.max(hi, 0); } var pad = (hi - lo) * 0.08 || Math.abs(hi) * 0.01 || 1; if (o.lo == null) lo -= pad; if (o.hi == null) hi += pad; }
   // [#308] o.lines: extra series drawn on the same axes (one per bot), each {pts, label, color, dash}
@@ -7069,7 +7133,7 @@ function dcChart(id, title, sub, pts, o) {
     var sw = Math.max(1.2, pw * (o.stripStep || 1800000) / span);
     o.strip.forEach(function (q) { if (q[0] < t0 || q[0] > t1 || !q[1]) return; g += "<rect x='" + (X(q[0]) - sw / 2).toFixed(1) + "' y='" + (T + ph + 3) + "' width='" + sw.toFixed(1) + "' height='6' fill='" + (q[1] > 0 ? "var(--up)" : "var(--down)") + "' opacity='" + (0.35 + 0.65 * Math.abs(q[1]) / mx).toFixed(2) + "'/>"; });
   }
-  var tx = "font-size='9' fill='var(--ink3)' font-family='ui-monospace,Consolas,monospace'";
+  var tx = "font-size='" + (W > 340 ? 11 : 9) + "' fill='var(--ink3)' font-family='ui-monospace,Consolas,monospace'";
   g += "<text x='" + L + "' y='" + (T - 3) + "' " + tx + ">" + esc(o.fmt(hi)) + "</text><text x='" + L + "' y='" + (T + ph - 3) + "' " + tx + ">" + esc(o.fmt(lo)) + "</text>" +
     "<text x='" + L + "' y='" + (H - 2) + "' " + tx + ">" + esc(dcT(t0, true)) + "</text><text x='" + (W - R) + "' y='" + (H - 2) + "' text-anchor='end' " + tx + ">" + esc(dcT(t1, true)) + "</text>" +
     "<line class='hx' x1='0' x2='0' y1='" + T + "' y2='" + (T + ph) + "' stroke='var(--ink2)' stroke-width='.8' visibility='hidden'/><circle class='hd' r='3' fill='var(--ink)' visibility='hidden'/>";
@@ -7116,9 +7180,10 @@ function dcReal(d) {
       return " · " + bots.map(function (b) { return esc(b) + " $" + esc(dcStake(mOf(b))) + " × " + esc(S.leverage) + " = $" + esc(dcStake(mOf(b) * Number(S.leverage))) + " a trade" + (S.perSeatStop ? ", stops at −$" + esc(dOf(b)) + " a day" : ""); }).join(" · ") + " · all stop together at −$" + esc(S.hardStop) + dcHardBasis(S);
     })() + ". A small test, not advice." + (small ? " Too few trades to judge yet." : "") + "</div>" +
     // [#1168] the leverage in plain words, the hard stop's meaning and where it stands, and the season's end
-    (Number(S.leverage) > 1 ? "<div class='rs'><b>× " + esc(S.leverage) + "</b> is the leverage: each $1 of stake moves $" + esc(S.leverage) + " of BTC or ETH, so a 1% move is " + esc(S.leverage) + "% of the stake either way, and a move of about " + esc((100 / Number(S.leverage)).toFixed(1)) + "% against a trade loses the whole stake (a liquidation)." +
+    "";
+  var notes = (Number(S.leverage) > 1 ? "<div class='rs'><b>× " + esc(S.leverage) + "</b> is the leverage: each $1 of stake moves $" + esc(S.leverage) + " of BTC or ETH, so a 1% move is " + esc(S.leverage) + "% of the stake either way, and a move of about " + esc((100 / Number(S.leverage)).toFixed(1)) + "% against a trade loses the whole stake (a liquidation)." +
       (typeof S.hardStopNow === "number" ? " <b>The hard stop:</b> if the bots together lose $" + esc(S.hardStop) + dcHardBasis(S) + ", all real-money trading stops until a person restarts it — it stands at <b class='" + dcCls(S.hardStopNow) + "'>" + usd(S.hardStopNow) + "</b> of −$" + esc(S.hardStop) + " now." : "") +
-      (S.seasonEnd && Date.parse(S.seasonEnd) > Date.now() ? " <b>Paper Trade " + esc(S.seasonLabel || "season") + "</b> runs to " + esc(dcT(Date.parse(S.seasonEnd), true)) + ": then every model on the board is judged against a coin flip and the market, by rules published before it started (<a href='#/rules'>Rules</a>)." : "") + "</div>" : "");
+      (S.seasonEnd && Date.parse(S.seasonEnd) > Date.now() ? " <b>Paper Trade " + esc(S.seasonLabel || "season") + "</b> runs to " + esc(dcT(Date.parse(S.seasonEnd), true)) + ": then every model on the board is judged against a coin flip and the market, by rules published before it started (<a href='#/rules'>Rules</a>)." : "") + "</div>" : "");   // [30 Dec 2026] the explanations are one tap away; the figures come first
   h += "<div class='dc-rk'>" + kpi("Result", usd(L.total), dcCls(L.total)) + kpi("Today (SAST)", usd(L.today), dcCls(L.today)) +
     // [#1168] where the hard stop stands, beside the result
     (typeof S.hardStopNow === "number" ? kpi("Hard stop", usd(S.hardStopNow) + " <span class='src'>of −$" + esc(S.hardStop) + "</span>", dcCls(S.hardStopNow)) : "") +
@@ -7132,12 +7197,13 @@ function dcReal(d) {
     return "<b>" + esc(b.label) + "</b>: " + (b.trades ? "<span class='" + dcCls(b.total) + "' style='white-space:nowrap'>" + usd(b.total) + "</span> on " + b.trades + " trade" + (b.trades === 1 ? "" : "s") + " (" + b.wins + " won" + (b.liq ? ", " + b.liq + " liquidated" : "") + ")" + (b.since ? " since " + esc(dcT(b.since, true)) : "") + " · today <span class='" + dcCls(b.today) + "' style='white-space:nowrap'>" + usd(b.today) + "</span>" : "no closed trade yet") + (b.open ? " · " + b.open + " open" : "");
   }).join(" &nbsp;·&nbsp; ") + "</div>";
   if (gone1060.length) h += "<div class='src' style='margin:-4px 0 10px'>The result above also counts " + gone1060.map(function (b) { return esc(b.label) + "’s " + b.trades + " real trade" + (b.trades === 1 ? "" : "s") + " (" + usd(b.total) + ")"; }).join(" and ") + ", from before it stopped trading real money.</div>";
-  if (L.paper != null && isFinite(L.paper)) h += "<div class='rs'>PAPER is the venue’s own token, minted when a trade loses (about 10 for each dollar lost). It is not valued here and is not part of the result.</div>";
+  if (L.paper != null && isFinite(L.paper)) notes += "<div class='rs'>PAPER is the venue’s own token, minted when a trade loses (about 10 for each dollar lost). It is not valued here and is not part of the result.</div>";
   // [#1168] liquidations named apart: the largest single cost in the result, and before this a clause in the formula note
   var LQ = L.liquidated;
-  if (LQ && LQ.n > 0) h += "<div class='rs'><b>Liquidations:</b> " + LQ.n + " trade" + (LQ.n === 1 ? " was" : "s were") + " liquidated — the venue closed " + (LQ.n === 1 ? "it" : "them") + " and kept the whole stake before the bot’s stop could act: <b class='down'>" + usd(LQ.usd) + "</b> in all. The other " + (L.trades - LQ.n) + " closed trades made <b class='" + dcCls(L.total - LQ.usd) + "'>" + usd(Math.round((L.total - LQ.usd) * 100) / 100) + "</b>.</div>";
-  if (L.compared) h += "<div class='rs'><b>Payout check:</b> the venue’s published payout formula, run on the same entries and exits, gives " + usd(L.model) + " on " + L.compared + " closed trade" + (L.compared === 1 ? "" : "s") + "; the venue paid " + usd(L.real) + " on those same trades. It checks the venue’s payouts, not the bots’ calls — the bots’ result is what was paid." + (L.trades > L.compared ? " A liquidated trade has no exit price, so it is not in this check." : "") + "</div>";
+  if (LQ && LQ.n > 0) notes += "<div class='rs'><b>Liquidations:</b> " + LQ.n + " trade" + (LQ.n === 1 ? " was" : "s were") + " liquidated — the venue closed " + (LQ.n === 1 ? "it" : "them") + " and kept the whole stake before the bot’s stop could act: <b class='down'>" + usd(LQ.usd) + "</b> in all. The other " + (L.trades - LQ.n) + " closed trades made <b class='" + dcCls(L.total - LQ.usd) + "'>" + usd(Math.round((L.total - LQ.usd) * 100) / 100) + "</b>.</div>";
+  if (L.compared) notes += "<div class='rs'><b>Payout check:</b> the venue’s published payout formula, run on the same entries and exits, gives " + usd(L.model) + " on " + L.compared + " closed trade" + (L.compared === 1 ? "" : "s") + "; the venue paid " + usd(L.real) + " on those same trades. It checks the venue’s payouts, not the bots’ calls — the bots’ result is what was paid." + (L.trades > L.compared ? " A liquidated trade has no exit price, so it is not in this check." : "") + "</div>";
   if (L.pending) h += "<div class='rs'>" + L.pending + " closed trade" + (L.pending > 1 ? "s" : "") + " waiting for the venue’s payout figure, not counted yet.</div>";
+  if (notes) h += "<details class='more-list' id='dcr-notes'><summary>Leverage, the hard stop, liquidations and the payout check, explained</summary>" + notes + "</details>";
   // [#1038 → #308] with more than one bot: ONE graph — all of them together (filled), each bot as its own thin line on the same axes.
   // Two near-identical graphs side by side (#308 review: GLM is most of the trades) said the same thing twice.
   var chFmt = function (v) { return usd(v); }, perBot = (many && L.bySeat) ? L.bySeat.filter(function (b) { return Array.isArray(b.curve) && b.curve.length >= 2; }) : [];
@@ -7146,18 +7212,21 @@ function dcReal(d) {
   // a CSS swatch, not an <svg>: .dc-ch svg is sized to the chart and dcHover reads the box's FIRST svg
   var sw = function (c, st, w) { return "<span aria-hidden='true' style='display:inline-block;width:16px;margin-right:3px;vertical-align:middle;border-top:" + w + "px " + st + " " + c + "'></span>"; };
   var key = botLines.length ? "<br><span style='white-space:nowrap'>" + sw("var(--accent)", "solid", 2) + "all together</span>" + botLines.map(function (q) { return " &nbsp;<span style='white-space:nowrap'>" + sw(q.color, q.dash === "4 3" ? "dashed" : q.dash ? "dotted" : "solid", 2) + esc(q.label) + "</span>"; }).join("") : "";
-  h += "<div id='dc-real-ch'>" + dcChart("real", botLines.length ? "Real result, cumulative — all bots and each bot" : "Real result, cumulative", "What the venue actually paid, after every close." + key, L.curve, { min: 2, ref: 0, fmt: chFmt, lines: botLines, empty: "The graph starts after the first closed trade." }) +
+  h += "<div id='dc-real-ch'>" + dcChart("real", botLines.length ? "Real result, cumulative — all bots and each bot" : "Real result, cumulative", "What the venue actually paid, after every close." + key, L.curve, { wide: true, min: 2, ref: 0, fmt: chFmt, lines: botLines, empty: "The graph starts after the first closed trade." }) +
     // [#308] operator: a combined AND a separate graph — each bot again on its own scale (a 16-trade bot is a flat squiggle on the shared one)
-    (perBot.length ? "<div class='dc-charts' style='margin-top:12px'>" + perBot.map(function (b, i) { return dcChart("real-b" + i, b.label + " alone", usd(b.total) + " on " + b.trades + " trade" + (b.trades === 1 ? "" : "s") + ", on its own scale.", b.curve, { min: 2, ref: 0, fmt: chFmt, empty: "The graph starts after this bot’s first closed trade." }); }).join("") + "</div>" : "") + "</div>";
+    (perBot.length ? "<details class='more-list' id='dcr-bots'><summary>Each bot's own graph</summary><div class='dc-charts' style='margin-top:12px'>" + perBot.map(function (b, i) { return dcChart("real-b" + i, b.label + " alone", usd(b.total) + " on " + b.trades + " trade" + (b.trades === 1 ? "" : "s") + ", on its own scale.", b.curve, { min: 2, ref: 0, fmt: chFmt, empty: "The graph starts after this bot’s first closed trade." }); }).join("") + "</div></details>" : "") + "</div>";
   // [#308] each open row carries a "Copy on papertrade.xyz" button (through /go, which counts the click) and, on a phone, labels
   var ptCp = L.open.some(function (o) { return ptCopyBtn(o); });
   // [#308] the note BEFORE the first button (the #355 visitor test, 6 Sep: a note after the buttons is read after the click)
   if (L.open.length && ptCp) h += "<div class='copynote' style='margin-top:10px'><b>Copy on papertrade.xyz</b> opens the venue in a new tab. It has no referral code and no link to one market, so nothing is pre-filled and we earn nothing from the click: pick BTC or ETH, set the side, enter the stop and target shown in this table (the levels the bot set when it opened; a model’s card further down can show newer levels for its paper call), and choose your own size. The bot’s entry is its own fill, not today’s price. Not advice.</div>";
   if (L.open.length) h += "<div class='dc-rw'><table class='dc-rt'><tr><th>Open now</th>" + (many ? "<th>Bot</th>" : "") + "<th>Side</th><th>Entry</th><th>Stop (set at entry)</th><th>Target</th><th>Now</th><th>Since</th>" + (ptCp ? "<th></th>" : "") + "</tr>" + L.open.map(function (o) {
     return "<tr><td><b>" + esc(o.asset) + "</b></td>" + (many ? "<td>" + esc(o.bot || "—") + "</td>" : "") + "<td>" + dcDir(o.dir) + "</td><td data-l='Entry'>$" + esc(ecPx(o.entry)) + "</td><td data-l='Stop (set at entry)'>$" + esc(ecPx(o.stop)) + "</td><td data-l='Target'>$" + esc(ecPx(o.target)) + "</td><td data-l='Now' class='" + dcCls(o.retPct) + "'>" + dcPct(o.retPct) + "</td><td data-l='Since'>" + esc(dcT(o.from)) + "</td>" + (ptCp ? "<td class='dc-cp'>" + ptCopyBtn(o) + "</td>" : "") + "</tr>"; }).join("") + "</table></div>";
-  if (L.recent.length) h += "<div class='dc-rw'><table class='dc-rt'><tr><th>Closed</th>" + (many ? "<th>Bot</th>" : "") + "<th>Side</th><th>Entry</th><th>Exit</th><th>Why</th><th>Paid</th><th title='The venue’s published payout formula on the same entry and exit'>Estimate</th><th>When</th></tr>" + L.recent.map(function (t) {
-    return "<tr><td><b>" + esc(t.asset) + "</b></td>" + (many ? "<td>" + esc(t.bot || "—") + "</td>" : "") + "<td>" + dcDir(t.dir) + "</td><td data-l='Entry'>$" + esc(ecPx(t.entry)) + "</td><td data-l='Exit'>" + (t.exit ? "$" + esc(ecPx(t.exit)) : "—") + "</td><td data-l='Why'>" + esc(how[t.how] || t.how || "—") + "</td><td data-l='Paid' class='" + dcCls(t.paid) + "'>" + (t.paid == null ? "pending" : usd(t.paid)) + "</td><td data-l='Estimate'>" + usd(t.model) + "</td><td data-l='When'>" + esc(dcT(t.to)) + "</td></tr>"; }).join("") + "</table></div>";
+  var closedTable = function (list) { return "<div class='dc-rw'><table class='dc-rt'><tr><th>Closed</th>" + (many ? "<th>Bot</th>" : "") + "<th>Side</th><th>Entry</th><th>Exit</th><th>Why</th><th>Paid</th><th title='The venue’s published payout formula on the same entry and exit'>Estimate</th><th>When</th></tr>" + list.map(function (t) {
+    return "<tr><td><b>" + esc(t.asset) + "</b></td>" + (many ? "<td>" + esc(t.bot || "—") + "</td>" : "") + "<td>" + dcDir(t.dir) + "</td><td data-l='Entry'>$" + esc(ecPx(t.entry)) + "</td><td data-l='Exit'>" + (t.exit ? "$" + esc(ecPx(t.exit)) : "—") + "</td><td data-l='Why'>" + esc(how[t.how] || t.how || "—") + "</td><td data-l='Paid' class='" + dcCls(t.paid) + "'>" + (t.paid == null ? "pending" : usd(t.paid)) + "</td><td data-l='Estimate'>" + usd(t.model) + "</td><td data-l='When'>" + esc(dcT(t.to)) + "</td></tr>"; }).join("") + "</table></div>"; };
+  if (L.recent.length) h += closedTable(L.recent.slice(0, 4)) + (L.recent.length > 4 ? "<details class='more-list' id='dcr-closed'><summary>Show the " + (L.recent.length - 4) + " closed trades before those</summary>" + closedTable(L.recent.slice(4)) + "</details>" : "");
+  var openIds = [].map.call(el.querySelectorAll("details[open]"), function (x) { return x.id; });
   el.innerHTML = h + "</div>";
+  openIds.forEach(function (id) { var x = id && $(id); if (x) x.open = true; });   // a refresh leaves a fold as the reader left it
   var cb = $("dc-real-ch"); if (cb) ["pointermove", "pointerdown"].forEach(function (ev) { cb.addEventListener(ev, dcHover); });
 }
 // [#970] Weekly Trend (rule): a fixed rule's weekly side on BTC and ETH, on paper, from the feed's `weekly` block (the seat's own
@@ -8444,10 +8513,33 @@ function mlMethod(d) {
 (function () {
   var src = document.getElementById("amend-list"), box = document.getElementById("changed-box"), out = document.getElementById("changed-list");
   if (!src || !box || !out) return;
-  var items = src.querySelectorAll("li");
+  var items = [].slice.call(src.querySelectorAll("li"));
   if (!items.length) return;
-  for (var i = items.length - 1; i >= Math.max(0, items.length - 3); i--) out.appendChild(items[i].cloneNode(true));
+  // [30 Dec 2026] one line each on the home page (the full notes ran to a phone screen and a half above the live trades)
+  items.slice(-3).reverse().forEach(function (li) {
+    var b = li.querySelector("b"); if (!b) return;
+    var x = document.createElement("li"); x.textContent = b.textContent.replace(/\s*#\d+(\s*\/\s*#\d+)*\.?\s*$/, "").replace(/\.$/, "") + "."; out.appendChild(x);
+  });
   box.classList.remove("hidden");
+  // the Rules page: 100+ dated notes in one block took over an hour to read past. The same notes, word for word and in the same order, folded by month.
+  var months = [], cur = null;
+  items.forEach(function (li) {
+    var b = li.querySelector("b"), m = b && (/^[^—]*written\s+(\d{1,2})\s+([A-Z][a-z]{2})/.exec(b.textContent) || /^(\d{1,2})(?:[^A-Za-z]+\d{1,2})?\s+([A-Z][a-z]{2})/.exec(b.textContent)), key = m ? m[2] : cur ? cur.key : "";
+    if (!cur || (m && cur.key !== key)) months.push(cur = { key: key, lis: [] });
+    cur.lis.push(li);
+  });
+  if (months.length < 2) return;
+  months.forEach(function (mo, i) {
+    var li = document.createElement("li"), dt = document.createElement("details"), sm = document.createElement("summary"), ul = document.createElement("ul");
+    li.style.listStyle = "none"; dt.className = "amend-m"; dt.open = i === months.length - 1;
+    sm.textContent = ({ Oct: "October", Nov: "November", Dec: "December", Jan: "January", Feb: "February" }[mo.key] || mo.key) + " — " + mo.lis.length + " note" + (mo.lis.length === 1 ? "" : "s");
+    mo.lis.forEach(function (it) {
+      var b = it.querySelector("b"), one = document.createElement("details"), s1 = document.createElement("summary");
+      if (b && it.firstChild === b) { one.className = "amend-i"; s1.appendChild(b); one.appendChild(s1); while (it.firstChild) one.appendChild(it.firstChild); it.appendChild(one); }
+      ul.appendChild(it);
+    });
+    dt.appendChild(sm); dt.appendChild(ul); li.appendChild(dt); src.appendChild(li);
+  });
 })();
 </script>
 </body>
