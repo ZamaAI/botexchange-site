@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Bot Exchange — Man vs Machine, live</title>
-<meta name="description" content="Six AI trading desks on real money, paper challengers and one human, $500 a seat: live standings, every position with its stop and conviction, an AI post-mortem on every close, and the market intelligence the desks trade on.">
+<meta name="description" content="Six AI trading desks on real money, paper challengers and one human, $500 to $700 a seat: live standings, every position with its stop and conviction, an AI post-mortem on every close, and the market intelligence the desks trade on.">
 <meta property="og:title" content="The Bot Exchange — Man vs Machine">
 <meta property="og:description" content="One human. Six machines on real money, more on paper. Live prices, market intelligence, AI desk notes and the full man-vs-machine trading record.">
 <meta property="og:type" content="website">
@@ -535,7 +535,7 @@
   /* [#307] long lists fold behind one tap; bios clamp to four lines on a phone (tap to read the rest) */
   details.more-list > summary { cursor: pointer; font: 600 12.5px var(--sans); color: var(--accent); padding: 10px 0; list-style: none; }
   details.more-list > summary::before { content: "▸ "; } details.more-list[open] > summary::before { content: "▾ "; }
-  @media (max-width: 700px) { .p-blurb { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
+  @media (max-width: 700px) { .p-gates { display: none; } .p-blurb { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
     .p-blurb.open { display: block; -webkit-line-clamp: unset; } }
   .box-h { background: var(--bg2); border-bottom: 1px solid var(--line); padding: 8px 12px; font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
   .box-b { padding: 10px 12px; }
@@ -752,6 +752,9 @@
   .pcard .p-name { font-family: var(--serif); font-weight: 700; font-size: 17px; }
   .pcard .p-model { color: var(--ink3); font-size: 11.5px; margin-bottom: 6px; }
   .pcard .p-blurb { font-size: 12.5px; color: var(--ink2); line-height: 1.5; min-height: 56px; }
+  @media (max-width: 760px) { .pcard .p-blurb { min-height: 0; } .pf-cut { max-height: var(--pf-h, 440px); overflow: clip; -webkit-mask-image: linear-gradient(#000 calc(100% - 56px), transparent); mask-image: linear-gradient(#000 calc(100% - 56px), transparent); } }
+  .pf-btn { display: none; width: 100%; margin: 6px 0 2px; padding: 11px 0; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--accent); font: 600 12.5px var(--sans); cursor: pointer; }
+  @media (max-width: 760px) { .pf-btn.on { display: block; } }
   .pcard .p-stat { border-top: 1px solid var(--line2); margin-top: auto; padding-top: 7px; font-family: var(--mono); font-size: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; }
   .live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--up); margin-right: 5px; animation: pulse 2s infinite; vertical-align: 1px; }
   @keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
@@ -1116,23 +1119,23 @@
 
 <header class="mast"><div class="wrap">
   <h1>The Bot Exchange</h1>
-  <span class="tag" id="mast-tag">One human + AI team. Six machines on real money, six on paper — every trade tracked live, in public.</span>
+  <span class="tag" id="mast-tag">One human. Six machines on real money, seven on paper — every trade tracked live, in public.</span>
   <span class="datestamp" id="datestamp"></span>
 </div></header>
 <nav class="sections pagesnav"><div class="wrap">
   <!-- [T2b] operator call 5 Sep: the grouped "Market intel" item was worse than the flat nav — restored.
        Archive stays its own room; the sticky score stays. -->
-  <a href="#/home" data-page="home" class="active">Live</a>
-  <a href="#/markets" data-page="markets">Markets</a>
-  <a href="#/charts" data-page="charts">Charts</a>
-  <a href="#/news" data-page="news" title="News &amp; Intel">News</a>
-  <a href="#/calendar" data-page="calendar">Calendar</a>
-  <a href="#/bots" data-page="bots">The Bots</a>
-  <a href="#/models" data-page="models">Model Lab</a>
-  <a href="#/calls" data-page="calls" title="Trading calls — the Extended brief (live, scored); the many-small-positions paper test; Beam on Coinbase and Particle on OpenSea (both ended)">Calls</a>
-  <a href="#/direction" data-page="direction" title="Paper Trade — BTC / ETH direction calls">Paper Trade</a>
-  <a href="#/research" data-page="research" title="Research reports — dated token and stock notes, scored in public">Research</a>
-  <a href="#/archive" data-page="archive">Archive</a>
+  <a href="/" data-page="home" class="active">Live</a>
+  <a href="/markets" data-page="markets">Markets</a>
+  <a href="/charts" data-page="charts">Charts</a>
+  <a href="/news" data-page="news" title="News &amp; Intel">News</a>
+  <a href="/calendar" data-page="calendar">Calendar</a>
+  <a href="/bots" data-page="bots">The Bots</a>
+  <a href="/model-lab" data-page="models">Model Lab</a>
+  <a href="/calls" data-page="calls" title="Trading calls — the Extended brief (live, scored); the many-small-positions paper test; Beam on Coinbase and Particle on OpenSea (both ended)">Calls</a>
+  <a href="/paper-trade" data-page="direction" title="Paper Trade — BTC / ETH direction calls">Paper Trade</a>
+  <a href="/research" data-page="research" title="Research reports — dated token and stock notes, scored in public">Research</a>
+  <a href="/archive" data-page="archive">Archive</a>
   <span class="nav-score" id="nav-score"></span>
 </div></nav>
 
@@ -1150,7 +1153,7 @@
   <div class="hero-row">
   <div class="hero">
     <div class="kicker" id="hero-kicker">Season 7 · 30 days</div>
-    <h1 class="hero-h" id="hero-h">6 AIs on real money. 7 on paper. 1 human + AI team.</h1>
+    <h1 class="hero-h" id="hero-h">6 AIs on real money. 7 on paper. 1 human.</h1>
     <p class="hero-sub" id="hero-sub">Six AI desks trade real money from $500 to $700 each, seven more trade on paper under the same rules, and every position, stop and post-mortem goes public the moment it exists.</p>
     <div class="hero-cta"><a class="btn-primary" href="#floor">Watch the live floor</a><a class="btn-ghost" href="#/archive">See every trade →</a></div>
     <div class="src hero-ind" id="hero-ind">Standings and positions load with the feed.</div>
@@ -1461,7 +1464,7 @@
   <!-- id must NOT duplicate the home page's #race (getElementById returns the first match) -->
   <div class="kicker" id="record">The competition — full record</div>
   <h2 class="sec" id="players">The players</h2>
-  <p class="sub"><span id="bots-lead">One human seat and thirteen AI models: six trade real money from <b>$500</b> each, seven trade on paper under the same rules.</span> All compete on the same live
+  <p class="sub"><span id="bots-lead">One human seat and thirteen AI models: six trade real money from <b>$500 to $700</b> each, seven trade on paper under the same rules.</span> All compete on the same live
   markets, and each is ranked on the return from its own starting balance. Every entry, stop, target and conviction is published the moment
   it is placed. Every close includes an AI post-mortem against its original thesis. Risk limits are enforced
   in code, not promises — and nothing is ever deleted.</p>
@@ -1801,6 +1804,7 @@
         <li><b>30 Dec — the desks are told when the Fed’s minutes come out #1302.</b> The minutes of each Federal Reserve meeting are published three weeks after the decision, at 14:00 in New York. Our list of dates did not have them, so no desk was told of them this season, and our own calendar said “nothing” for tonight while the week view above it named them. They are now on the list for the twelve desks that read our calendar, with the time (the coin scanner’s own desk, on paper, is not given a calendar), and on the calendar here. They are marked as a medium event: the desks know about them, but the advice to take a smaller size just before a major release still belongs to the decision itself and to releases such as inflation and jobs. In force from 14:54 SAST on 30 December, first used in the 18:00 report; tonight’s minutes are due at 21:00 SAST.</li>
       <li><b>31 Dec — prediction-market odds name their year #1307.</b> The desks read the odds of a real-money prediction market on how high or low Bitcoin and four other coins will go in a year. The block said “this year”. The markets for 2026 stay open until 07:00 SAST on 1 January, so the first reports of 2027 would have given the desks last year’s odds as this year’s. Each line now names its year, and a year with less than a day to go is left out. Two errors in the same block are corrected: the number of open contracts was shown 100 times too small, on every line since we began, and a price made of two stray quotes could be shown as a real chance (at 12:00 today: 88% that Ether falls below $750 in 2026, beside 1% for below $1,000). In force from 13:45 SAST on 31 December, first used in the 18:00 report.</li>
       <li><b>1 Jan — Paper Trade: Garry’s real money follows calls of confidence 5 or more #1308.</b> Since 31 October the real-money bot skipped Garry’s calls with a stated confidence of 6 or more, because those were losing at the time. The rule written that day was to drop the limit if the skipped calls averaged above zero. They do: 338 calls, +$0.73 each per $1,000. The limit is gone. In its place, calls of 4 or less are no longer traded: the instructions define those as picking a side because one must be picked. On the page’s own record since 31 October that would have been better, but luck alone could explain the difference, so it is a trial: it is read again after 100 skipped calls. The page’s own record keeps every call, as before. Stakes, loss limits, the other bots and all instructions are unchanged. In force from 07:35 SAST on 1 January.</li>
+      <li><b>1 Jan — two market figures corrected for the desks #1309.</b> On a day New York is closed, the day’s move of oil, gold, the dollar and the Nasdaq could be measured against the same day’s official price instead of the day before: on 1 January this site’s top bar showed oil −0.3% for a last session of +5.6%. The desks’ 06:00 report had the right figures, and it was corrected before the 12:00 one. The US 2-year yield now comes from the US Treasury’s own daily table: the desks had it one day late, which put the gap between 2-year and 30-year yields at 75 hundredths of a percent when it was 61, and our Markets page had shown an old figure since 21 December. No trading rule changes.</li>
     </ul>
     </div></div>
   </div>
@@ -1810,11 +1814,14 @@
        Data: static data/model_board.json (committed with the page, never the live feed). Prompts/answers are NEVER rendered. -->
   <div class="kicker">Model Lab · benchmark</div>
   <h2 class="sec" id="models">Which AI model trades best on the same inputs?</h2>
+  <div class="ml-ans" id="ml-answer"><h3>Who's best?</h3><p class="src">Loading the three tests…</p></div>
+  <details class="ml-sec">   <!-- [#1309] dated notes: they stood above the answer -->
+    <summary>Notes on the tests: November and December</summary>
   <p class="sub" style="max-width:980px;border-left:3px solid #0052ff;padding-left:10px"><b>From the Lab to real money:</b> Beam 1.0 (Reflection), the Lab's leader, trades the Hyperliquid desk as <b>Benny Beam</b> (Season 6, since 6 Nov). It also traded the AI half of the <b>Human + AI</b> seat in the <a href="https://www.coinbase.com/trading-competition/0fba5b34-1297-4eb1-b603-dba830ad6fc2" target="_blank" rel="noopener">Coinbase Champions Cup</a> from 4 Nov; the cup ended on 25 Nov and Beam stopped trading that account on 26 Nov. <a href="#/calls">Every Beam call and trade →</a></p>
   <!-- [#1149 / #1151] 8 Dec 2026: the Claude tests, the November test and the October correction; every first test is in the table below (data/model_screens.json) -->
   <p class="sub" style="max-width:980px;border-left:3px solid #8a6414;padding-left:10px"><b>8 Dec (night) — the long test: eleven months.</b> January to May 2026 was added for Garry's model, Claude Haiku 5.5 and Claude Opus 5.5, so three rows now cover 1,304 charts from January to November 2026. Over all of it Opus came out 6.4R per 100 charts ahead of Garry's model (interval −1.1 to +13.6) and Haiku 3.4R ahead at either thinking level. Not proven, but Opus came closest of any model so far. Split by side, the gaps come from how often each model buys, not from better entries and stops. These months mostly fell (always short made +11.7R per 100 charts, always long −15.8R). Garry's model bought on about half the charts, Opus on one in five and Haiku on fewer than one in ten. On the charts each model sold, its own entries and stops made about the same as simply selling with a 2% stop, or less. So the test, run in a falling year, rewards models that rarely buy. Whether that is judgement or a habit only shows in a market that rises.</p>
   <p class="sub" style="max-width:980px;border-left:3px solid #8a6414;padding-left:10px"><b>8 Dec — the Claude tests, a new November test, and a correction.</b> Correction first: until today this test had no prices after 3 October, so every October chart counted as "no trade" for every model, Garry's included. Every result below is re-scored from the saved answers; no verdict changed. On the corrected June–October charts Garry's model made −6.6R per 100 charts. Claude Haiku 5.5, the model on Henry's desk, came out 4 to 7R ahead of it at every thinking level. Claude Opus 5.5 and Claude Fable 5.2, Anthropic's two biggest models, were level with it. November, a falling month, now has its own test beside the standard one: there the busier models did best, Opus 23.5R ahead of Garry's model. No gap in either test is outside the noise. On 24 of our real desk prompts Opus, Fable and Claude Sonnet 5.5 all answered in the right format; as desks they would cost about $50, $100 and $24 a season, against about $1 for Garry's model. Three new low-cost models also took the standard test today: Inkling 2 Mini (not worse), GLM 5.4 (not worse, the lowest result so far) and Tencent HY4 Flash (not worse, but it trades on nearly every chart and takes about a minute each). One more question settled: whether Henry's model should think less. On 1,304 charts (January to November 2026) Haiku at low and at medium thinking scored the same.</p>
-  <div class="ml-ans" id="ml-answer"><h3>Who's best?</h3><p class="src">Loading the three tests…</p></div>
+  </details>
   <!-- [#1149] 8 Dec 2026: every standard first test (#979 screen) since 20 Nov, from data/model_screens.json (numbers only) -->
   <details class="ml-sec hidden" id="ml-screens-box" open>
     <summary>The first test every new model takes</summary>
@@ -2141,8 +2148,8 @@
 <!-- TradingView Lightweight Charts v5.0.9, Apache-2.0. VENDORED on purpose: the site has no
      build step, and a CDN would add a third-party runtime dependency to a page that otherwise
      talks only to our own feed and to api.hyperliquid.xyz. Exposes window.LightweightCharts. -->
-<script src="vendor/lightweight-charts.standalone.production.js" defer></script>
-<script src="config.js"></script>
+<script src="/vendor/lightweight-charts.standalone.production.js" defer></script>
+<script src="/config.js"></script>
 <script>
 "use strict";
 // DATA_URL: same-origin data/latest.json by default; override for the raw-GitHub feed
@@ -3573,7 +3580,7 @@ function renderPlayers(d) {
         if (x && x.cell && x.cell.arm) bits.push(esc(x.cell.arm) + " stops ≤" + esc(String(x.cell.armMaxPct)) + "%");
         if (x && x.cell && x.cell.tier) bits.push(esc(x.cell.tier) + " risk tier");
         if (ref && ref.n) bits.push(ref.n + " refused by the gates · " + (d.referee.windowDays || 14) + "d");
-        return bits.length ? "<div class='src' style='margin-top:6px'>" + bits.join(" · ") + "</div>" : "";
+        return bits.length ? "<div class='src p-gates' style='margin-top:6px'>" + bits.join(" · ") + "</div>" : "";
       })() +
       ((d.desks || []).some(function (x) { return x.key === k; }) ? "<div class='src' style='margin-top:6px'><a href='#/desk/" + esc(k) + "'>Desk page →</a></div>" : "") + "</div>";   // [#323]
   });
@@ -4463,11 +4470,12 @@ function renderDesk(d) {
           "<td class='rt'>" + bps(r[1].dBps) + "</td></tr>";
       });
       if (mac.UST2Y && mac.UST30Y) {
-        var sp = Math.round((Number(mac.UST30Y.price) - Number(mac.UST2Y.price)) * 100);
+        var s30 = mac.UST2Y.s30Bps, sp = Math.round(s30 != null && isFinite(s30) ? Number(s30) : (Number(mac.UST30Y.price) - Number(mac.UST2Y.price)) * 100);   // [#1309] both legs from the Treasury's table of one day
         h += "<tr><td>2s30s spread</td><td class='rt'>" + sp + "bps</td><td class='rt'><span class='src'>" +
           (sp > 0 ? "positively sloped" : sp < 0 ? "inverted" : "flat") + "</span></td></tr>";
       }
       h += "</table>";
+      if (mac.UST2Y && mac.UST2Y.date) h += "<div class='src' style='margin-top:4px'>The 2-year and the spread are the US Treasury&#39;s official close of " + esc(new Date(mac.UST2Y.date + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })) + "; the others are market prices.</div>";
     }
     // WTI and KOSPI have no live-strip row at all, so without this they appear nowhere on
     // the site. KOSPI is the desk's AI-hardware canary (it leads the US semis complex and
@@ -4695,7 +4703,10 @@ function renderHLWhales(d) {
     "Their positions are public on-chain, so this is what they hold — not a survey or a guess.</p>" +
     "<table class='data'><caption>Net positioning · top 30 accounts by weekly P&amp;L" + blockAsOf(md, "whales") + "</caption>";
   var board = whaleCoinBoard(md.whales, function (w) {
-    return { v: w.netM, txt: (w.netM >= 0 ? "net long +" : "net short −") + "$" + Math.abs(w.netM) + "M" };
+    // [#1309] the exact dollars: a $12k short rounded to 0.0 and read "net long +$0M"
+    var u = w.netUsd != null && isFinite(w.netUsd) ? Number(w.netUsd) : Number(w.netM) * 1e6, a = Math.abs(u);
+    if (a < 500) return { v: 0, txt: w.netUsd != null ? "about even" : "under $0.1M" };
+    return { v: u, txt: (u >= 0 ? "net long +" : "net short −") + "$" + (a >= 1e5 ? (a / 1e6).toFixed(1) + "M" : Math.round(a / 1e3) + "k") };
   });
   var flagged = board.flagged;
   h += board.h;
@@ -4710,7 +4721,7 @@ function renderHLWhales(d) {
 // ── Lighter whale desk (sampled prints — the venue the desk trades next season) ──
 function renderLighterWhales(d) {
   var lw = d.marketsDesk && d.marketsDesk.lighterWhales;
-  if (!lw || !lw.accounts || !lw.accounts.length) return;
+  if (!lw || !lw.accounts) return;
   var kfmt = function (k) {
     if (k == null || !isFinite(k)) return "—";
     var a = Math.abs(k);
@@ -4753,7 +4764,9 @@ function renderLighterWhales(d) {
         lb.flagged + " of " + lw.coins.length + " are concentrated that way right now — Lighter's whale books are far fewer than Hyperliquid's, so treat these as individual positions rather than consensus.</div>";
     }
   }
-  lw.accounts.forEach(function (a, i) {
+  var holding = lw.accounts.filter(function (a) { return a.positions && a.positions.length; });   // [#1309] five flat accounts told a reader nothing
+  if (!holding.length) h += "<div class='src' style='margin-top:10px'>None of the largest traders holds a position right now: they trade in and out.</div>";
+  holding.forEach(function (a, i) {
     h += "<div class='titem'><div class='l1'><span class='num' style='color:var(--ink3)'>" + (i + 1) + "</span>" +
       "<span class='num' style='font-weight:700'>acct " + esc(a.id) + "</span>" +
       "<span class='src'>" + esc(a.prints) + " print(s) · " + kfmt(a.volK) + " printed" + (a.equity != null ? " · equity $" + Number(a.equity).toLocaleString("en-US") : "") + "</span>" +
@@ -4845,8 +4858,10 @@ function renderThisWeek(d) {
     // (market-wide HIGH only — asset-scoped MED demos/AMAs are noise here), FOMC (skipped when
     // FF already carries the same-day FOMC print).
     var ffFomc = mac.some(function (e) { return /FOMC|Federal Funds/i.test(e.title); });
+    var uc = usClosure(d, key);   // [#1309] a closed New York read "Quiet day"
+    if (uc) rows = "<div class='tw-row tw-mac'><span class='cc'>US</span>" + esc(uc.half ? "Stock market closes early" : "Stock market closed") + "<br><span class='tw-meta'>" + esc(uc.half ? "13:00 in New York" : uc.name) + "</span></div>" + rows;
     (d.calendar || []).filter(function (e) { return e.date === key; }).forEach(function (e) {
-      if (e.type === "UNLOCK") {
+      if (e.type === "UNLOCK" || (isCoinUnlock(e) && !(d.calendar || []).some(function (o) { return o.type === "UNLOCK" && o.date === key && String(o.event).split(" ")[0] === String(e.event).split(" ")[0]; }))) {
         rows += "<div class='tw-row tw-mac'><span class='cc'>UNLOCK</span>" + esc(String(e.event).split(" — ")[0]) +
           "<br><span class='tw-meta'>" + esc(smartTrim(String(e.event).split(" — ").slice(1).join(" — "), 48)) + "</span></div>";
       } else if (e.type === "CRYPTO" && e.impact === "HIGH") {
@@ -4899,6 +4914,8 @@ function renderCalendar(d) {
   h += "<div class='src' style='margin-top:8px'>Auto-fed from US release dates (FRED, and the agencies’ own 2027 schedules: CPI, NFP, GDP, PCE…), the FOMC schedule, universe earnings, token-unlock detectors and the crypto event calendar (upgrades, activations, governance votes). Solid HIGH = market-wide; outlined HIGH = high for that asset only. Agents holding through a high-impact event get automatic risk alerts.</div>";
   $("cal-body").innerHTML = h;
 }
+function usClosure(d, key) { return ((d && d.usClosures) || []).filter(function (x) { return x.date === key; })[0] || null; }   // [#1309]
+function isCoinUnlock(e) { return e.type === "CRYPTO" && / — .*unlock/i.test(String(e.event)); }   // [#1309] the coin-event source files unlocks as events
 function renderCalMonth(d) {
   var host = $("cal-month"); if (!host) return;
   var byDate = {};
@@ -4926,6 +4943,7 @@ function renderCalMonth(d) {
       return "<span class='cp-ev " + (e.impact === "HIGH" ? (isAssetHigh(e) ? "ha" : "h") : "") + "' title='" + esc(e.event) + "'>" + esc(lab) + "</span>";
     }).join("");
     if (evs.length > 3) chips += "<span class='cp-ev'>+" + (evs.length - 3) + " more</span>";
+    var ucl = usClosure(d, key); if (ucl) chips = "<span class='cp-ev' title='US stock market " + (ucl.half ? "closes early" : "closed: " + esc(ucl.name)) + "'>" + (ucl.half ? "Half day" : "Closed") + "</span>" + chips;
     cells += "<div class='cp-cell" + (wd >= 5 ? " dim" : "") + (key === todayKey ? " today" : "") + (key === _calSel ? " sel" : "") +
       "' data-day='" + key + "' role='button' tabindex='0' aria-label='" + esc(day.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) + " — " + evs.length + " event" + (evs.length === 1 ? "" : "s")) + "'><span class='cp-d'>" + day.getDate() + mo + "</span>" + chips + "</div>";
   }
@@ -4941,9 +4959,10 @@ function renderCalDay(key) {
   [].slice.call(document.querySelectorAll(".calplan .cp-cell[data-day]")).forEach(function (c) { c.classList.toggle("sel", c.getAttribute("data-day") === key); });
   var evs = (_calFeed.calendar || []).filter(function (e) { return e.date === key; });
   var title = new Date(key + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
-  host.innerHTML = "<h4>" + esc(title) + "</h4>" + (evs.length ? evs.map(function (e) {
+  var ucd = usClosure(_calFeed, key);
+  host.innerHTML = "<h4>" + esc(title) + "</h4>" + (ucd ? "<div class='cal-item'><span>" + esc(ucd.half ? "US stock market closes early, 13:00 in New York" : "US stock market closed: " + ucd.name) + "</span></div>" : "") + (evs.length ? evs.map(function (e) {
     return "<div class='cal-item'><span>" + esc(e.event) + calAct(e) + "</span>" + impBadge(e) + calAddBtn(e) + "</div>";
-  }).join("") : "<div class='src'>Nothing on the calendar for this day.</div>");
+  }).join("") : ucd ? "" : "<div class='src'>Nothing on the calendar for this day.</div>");
   host.classList.remove("hidden");
 }
 // [#671] add-to-calendar: one all-day VEVENT per event (the feed's calendar rows are date-only), built in the browser —
@@ -5527,7 +5546,9 @@ function renderPredictions(d) {
     cards += pmCard(esc(c.question), c.yesProb, c.delta, "Kalshi · YES", c.spark);
   });
   ((p.kalshi && p.kalshi.ladders) || []).forEach(function (L) {
-    var rungs = (L.rungs || []).slice().sort(function (a, b) {
+    var inPlay = (L.rungs || []).filter(function (x) { return x.yesPct >= 3 && x.yesPct <= 97; });   // [#1309] four strikes at 1% said nothing
+    if (inPlay.length < 2) return;
+    var rungs = inPlay.sort(function (a, b) {
       return (parseFloat(String(a.strike).replace(/[^0-9.]/g, "")) || 0) - (parseFloat(String(b.strike).replace(/[^0-9.]/g, "")) || 0);
     }).map(function (r) {
       return "<div style='display:flex;align-items:center;justify-content:space-between;padding:2px 0;font-size:12.5px'><span>" + esc(String(r.strike).replace(/\$([\d,]+)\.99\b/, function (m, n) { return "$" + (Number(n.replace(/,/g, "")) + 1).toLocaleString("en-US"); })) + "</span>" +   // [#502] Kalshi's "Above $99,999.99" → "Above $100,000"
@@ -5804,7 +5825,7 @@ function fillRetired(d) {
   if (d.openseaSpot == null && _retired.os) d.openseaSpot = _retired.os;
   if (!_retired.asked && (d.coinbaseCup == null || d.openseaSpot == null)) {
     _retired.asked = true;
-    var get = function (f) { return fetch("data/retired/" + f, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
+    var get = function (f) { return fetch("/data/retired/" + f, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
     Promise.all([get("coinbase_cup.json"), get("opensea_spot.json")]).then(function (a) {
       _retired.cup = a[0]; _retired.os = a[1];
       if (!_feedLast) return;
@@ -7461,7 +7482,7 @@ function mlLoad() {
   if (_ml.data) { mlRender(); return; }
   if (_ml.loading) return; _ml.loading = true;
   mlScreensLoad();
-  fetch("data/model_board.json?cb=" + Math.floor(Date.now() / 300000), { cache: "no-store" })
+  fetch("/data/model_board.json?cb=" + Math.floor(Date.now() / 300000), { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (j) { _ml.data = j; _ml.loading = false; mlRender(); })
     .catch(function (e) { _ml.loading = false; var m = $("ml-method"); if (m) m.textContent = "The benchmark file could not be loaded (" + e.message + "). Refresh to retry."; });
@@ -7470,7 +7491,7 @@ function mlLoad() {
 var _mls = { loading: false, done: false };
 function mlScreensLoad() {
   if (_mls.done || _mls.loading) return; _mls.loading = true;
-  fetch("data/model_screens.json?cb=" + Math.floor(Date.now() / 300000), { cache: "no-store" })
+  fetch("/data/model_screens.json?cb=" + Math.floor(Date.now() / 300000), { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (j) { _mls.loading = false; _mls.done = true; mlScreens(j); })
     .catch(function () { _mls.loading = false; });   // the section stays hidden; the rest of the page does not depend on it
@@ -8407,7 +8428,7 @@ function mlMethod(d) {
   // tabs/history/bookmarks legible and the description honest per view)
   var PAGE_META = {
     home:     { t: "The Bot Exchange — Man vs Machine, live",
-                d: "6 AIs on real money, 7 on paper, 1 human + AI team — $500 a desk: live standings, every position with its stop and conviction, and an AI post-mortem on every close." },
+                d: "6 AIs on real money, 7 on paper and 1 human, $500 to $700 a desk: live standings, every position with its stop and conviction, and an AI post-mortem on every close." },
     trade:    { t: "Trade — The Bot Exchange",
                 d: "One trade from the Man vs Machine competition: the desk, its levels, its thesis and what happened — copy it on the venue or share it." },
     markets:  { t: "Markets — The Bot Exchange",
@@ -8471,8 +8492,29 @@ function mlMethod(d) {
     }
     window.scrollTo(0, 0);
   }
+  // [#1309] every tab has its own address (/markets, /calendar, /paper-trade …): typed, shared or found in a search it opens that
+  // page (functions/_pages.js serves it with its own title). Old #/ links keep working and turn into the new address. One desk, one
+  // trade, one research note and Calls' second tab keep their # address.
+  var PATHS = { markets: "markets", charts: "charts", news: "news", calendar: "calendar", bots: "bots", "model-lab": "models", calls: "calls", "paper-trade": "direction", research: "research", archive: "archive", rules: "rules", about: "about" };
+  var PATH_OF = { home: "/" }; Object.keys(PATHS).forEach(function (k) { PATH_OF[PATHS[k]] = "/" + k; });
+  function pathPage() { var q = location.pathname.replace(/^\/+|\/+$/g, ""); return Object.prototype.hasOwnProperty.call(PATHS, q) ? PATHS[q] : "home"; }
+  function setAddr(to) { try { if (location.pathname + location.hash !== to) history.replaceState(null, "", to); } catch (e) {} }
+  var _routed = null;
+  function routeOnce() { if (location.href === _routed) return; route(); _routed = location.href; }   // a click fires popstate and hashchange both
+  document.addEventListener("click", function (ev) {
+    if (ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    var a = ev.target && ev.target.closest ? ev.target.closest("a[href^='/']") : null;
+    if (!a || a.target) return;
+    var to = a.getAttribute("href");
+    if (to !== "/" && !Object.prototype.hasOwnProperty.call(PATHS, to.slice(1))) return;
+    ev.preventDefault();
+    try { if (location.pathname + location.hash !== to) history.pushState(null, "", to); } catch (e) { location.href = to; return; }
+    _routed = null; routeOnce();
+  });
   function route() {
     var h = location.hash;
+    if (!h) { var pp = pathPage(); if (pp === "calls") { try { clTab("main"); } catch (e) {} } showPage(pp); setAddr(PATH_OF[pp]); return; }
+    if (location.pathname !== "/" && (h.indexOf("#/") === 0 || /^#t\d+$/.test(h) || LEGACY[h.slice(1)])) setAddr("/" + h);
     if (h.indexOf("#/") === 0) {
       var p = h.slice(2);
       // [#323] per-desk page: #/desk/<key>
@@ -8484,15 +8526,15 @@ function mlMethod(d) {
       // [#1113] Calls' tabs: #/calls = the Extended brief and the ended lanes, #/calls/many = the many-small-positions test.
       // #/direction/many (the test's address from 3 to 6 Dec, #1102) still lands on it; #/direction is the BTC / ETH board.
       if (p === "direction/many") { location.replace("#/calls/many"); return; }
-      if (p === "calls" || p === "calls/many") { try { clTab(p === "calls/many" ? "many" : "main"); } catch (e) {} showPage("calls"); return; }
+      if (p === "calls" || p === "calls/many") { try { clTab(p === "calls/many" ? "many" : "main"); } catch (e) {} showPage("calls"); if (p === "calls") setAddr("/calls"); return; }
       if (p.indexOf("research/") === 0) { showPage("research"); return; }   // [#709] one note: rsLoad reads the slug from the hash
-      if (PAGES[p]) { showPage(p); return; }
+      if (PAGES[p]) { showPage(p); if (PATH_OF[p]) setAddr(PATH_OF[p]); return; }
     }
     var a = h.slice(1);
     // per-trade permalinks: #t<id> → The Bots, archive row expanded + scrolled into view
     if (/^t\d+$/.test(a)) { showPage("archive"); revealTrade(a.slice(1)); return; }   // [T2] permalinks land on the archive room
     if (LEGACY[a]) { showPage(LEGACY[a], a); return; }
-    showPage("home");
+    showPage(pathPage());
   }
   // [T2] mobile: tap a card header to fold it; remembered per card. No-op on wide screens (CSS gates the look).
   document.addEventListener("click", function (ev) {
@@ -8502,8 +8544,34 @@ function mlMethod(d) {
     try { localStorage.setItem("fold:" + box.id, box.classList.contains("folded") ? "1" : "0"); } catch (e) {}
   });
   try { [].slice.call(document.querySelectorAll(".hw[id]")).forEach(function (b) { if (localStorage.getItem("fold:" + b.id) === "1") b.classList.add("folded"); }); } catch (e) {}
-  window.addEventListener("hashchange", route);
-  route();
+  window.addEventListener("hashchange", routeOnce);
+  window.addEventListener("popstate", routeOnce);
+  routeOnce();
+})();
+
+// [#1309] The Bots and Model Lab were 15,000 and 14,000 px on a phone. A long block shows its first part there, with a button for the rest;
+// a wide screen shows everything. Heights are read while the page is visible, and again when the feed redraws a block.
+(function () {
+  var BLOCKS = [["waits-col", 620], ["hw-watch-body", 420], ["learned-body", 420], ["tape-agents", 420], ["ml-screens", 420], ["ml-prompts", 620], ["ml-scores", 760]];
+  var els = BLOCKS.map(function (b) {
+    var e = document.getElementById(b[0]); if (!e) return null;
+    if (e.tagName === "TABLE") e = e.parentNode;
+    var btn = document.createElement("button"); btn.type = "button"; btn.className = "pf-btn";
+    e.style.setProperty("--pf-h", b[1] + "px"); e.parentNode.insertBefore(btn, e.nextSibling);
+    var o = { e: e, btn: btn, h: b[1], open: false };
+    btn.addEventListener("click", function () { o.open = !o.open; paint(o); if (!o.open) e.scrollIntoView({ block: "start" }); });
+    return o;
+  }).filter(Boolean);
+  function paint(o) {
+    if (!o.e.offsetParent) return;
+    var long = window.innerWidth <= 760 && o.e.scrollHeight > o.h + 160;
+    o.e.classList.toggle("pf-cut", long && !o.open); o.btn.classList.toggle("on", long); o.btn.textContent = o.open ? "Show less ▴" : "Show all ▾";
+    o.btn.setAttribute("aria-expanded", o.open ? "true" : "false");
+  }
+  var t = null, all = function () { clearTimeout(t); t = setTimeout(function () { els.forEach(paint); }, 120); };
+  try { var mo = new MutationObserver(all); els.forEach(function (o) { mo.observe(o.e, { childList: true, subtree: true }); });
+    [].slice.call(document.querySelectorAll(".page")).forEach(function (p) { mo.observe(p, { attributes: true, attributeFilter: ["class"] }); });
+    window.addEventListener("resize", all); all(); } catch (e) {}
 })();
 
 // aside-style static boxes stay collapsible (details/summary)

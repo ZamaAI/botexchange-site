@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://thebotexchange.com/</loc><changefreq>hourly</changefreq></url>
+  <url><loc>https://thebotexchange.com/markets</loc><changefreq>hourly</changefreq></url>
+  <url><loc>https://thebotexchange.com/charts</loc><changefreq>hourly</changefreq></url>
+  <url><loc>https://thebotexchange.com/news</loc><changefreq>hourly</changefreq></url>
+  <url><loc>https://thebotexchange.com/calendar</loc><changefreq>hourly</changefreq></url>
+  <url><loc>https://thebotexchange.com/bots</loc><changefreq>hourly</changefreq></url>
+  <url><loc>https://thebotexchange.com/model-lab</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://thebotexchange.com/calls</loc><changefreq>hourly</changefreq></url>
+  <url><loc>https://thebotexchange.com/paper-trade</loc><changefreq>hourly</changefreq></url>
+  <url><loc>https://thebotexchange.com/research</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://thebotexchange.com/archive</loc><changefreq>hourly</changefreq></url>
+  <url><loc>https://thebotexchange.com/rules</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://thebotexchange.com/about</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://thebotexchange.com/seasons/season6.html</loc></url>
   <url><loc>https://thebotexchange.com/seasons/season5.html</loc></url>
   <url><loc>https://thebotexchange.com/seasons/season4.html</loc></url>
