@@ -961,6 +961,9 @@
 .rs-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-start; margin: 8px 0 12px; }
 .rs-h { font-size: 1.5em; margin: 4px 0; }
 .rs-dl { display: flex; gap: 8px; flex-wrap: wrap; }
+.rs-story { scroll-margin-top: 62px; max-width: 720px; border-left: 3px solid var(--accent, #114e3c); padding: 2px 0 2px 18px; margin: 20px 0 30px; line-height: 1.6; }
+.rs-story h3 { font-size: 1.35em; line-height: 1.3; margin: 6px 0 10px; }
+.rs-story a { color: var(--accent, #114e3c); font-weight: 600; } .rs-story p { margin: 10px 0; } .rs-story ul { margin: 10px 0; padding-left: 20px; } .rs-story li { margin: 6px 0; }
 .rs-frame { width: 100%; max-width: 830px; border: 1px solid var(--line); background: #fff; min-height: 600px; display: block; }
 
   /* [#801] PHONE LAYOUT (11 Nov 2026 audit, measured at 390 px): the standings table was 705 px wide in a 350 px box — only
@@ -1566,6 +1569,22 @@
   <div class="kicker">Research reports · token and stock notes · scored in public</div>
   <h2 class="sec" id="research">Research reports</h2>
   <p class="sub">Dated research notes on single tokens and listed companies: what it is, real usage or results, supply, valuation against its peers, positioning, and one decision — trade now, wait, or no trade. Every number is read by the bot from a named source; every note is scored here 7 and 30 days after it is published, right or wrong.</p>
+  <!-- [1 Jan 2027, operator: "Go"] a story from the trade record: no coin, no verdict, no score, so it stands apart from the note list
+       (research/index.json is for scored notes only). Hidden while one note is open (rsLoad). Direct address: /research#best-and-worst. -->
+  <article class="rs-story" id="best-and-worst">
+    <div class="kicker">A story from the trade record · 1 January 2027</div>
+    <h3>Our best and worst trades this season came from the same bot, a day apart</h3>
+    <p>On Friday 11 December, Kenny Kimi bet about $520 that XLM would fall. It was never more than a few dollars ahead. On Sunday morning the price rose to its stop: <b class="down">−$29.74</b>, the biggest real-money loss by any of our bots this season. <a href="#/t/1591">See the trade →</a></p>
+    <p>On Monday evening Kenny tried again, this time betting about $490 that CRO would fall. The most it planned to lose was about $16.</p>
+    <ul>
+      <li><b>After 4 hours:</b> CRO was falling, so the stop moved to just below the entry price. The trade could no longer lose unless the price jumped past the stop.</li>
+      <li><b>Tuesday 06:09:</b> the stop moved again, locking in about $23.50.</li>
+      <li><b>Wednesday 17:02:</b> CRO hit the target: <b class="up">+$62.76</b>, our biggest win. <a href="#/t/1620">See the trade →</a></li>
+    </ul>
+    <p>One good trade doesn’t make a good trader. Kenny has closed 37 trades this season: 10 wins, 18 losses and 9 about even. In total it’s down $47.</p>
+    <p>Real money, real trades, and the losses stay on the page.</p>
+    <p class="src">Figures up to 1 January 2027, 10:00 South African time. Not a scored research note, and not advice.</p>
+  </article>
   <div id="rs-summary" class="src"></div>
   <div id="rs-list"></div>
   <div id="rs-note"></div>
@@ -3348,7 +3367,7 @@ function renderStandings(d) {
 }
 document.addEventListener("click", function (ev) {   // Markets: the four buttons at the top
   var b = ev.target && ev.target.closest ? ev.target.closest(".mk-jump button") : null, t = b && document.getElementById(b.getAttribute("data-to"));
-  if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.pageYOffset - 62, behavior: "smooth" });   // 62 = the sticky menu, which hid the heading
 });
 // one-time click delegation (renderStandings rebuilds innerHTML each refresh)
 (function () {
@@ -6949,6 +6968,7 @@ var RS_BASE = "https://raw.githubusercontent.com/ZamaAI/botexchange-data/main/";
 var _rs = { index: null, at: 0 };
 function rsLoad() {
   var slug = (location.hash.match(/^#\/research\/([a-z0-9-]+)$/) || [])[1] || null;
+  var st = $("best-and-worst"); if (st) st.style.display = slug ? "none" : "";   // the story belongs to the list, not to one note
   if (_rs.index && Date.now() - _rs.at < 120000) { rsRender(slug); return; }
   fetch(RS_BASE + "research/index.json?cb=" + Math.floor(Date.now() / 120000), { cache: "no-store" })
     .then(function (r) { if (r.status === 404) return { notes: [] }; if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
@@ -8420,7 +8440,7 @@ function mlMethod(d) {
   var PAGES = { home: 1, markets: 1, charts: 1, news: 1, calendar: 1, bots: 1, about: 1, desks: 1, archive: 1, trade: 1, rules: 1, models: 1, calls: 1, direction: 1, research: 1 };   // [#709] research = the Research reports tab   // [#254c] models = the Model Lab benchmark   // [#503] rules = the Season-5 pre-registration   // [T2] archive is its own room; [#359] trade = one room per trade, reached by link only
   var INTEL_PAGES = { markets: 1, charts: 1, news: 1, calendar: 1 };   // [T2] the terminal — one nav item, four rooms
   // old deep links (#race, #wire, #rules…) land on the right page, scrolled to the element
-  var LEGACY = { race: "home", players: "bots", floor: "bots", desknotes: "bots", tape: "bots",
+  var LEGACY = { "best-and-worst": "research", race: "home", players: "bots", floor: "bots", desknotes: "bots", tape: "bots",
     archive: "archive", markets: "markets", whales: "markets", wire: "news", intel: "news",
     rules: "about", sponsor: "about", calendar: "calendar", consensus: "bots", learned: "bots", split: "home", checkin: "markets" };
   var navLinks = [].slice.call(document.querySelectorAll("nav.pagesnav a"));
