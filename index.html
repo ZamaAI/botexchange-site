@@ -1824,6 +1824,7 @@
       <li><b>31 Dec — prediction-market odds name their year #1307.</b> The desks read the odds of a real-money prediction market on how high or low Bitcoin and four other coins will go in a year. The block said “this year”. The markets for 2026 stay open until 07:00 SAST on 1 January, so the first reports of 2027 would have given the desks last year’s odds as this year’s. Each line now names its year, and a year with less than a day to go is left out. Two errors in the same block are corrected: the number of open contracts was shown 100 times too small, on every line since we began, and a price made of two stray quotes could be shown as a real chance (at 12:00 today: 88% that Ether falls below $750 in 2026, beside 1% for below $1,000). In force from 13:45 SAST on 31 December, first used in the 18:00 report.</li>
       <li><b>1 Jan — Paper Trade: Garry’s real money follows calls of confidence 5 or more #1308.</b> Since 31 October the real-money bot skipped Garry’s calls with a stated confidence of 6 or more, because those were losing at the time. The rule written that day was to drop the limit if the skipped calls averaged above zero. They do: 338 calls, +$0.73 each per $1,000. The limit is gone. In its place, calls of 4 or less are no longer traded: the instructions define those as picking a side because one must be picked. On the page’s own record since 31 October that would have been better, but luck alone could explain the difference, so it is a trial: it is read again after 100 skipped calls. The page’s own record keeps every call, as before. Stakes, loss limits, the other bots and all instructions are unchanged. In force from 07:35 SAST on 1 January.</li>
       <li><b>1 Jan — two market figures corrected for the desks #1309.</b> On a day New York is closed, the day’s move of oil, gold, the dollar and the Nasdaq could be measured against the same day’s official price instead of the day before: on 1 January this site’s top bar showed oil −0.3% for a last session of +5.6%. The desks’ 06:00 report had the right figures, and it was corrected before the 12:00 one. The US 2-year yield now comes from the US Treasury’s own daily table: the desks had it one day late, which put the gap between 2-year and 30-year yields at 75 hundredths of a percent when it was 61, and our Markets page had shown an old figure since 21 December. No trading rule changes.</li>
+      <li><b>2 Jan — what the desks read on days when markets are closed, and three smaller corrections #1310.</b> The US strikes on Iran came while the exchanges were shut. The desks’ market table gave oil at $80.64 without saying that this was Thursday’s closing price; it was trading at about $86 by 06:00, a figure they had elsewhere in the same report. Each price in that table now names the day it is from when its market is closed, and one line says what oil, the two US indices and gold have done since. The Markets page shows the same. Also corrected: when one exchange does not answer, a large coin’s price range is now read from another (the 03:00 scan had Bitcoin’s low at $46,713, the real one was $46,411); articles from 2024 and 2025 that one news site keeps at the foot of its page no longer reach the desks as news (since at least 4 October, up to three of its twelve headlines per report). No trading rule changes. In force from 11:10 SAST on 2 January, first used in the 12:00 report.</li>
     </ul>
     </div></div>
   </div>
@@ -2437,7 +2438,7 @@ function fetchMacroStrip() {
       });
       var order = Object.keys(MACRO_SYMS);
       out.sort(function (a, b) { return order.indexOf(a.sym) - order.indexOf(b.sym); });
-      if (out.length) { _macroStrip = out; renderStrip(_lastStripMkt); }
+      if (out.length) { _macroStrip = out; renderStrip(_lastStripMkt); paintSince(); }
     }).catch(function () {});
 }
 
@@ -4397,6 +4398,36 @@ function blockAsOf(md, key) {
   return " · <span class='src' title='" + esc(t.toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Africa/Johannesburg" })) + " SAST'>as of " + hm + (age ? " (" + age + ")" : "") + (carried ? " · carried" : "") + "</span>";
 }
 function macroAsOf(md) { return blockAsOf(md, "macro"); }
+// [#1310] 2 Jan 2027: the board said "oil 80.64, as of 06:02" on a Saturday. That was Thursday's close; oil trades round the clock on Hyperliquid and stood
+// at $86. A price whose market was shut when the feed read it now names its day, and a small table gives the live move since the close.
+function closeDay(md, r) {   // "Thu 31 Dec", or "" while that market was trading
+  var read = md && ((md.asOf && md.asOf.macro) || md.at);
+  if (!r || !r.at || !r.sess || !read || new Date(read) - new Date(r.at) <= 2 * 3600e3) return "";
+  return new Date(r.sess + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).replace(",", "");
+}
+function boardDay(md, rows) {   // the one day most rows share, when every row is a close
+  var n = {}, best = ""; for (var i = 0; i < rows.length; i++) { var d = closeDay(md, rows[i]); if (!d) return ""; n[d] = (n[d] || 0) + 1; if (!best || n[d] > n[best]) best = d; }
+  return best;
+}
+var SINCE_ROWS = [["WTI", "CL", "WTI crude", "$"], ["SPX", "SP500", "S&P 500", ""], ["NASDAQ", "XYZ100", "Nasdaq", ""], ["GOLD", "GOLD", "Gold", "$"]];
+function sinceTable(c) {
+  if (!c || !c.at || !c.perps || Date.now() - new Date(c.at) <= 2 * 3600e3) return "";
+  var rows = SINCE_ROWS.filter(function (r) { return c.perps[r[0]] && c.perps[r[0]].base > 0; }); if (!rows.length) return "";
+  var t = new Date(c.at), z = "Africa/Johannesburg";
+  return "<table class='data'><caption>Since the close · live</caption>" + rows.map(function (r) {
+    var q = c.perps[r[0]]; return "<tr data-since='" + r[1] + "' data-base='" + Number(q.base) + "' data-d='" + r[3] + "' data-now='" + Number(q.now) + "'><td>" + esc(r[2]) + "</td><td class='rt'></td><td class='rt'></td></tr>";
+  }).join("") + "</table><div class='src' style='margin:-10px 0 16px'>Futures have been closed since " + esc(t.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: z }).replace(",", "") + ", " + t.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: z })) +
+    " SAST. These trade round the clock on Hyperliquid; each is measured against its own price there at that minute.</div>";
+}
+function paintSince() {   // the live Hyperliquid price when the browser has it, else the one of the feed
+  document.querySelectorAll("tr[data-since]").forEach(function (tr) {
+    var sym = tr.getAttribute("data-since"), base = Number(tr.getAttribute("data-base")), live = _macroStrip.filter(function (p) { return p.sym === sym; })[0];
+    var now = live ? live.price : Number(tr.getAttribute("data-now")), ch = 100 * (now / base - 1), td = tr.children;
+    if (!(now > 0)) return;
+    td[1].textContent = tr.getAttribute("data-d") + now.toLocaleString("en-US", now < 1000 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { maximumFractionDigits: 0 });
+    td[2].textContent = pct(ch, 1); td[2].className = "rt " + cls(ch);
+  });
+}
 function bps(v) { return v == null || !isFinite(v) ? "—" : (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(1) + "bps"; }
 
 // [#198] BotExchange Risk Index — rendered on the HOME page with weight, [#199] directly
@@ -4483,7 +4514,9 @@ function renderDesk(d) {
     var curve = [["2Y", mac.UST2Y], ["5Y", mac.UST5Y], ["10Y", mac.US10Y], ["30Y", mac.UST30Y]]
       .filter(function (r) { return r[1] && isFinite(Number(r[1].price)); });
     if (curve.length) {
-      h += "<table class='data'><caption>US Treasury curve" + macroAsOf(md) + "</caption>";
+      var cDay = boardDay(md, curve.slice(mac.UST2Y && mac.UST2Y.date ? 1 : 0).map(function (r) { return r[1]; }));
+      h += sinceTable(mac.closed);
+      h += "<table class='data'><caption>US Treasury curve" + (cDay ? " · <span class='src'>close of " + esc(cDay) + "</span>" : macroAsOf(md)) + "</caption>";
       curve.forEach(function (r) {
         h += "<tr><td>US " + r[0] + "</td><td class='rt'>" + Number(r[1].price).toFixed(3) + "%</td>" +
           "<td class='rt'>" + bps(r[1].dBps) + "</td></tr>";
@@ -4502,9 +4535,11 @@ function renderDesk(d) {
     var board = [["WTI crude", mac.WTI, 2], ["S&P 500", mac.SPX, 2], ["Nasdaq", mac.NASDAQ, 1], ["KOSPI (Korea)", mac.KOSPI, 2]]
       .filter(function (r) { return r[1] && isFinite(Number(r[1].price)); });
     if (board.length) {
-      h += "<table class='data'><caption>Macro board" + macroAsOf(md) + "</caption>";
+      var bDay = boardDay(md, board.map(function (r) { return r[1]; }));
+      h += "<table class='data'><caption>Macro board" + (bDay ? " · <span class='src'>close of " + esc(bDay) + "</span>" : macroAsOf(md)) + "</caption>";
       board.forEach(function (r) {
-        h += "<tr><td>" + esc(r[0]) + "</td>" +
+        var own = closeDay(md, r[1]); if (own === bDay) own = "";
+        h += "<tr><td>" + esc(r[0]) + (own ? "<span class='src' style='display:block'>close of " + esc(own) + "</span>" : "") + "</td>" +
           "<td class='rt'>" + Number(r[1].price).toLocaleString("en-US", { maximumFractionDigits: r[2] }) + "</td>" +
           "<td class='rt " + cls(r[1].d) + "'>" + pct(r[1].d, 1) + "</td>" +
           "<td class='rt'><span class='src'>" + pct(r[1].m, 1) + " M · " + pct(r[1].ytd, 1) + " YTD</span></td></tr>";
@@ -4621,7 +4656,7 @@ function renderDesk(d) {
     h += "<div class='src' style='margin:-10px 0 16px'>Positioning, funding and crowding are the same reads the agents get — a crowded side is fuel for the move against it, not confirmation. Dollar liquidity is the Fed's balance sheet minus the Treasury's cash account and reverse repo — the money actually loose in markets; draining is a headwind for risk assets, adding is a tailwind. It is context the agents read, not a rule that blocks a trade.</div>";
     h += "</div>";
   }
-  $("desk").innerHTML = hNow; if ($("desk-pos")) $("desk-pos").innerHTML = h; if ($("desk-etf")) $("desk-etf").innerHTML = hEtf;
+  $("desk").innerHTML = hNow; paintSince(); if ($("desk-pos")) $("desk-pos").innerHTML = h; if ($("desk-etf")) $("desk-etf").innerHTML = hEtf;
   // stocks: live HL xyz marks, client-side (free, CORS-open) — indices/macro live in the top strip
   fetch("https://api.hyperliquid.xyz/info", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "metaAndAssetCtxs", dex: "xyz" }) })
     .then(function (r) { return r.json(); })
