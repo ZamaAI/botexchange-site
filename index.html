@@ -1826,6 +1826,7 @@
       <li><b>1 Jan — Paper Trade: Garry’s real money follows calls of confidence 5 or more #1308.</b> Since 31 October the real-money bot skipped Garry’s calls with a stated confidence of 6 or more, because those were losing at the time. The rule written that day was to drop the limit if the skipped calls averaged above zero. They do: 338 calls, +$0.73 each per $1,000. The limit is gone. In its place, calls of 4 or less are no longer traded: the instructions define those as picking a side because one must be picked. On the page’s own record since 31 October that would have been better, but luck alone could explain the difference, so it is a trial: it is read again after 100 skipped calls. The page’s own record keeps every call, as before. Stakes, loss limits, the other bots and all instructions are unchanged. In force from 07:35 SAST on 1 January.</li>
       <li><b>1 Jan — two market figures corrected for the desks #1309.</b> On a day New York is closed, the day’s move of oil, gold, the dollar and the Nasdaq could be measured against the same day’s official price instead of the day before: on 1 January this site’s top bar showed oil −0.3% for a last session of +5.6%. The desks’ 06:00 report had the right figures, and it was corrected before the 12:00 one. The US 2-year yield now comes from the US Treasury’s own daily table: the desks had it one day late, which put the gap between 2-year and 30-year yields at 75 hundredths of a percent when it was 61, and our Markets page had shown an old figure since 21 December. No trading rule changes.</li>
       <li><b>2 Jan — what the desks read on days when markets are closed, and three smaller corrections #1310.</b> The US strikes on Iran came while the exchanges were shut. The desks’ market table gave oil at $80.64 without saying that this was Thursday’s closing price; it was trading at about $86 by 06:00, a figure they had elsewhere in the same report. Each price in that table now names the day it is from when its market is closed, and one line says what oil, the two US indices and gold have done since. The Markets page shows the same. Also corrected: when one exchange does not answer, a large coin’s price range is now read from another (the 03:00 scan had Bitcoin’s low at $46,713, the real one was $46,411); articles from 2024 and 2025 that one news site keeps at the foot of its page no longer reach the desks as news (since at least 4 October, up to three of its twelve headlines per report). No trading rule changes. In force from 11:10 SAST on 2 January, first used in the 12:00 report.</li>
+      <li><b>2 Jan — the desks get the forecast and the result of US releases, and the coin scanner gets the calendar #1311.</b> Until now a desk saw that US inflation or jobs figures were due, and at what time, but not what was expected, nor the result: on four of the eleven release days since 4 October the evening report had no figure, and still listed the release as coming. Each US release on the desks’ calendar now carries its forecast, then its result beside the forecast and the figure before, and stays for a day. Quinn Qwen, whose picks come from the coin scanner, reads the same calendar for the first time. The Calendar and Markets pages show the same figures. No trading rule changes. In force from 14:21 SAST on 2 January.</li>
     </ul>
     </div></div>
   </div>
@@ -3121,7 +3122,11 @@ function renderTrend(d) {
   var b = t.brief || {};
   var pc = function (v) { if (v == null) return "—"; var a = Math.abs(v); return "<span class='" + (v > 0 ? "up" : v < 0 ? "down" : "") + "'>" + (v > 0 ? "+" : v < 0 ? "−" : "") + (a >= 10 ? a.toFixed(0) : a.toFixed(1)) + "%</span>"; };
   var px = function (v) { return v == null ? "—" : "$" + (v >= 1000 ? Math.round(v).toLocaleString("en-US") : v >= 1 ? Number(v).toFixed(2) : Number(v).toPrecision(3)); };
-  var lines = [["Trend", b.market], ["Positioning", b.crowd], ["Next", b.next], ["The desks", b.desks]].filter(function (x) { return x[1]; });
+  // [#1311] the next big US release with its forecast, and the last one (a day at most) with its result
+  var usHi = (d.calendar || []).filter(function (e) { return e.us && e.impact === "HIGH" && /^\d{4}-\d{2}-\d{2}$/.test(e.date); }).sort(function (x, y) { return x.date < y.date ? -1 : 1; });
+  var usNext = usHi.filter(function (e) { return e.us.state === "ahead"; })[0], usOut = usHi.filter(function (e) { return e.us.state === "out" && e.us.sast && Date.now() - new Date(e.date + "T" + e.us.sast + ":00+02:00") < 24 * 3600e3; });
+  var usDay = function (e) { return new Date(e.date + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).replace(",", ""); };
+  var lines = [["Trend", b.market], ["Positioning", b.crowd], ["Just out", usOut.map(function (e) { return e.event + " (" + usDay(e) + ", " + e.us.sast + " SAST): " + e.us.text; }).join(" | ")], ["Next", b.next && usNext ? b.next + (b.next.indexOf(usNext.event) >= 0 ? " Forecast: " : " " + usNext.event + ", " + usDay(usNext) + ", forecast: ") + usNext.us.text + "." : b.next], ["The desks", b.desks]].filter(function (x) { return x[1]; });
   if ($("mn-brief")) $("mn-brief").innerHTML = lines.map(function (x) { return "<div class='mn-line'><b>" + x[0] + "</b><span>" + esc(x[1]) + "</span></div>"; }).join("");
   var ma = function (r, k) { var s = r.side && r.side[k], n = k.slice(1); return s ? "<span class='" + (s === "above" ? "up" : "down") + "' title='" + s + " its " + n + "-day average (" + px(r.ma[k]) + ")'>" + (s === "above" ? "▲" : "▼") + "</span>" : "<span class='src' title='under " + n + " days of history'>·</span>"; };
   var h = "<tr><th>Coin</th><th class='rt'>Price</th><th class='rt'>7 days</th><th class='rt'>4 weeks</th><th class='rt tb-x'>13 weeks</th>" +
@@ -4925,7 +4930,7 @@ function renderThisWeek(d) {
         rows += "<div class='tw-row tw-mac'><span class='cc'>FOMC</span>" + esc(smartTrim(String(e.event), 60)) + "</div>";
       } else if (TW_MACRO[e.type] && !mac.some(function (f) { return f.country === "USD" && TW_MACRO[e.type].test(f.title); })) {
         // [26 Dec 2026] the weekly source carries only its top tier: jobless claims day read "Quiet day" beside its own result
-        rows += "<div class='tw-row tw-mac'><span class='cc'>USD</span>" + esc(String(e.event)) + (e.actual ? "<br><span class='tw-meta'>" + esc(e.actual) + "</span>" : "") + "</div>";
+        rows += "<div class='tw-row tw-mac'><span class='cc'>USD</span>" + esc(String(e.event)) + (e.us || e.actual ? "<br><span class='tw-meta'>" + calAct(e).replace(/<[^>]+>/g, "") + "</span>" : "") + "</div>";
       }
     });
     if (!rows) rows = "<div class='tw-row tw-meta'>" + (nextWk ? "No major event listed." : "Quiet day.") + "</div>";
@@ -4935,7 +4940,13 @@ function renderThisWeek(d) {
   $("tw-days").innerHTML = h;
 }
 // [#676] a landed macro release carries its figure (FRED, the morning of the release)
-function calAct(e) { return e && e.actual ? "<span class='cal-act'>Result: " + esc(e.actual) + "</span>" : ""; }
+// [#1311] the forecast before a release, the result against it after (e.us); FRED's own figure alone when the forecast source has nothing
+function calAct(e) {
+  var u = e && e.us;
+  if (u && u.state === "out") return "<span class='cal-act'>Result: " + esc(u.text) + "</span>";
+  if (e && e.actual) return "<span class='cal-act'>Result: " + esc(e.actual) + "</span>";
+  return u && u.state === "ahead" ? "<span class='cal-act'>Forecast: " + esc(u.text) + "</span>" : "";
+}
 function renderCalendar(d) {
   _calAddList = [];   // [#671] the add buttons index this list — rebuilt with each render
   var items = d.calendar || [];
@@ -5033,7 +5044,7 @@ function icsText(events) {
     var d0 = e.date.replace(/-/g, ""), d1 = new Date(Date.parse(e.date + "T12:00:00Z") + 864e5).toISOString().slice(0, 10).replace(/-/g, "");
     var uid = (e.date + "-" + String(e.event)).replace(/[^A-Za-z0-9]+/g, "-").slice(0, 80) + "@thebotexchange.com";
     lines.push("BEGIN:VEVENT", "UID:" + uid, "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + d0, "DTEND;VALUE=DATE:" + d1,
-      "SUMMARY:" + x(e.event), "DESCRIPTION:" + x((e.actual ? "Result: " + e.actual + ". " : "") + (e.impact ? e.impact + " impact · " : "") + (e.type || "") + " · from thebotexchange.com/#/calendar"), "TRANSP:TRANSPARENT", "END:VEVENT");
+      "SUMMARY:" + x(e.event), "DESCRIPTION:" + x((e.us && e.us.state === "out" ? "Result: " + e.us.text + ". " : e.actual ? "Result: " + e.actual + ". " : e.us && e.us.state === "ahead" ? "Forecast: " + e.us.text + ". " : "") + (e.impact ? e.impact + " impact · " : "") + (e.type || "") + " · from thebotexchange.com/#/calendar"), "TRANSP:TRANSPARENT", "END:VEVENT");
   });
   lines.push("END:VCALENDAR");
   return lines.join("\r\n") + "\r\n";
